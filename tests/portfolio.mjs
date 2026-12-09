@@ -119,7 +119,7 @@ assert.ok(statSync(resolve(root, "google02af818ae84c33ec.html")).size > 0);
 assert.ok(readFileSync(resolve(root, "robots.txt"), "utf8").includes("Sitemap: https://cdexswzaq0110.github.io/sitemap.xml"));
 
 const cases = [...html.matchAll(/<details class="engineering-case" id="([^"]+)"[^>]*>([\s\S]*?)<\/details>/g)];
-assert.deepEqual(cases.map(([, id]) => id), ["case-veloguard", "case-agent-kernel", "case-thermoforge"]);
+assert.deepEqual(cases.map(([, id]) => id), ["case-agora", "case-serendipity", "case-agent-kernel"]);
 for (const [, id, content] of cases) {
   assert.ok(content.includes("<summary>"), `${id} must work without JavaScript.`);
   assert.equal([...content.matchAll(/<dt /g)].length, 3, `${id} needs problem, decision, and boundary.`);
@@ -127,9 +127,9 @@ for (const [, id, content] of cases) {
   assert.ok(content.includes("data-zh="), `${id} needs the Chinese overlay.`);
   assert.ok(readFileSync(resolve(root, "resume.html"), "utf8").includes(`index.html#${id}`));
 }
-assert.ok(html.includes("5.21%") && html.includes("shadow-only"));
+assert.ok(html.includes("SHA-256") && html.includes("just 1 of 12 evaluation tasks has a real result"));
+assert.ok(html.includes("19/23 vs 19/20") && html.includes("cost 46% more per task"));
 assert.ok(html.includes("MockBackend") && html.includes("offline tests do not establish live-model success rates"));
-assert.ok(html.includes("0.965") && html.includes("20 frozen candidate pools"));
 assert.ok(html.includes('href="assets/Huang_Hua_Yu_Resume.pdf"\n                download'));
 assert.ok(statSync(resolve(root, "assets/Huang_Hua_Yu_Resume.pdf")).size > 0);
 for (const file of ["index.html", "resume.html", "links.html", "script.js"]) {

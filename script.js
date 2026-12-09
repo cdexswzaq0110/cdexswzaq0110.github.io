@@ -3023,8 +3023,8 @@ function initTerminal() {
 
       case "whoami":
         print(t(
-          "TerryH Huang (黃樺裕) — aspiring machine learning engineer, Taipei.",
-          "黃樺裕（TerryH Huang）——在台北、持續精進的機器學習工程師。",
+          "TerryH Huang (黃樺裕) — AI engineer building LLM agents, Taipei.",
+          "黃樺裕（TerryH Huang）——在台北的 AI 工程師，專注 LLM Agent。",
         ));
         break;
 
