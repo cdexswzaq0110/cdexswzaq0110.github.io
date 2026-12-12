@@ -1,3 +1,23 @@
+# Portfolio covers · December 2026
+
+The six homepage covers are 1448 × 1086 WebP images. Agora is the new cover, generated with the built-in ImageGen tool and encoded with cwebp at quality 90. The other five retain their existing artwork.
+
+| Homepage card | File |
+| --- | --- |
+| Agora | `assets/covers/agora.webp` |
+| Agent Kernel | `assets/agent-kernel.webp` |
+| Serendipity–Epiphany | `assets/serendipity-epiphany.webp` |
+| System Design | `assets/system-design.webp` |
+| Data Structures & Algorithms | `assets/algorithms.webp` |
+| More Projects | `assets/project-archive.webp` |
+
+## Agora · final prompt
+
+```text
+Use case: product-mockup. Asset type: one premium portfolio project cover. A SINGLE 4:3 landscape editorial product photograph. Warm neutral editorial product photography, tactile architectural model, understated Scandinavian industrial design, sculptural still life, soft brutalist geometry. Pale limestone tabletop on a warm greige seamless studio background. Materials: finely porous warm ivory limestone, charcoal matte powder-coated metal, frosted translucent acrylic, restrained brushed copper accents. Medium slightly elevated three-quarter catalog view, mild telephoto. Centered, balanced, coherent object group, all objects completely visible, keep even the outer edges of the plinth fully in frame with generous breathing room, subject spans around 75 percent of width. Soft directional window light from upper left with a diagonal soft-edged shadow across the back wall. Realistic gently cast shadows and warm reflected light. Calm, precise atmosphere. Premium real tabletop maquette photograph. Muted taupe palette. Every connection physically supported and believable. No text, numbers, glyphs, logos, labels, marks, watermarks, UI, screenshots, broken lines, loose wires, impossible structures, floating parts, people, hands, toys, cartoon rendering or clutter.
+Primary request: Agora, two coding agents submitting their work to a common verification gate. Subject: An exquisite mechanical design study on a single low oval limestone plinth. Two matching but contrasting squat monolithic workstations stand to either side, one ivory and one charcoal, each with a shallow recessed slot holding a small stack of blank pale cards. Precisely inlaid brushed copper tracks lead from the stations and converge into a central taller rectangular ivory arch with a frosted glass sliding gate, a copper lintel and a single small charcoal output tray in front holding one ivory tile. A very legible symmetrical overall silhouette photographed at a slight angle. No other pieces.
+```
+
 # Portfolio covers · September 2026
 
 Generated with the built-in ImageGen tool. Final assets are 1448 × 1086 (4:3) WebP, encoded at quality 90. The covers are physical metaphors, not screenshots or diagrams of hardware shipped by these software repositories.
