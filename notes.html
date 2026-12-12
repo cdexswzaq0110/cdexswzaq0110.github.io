@@ -3,21 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 工程筆記與每日情報 · Terry H.</title>
-<meta name="description" content="AI 技術文章與從 Agora 挑選的每日情報。">
+<title>AI 工程筆記與每日情報 | 黃樺裕 (TerryH Huang)</title>
+<meta name="author" content="黃樺裕 (TerryH Huang)">
+<meta name="description" content="黃樺裕的 AI 工程筆記，記錄 LLM Agent 的工具調用、工作流與驗收方法，並整理從 Agora 挑選的每日情報。">
 <link rel="canonical" href="https://cdexswzaq0110.github.io/notes.html">
-<link rel="stylesheet" href="notes/style.css?v=2">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://cdexswzaq0110.github.io/notes.html">
+<meta property="og:title" content="AI 工程筆記與每日情報 | 黃樺裕 (TerryH Huang)">
+<meta property="og:description" content="黃樺裕的 AI 工程筆記，記錄 LLM Agent 的工具調用、工作流與驗收方法，並整理從 Agora 挑選的每日情報。">
+<meta property="og:image" content="https://cdexswzaq0110.github.io/assets/covers/agora.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "url": "https://cdexswzaq0110.github.io/notes.html",
+  "name": "AI 工程筆記與每日情報",
+  "description": "黃樺裕的 AI 工程筆記，記錄 LLM Agent 的工具調用、工作流與驗收方法，並整理從 Agora 挑選的每日情報。",
+  "author": {
+    "@type": "Person",
+    "@id": "https://cdexswzaq0110.github.io/#person",
+    "name": "黃樺裕",
+    "alternateName": [
+      "Huang Hua Yu",
+      "TerryH Huang",
+      "TerryH"
+    ],
+    "url": "https://cdexswzaq0110.github.io/"
+  },
+  "inLanguage": "zh-Hant",
+  "isPartOf": {
+    "@id": "https://cdexswzaq0110.github.io/#website"
+  },
+  "hasPart": [
+    {
+      "@type": "BlogPosting",
+      "headline": "API 逾時後，AI 工程師該先問什麼？",
+      "url": "https://cdexswzaq0110.github.io/notes/2026-12-12-order-timeout.html"
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="notes/style.css?v=3">
 </head>
 <body class="notes-page">
 <header><a href="index.html" lang="en">← Terry H.</a><nav aria-label="筆記導覽"><a href="notes.html#articles">技術文章</a><a href="notes.html#daily">每日情報</a></nav></header>
 <main><h1>AI 工程筆記<span>.</span></h1>
+<p><a rel="author" href="index.html#about">黃樺裕（TerryH Huang）</a>記錄 LLM Agent 的工具調用、工作流與驗收方法，並整理從 Agora 挑選的每日情報。</p>
 <div class="journal-grid">
 <section id="articles">
 <h2>AI 技術文章</h2>
 <article class="story" lang="zh-Hant" id="2026-12-12-order-timeout">
 <time datetime="2026-12-12">2026-12-12</time>
 <h3><a href="notes/2026-12-12-order-timeout.html">API 逾時後，AI 工程師該先問什麼？ <span aria-hidden="true">↗</span></a></h3>
-<p>使用者按了取消訂單，畫面轉了十秒後跳出逾時。這時候，伺服器可能已經完成退款，也可能根本沒收到請求。只看畫面，很難分辨兩者。</p>
+<p>先問「這次操作是否已經生效？」API 逾時只表示呼叫端沒能及時取得結果。若 AI Agent 代人取消訂單，應先查詢原請求的狀態，確認重試不會重複退款，再決定下一步。</p>
 </article>
 </section>
 <section id="daily">

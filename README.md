@@ -42,6 +42,14 @@ python -m http.server 8765 --bind 127.0.0.1
 
 開啟 [本機首頁](http://127.0.0.1:8765/) 核對最新內容。在另一個終端機執行 `node tests/motion.cjs`，需讓 Node 能載入 Playwright 且本機已安裝 Chrome。測試使用現有文章與情報，檢查六張封面、地圖、篩選、動效、手機導覽與文章往返。成功時輸出 `PASS`。連線錯誤時先檢查本機伺服器和 `PORTFOLIO_URL`。測試不會發布網站，也不會驗證外站內容。
 
+## 搜尋曝光與 AI 引用
+
+- **SEO**　首頁、履歷、連結頁與文章共用 `https://cdexswzaq0110.github.io/#person`。首頁的 `ProfilePage.mainEntity` 指向作者。網站地圖只收錄各頁主要網址。用 [Google 個人資料頁指南](https://developers.google.com/search/docs/appearance/structured-data/profile-page) 核對人物標記。
+- **GEO**　案例保留可追查的專案連結、實驗條件與限制。更新數據時同步修改中英文和引用來源。搜尋爬蟲沿用公開讀取設定，參考 [Google 的 AI 搜尋指南](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) 與 [OpenAI 爬蟲說明](https://developers.openai.com/api/docs/bots)。
+- **AEO**　文章標題提出具體問題，第一段直接回答，再補例子和驗證方法。第一段同時是預覽與搜尋描述，檔名日期用作發布日期。產生器將作者、標題、日期與主要網址寫入 [BlogPosting](https://developers.google.com/search/docs/appearance/structured-data/article)。不要在公開資料夾放草稿或私人對話。
+
+發布後，用 [Google Search Console](https://search.google.com/search-console) 核對 `sitemap.xml` 和單篇網址索引狀態。若有歷史資料，按相同頁面比較更新前後各 28 天的曝光、點擊與點閱率，分開看姓名與技術問題查詢。另用 [Bing Webmaster Tools 的 AI Performance](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) 查看被引用網址和引用次數。缺少基準時先記錄第一個完整週期。頁面上線、收錄、曝光、引用是不同指標。
+
 ## Historical notes for v3 (superseded by the instructions above)
 
 ### Preview and check

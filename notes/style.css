@@ -126,7 +126,15 @@
   text-wrap: balance;
 }
 
-.reader time { margin-bottom: 2.25rem; }
+.byline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  margin: 1.25rem 0 2.25rem;
+  font-size: .95rem;
+}
+.notes-page a[rel="author"] { color: #794829; text-decoration: underline; text-underline-offset: .22em; }
 .reader p { font-size: 1.1rem; margin-block: .85em; }
 .reader h2 { margin: 1.9em 0 .45em; font-size: 1.4rem; }
 .reader pre {
