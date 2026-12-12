@@ -130,7 +130,11 @@ for (const [, id, content] of cases) {
 assert.ok(html.includes("SHA-256") && html.includes("just 1 of 12 evaluation tasks has a real result"));
 assert.ok(html.includes("19/23 vs 19/20") && html.includes("cost 46% more per task"));
 assert.ok(html.includes("MockBackend") && html.includes("offline tests do not establish live-model success rates"));
-assert.ok(html.includes('href="assets/Huang_Hua_Yu_Resume.pdf"\n                download'));
+assert.match(html, /href="assets\/Huang_Hua_Yu_Resume\.pdf"\s+download\b/);
+assert.equal(html.match(/href="notes\.html"/g)?.length, 2);
+const notes = readFileSync(resolve(root, "notes.html"), "utf8");
+for (const target of ["articles", "daily"]) assert.ok(notes.includes('id="' + target + '"'));
+assert.ok(!notes.includes("127.0.0.1"));
 assert.ok(statSync(resolve(root, "assets/Huang_Hua_Yu_Resume.pdf")).size > 0);
 for (const file of ["index.html", "resume.html", "links.html", "script.js"]) {
   const content = readFileSync(resolve(root, file), "utf8");

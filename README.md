@@ -2,6 +2,22 @@
 
 Personal portfolio published with GitHub Pages.
 
+## AI 技術文章與每日情報
+
+在 VS Code 新增 `notes/YYYY-MM-DD-英文短名.md`，第一行寫 `# 標題`，用空行分段，`## 小標題` 自成一段。產生器只支援這三種格式，其他內容一律以純文字顯示。網站不需要登入、金鑰或執行後端。
+
+每日情報的日期、標題與公開 HTTPS 連結放在 `notes/daily.json`。可從 Agora 的 `scripts/export-digest.mjs` 挑選條目匯入。第一期為手選專案連結。檢查沒有私密資料後，在網站根目錄建置並預覽。
+
+```sh
+# Windows PowerShell / Linux / WSL
+node notes/build.mjs
+node notes/build.mjs --check
+node tests/portfolio.mjs
+uv run --no-project python -m http.server 8765 --bind 127.0.0.1
+```
+
+開啟 [本機筆記頁](http://127.0.0.1:8765/notes.html)，核對文章、日期、來源和手機版。把來源檔和生成的 `notes.html` 一起納入網站分支。建置只寫本機，不發布。
+
 ## Preview and check
 
 Serve this directory with `python -m http.server 8765 --bind 127.0.0.1`, then open
