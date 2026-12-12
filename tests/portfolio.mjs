@@ -99,9 +99,46 @@ const notes = readFileSync(resolve(root, "notes.html"), "utf8");
 for (const target of ["articles", "daily"]) assert.ok(notes.includes('id="' + target + '"'));
 assert.ok(!notes.includes("127.0.0.1"));
 const sitemap = readFileSync(resolve(root, "sitemap.xml"), "utf8");
+const base = "https://cdexswzaq0110.github.io/";
+function checkMetadata(source, path) {
+  const url = base + path;
+  assert.ok(sitemap.includes(`<loc>${url}</loc>`), url);
+  assert.ok(source.includes(`rel="canonical" href="${url}"`), url);
+  assert.ok(source.includes(`property="og:url" content="${url}"`), url);
+  assert.equal(source.match(/<h1\b/g)?.length, 1, url);
+  assert.doesNotMatch(source, /<meta[^>]*noindex/i);
+  const data = JSON.parse(source.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(data["@context"], "https://schema.org");
+  return data;
+}
+const graph = checkMetadata(html, "")["@graph"];
+const person = graph.find(item => item["@type"] === "Person");
+assert.equal(person["@id"], base + "#person");
+assert.equal(graph.find(item => item["@type"] === "ProfilePage").mainEntity["@id"], person["@id"]);
+for (const file of ["links.html", "resume.html"]) {
+  const page = checkMetadata(readFileSync(resolve(root, file), "utf8"), file);
+  assert.equal(page.about["@id"], person["@id"]);
+  assert.equal(page.about.jobTitle, person.jobTitle);
+}
+for (const [_, id, content] of cases) assert.ok(content.includes(`href="#${id}"`));
+const journal = checkMetadata(notes, "notes.html");
+assert.equal(journal["@type"], "CollectionPage");
+assert.equal(journal.author["@id"], person["@id"]);
+assert.deepEqual(journal.hasPart.map(post => post.url),
+  [...notes.matchAll(/<h3><a href="([^"]+)"/g)].map(match => base + match[1]));
 for (const anchor of ["articles", "daily"]) assert.ok(html.includes('href="notes.html#' + anchor + '"'));
 for (const [, href] of notes.matchAll(/href="(notes\/[^"]+\.html)"/g)) {
   const page = readFileSync(resolve(root, href), "utf8");
+  const post = checkMetadata(page, href);
+  assert.equal(post["@type"], "BlogPosting");
+  assert.equal(post.author["@id"], person["@id"]);
+  assert.equal(post.author.name, person.name);
+  assert.equal(post.author.url, base);
+  assert.equal(post.mainEntityOfPage, base + href);
+  assert.ok(page.includes(`<time datetime="${post.datePublished}">${post.datePublished}</time>`));
+  assert.equal(post.datePublished, href.slice(6, 16));
+  const headline = post.headline.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+  assert.ok(page.includes(`<h1>${headline}</h1>`));
   assert.ok(page.includes('<article class="reader">'));
   assert.ok(page.includes('href="../notes.html#' + href.slice(6, -5) + '"'));
   assert.ok(sitemap.includes('https://cdexswzaq0110.github.io/' + href));

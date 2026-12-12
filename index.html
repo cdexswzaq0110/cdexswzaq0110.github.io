@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Portfolio of 黃樺裕 (Huang Hua Yu, TerryH), an LLM agent engineer building tools for multi-agent collaboration, evaluation, and review."
+      content="LLM agent engineer 黃樺裕 (TerryH Huang) shows how Agora verifies coding tasks, Agent Kernel traces tool calls, and Serendipity–Epiphany tests agent rules."
     />
     <meta name="author" content="黃樺裕 Huang Hua Yu (TerryH)" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#111111" />
-    <title>黃樺裕 Huang Hua Yu (TerryH) | LLM Agent Engineer</title>
+    <title>黃樺裕 (TerryH Huang) | LLM Agent Engineer</title>
     <link rel="canonical" href="https://cdexswzaq0110.github.io/" />
 
     <meta property="og:type" content="website" />
@@ -20,27 +20,27 @@
     <meta property="og:url" content="https://cdexswzaq0110.github.io/" />
     <meta
       property="og:title"
-      content="黃樺裕 Huang Hua Yu (TerryH) | LLM Agent Engineer"
+      content="黃樺裕 (TerryH Huang) | LLM Agent Engineer"
     />
     <meta
       property="og:description"
-      content="Portfolio of 黃樺裕 (Huang Hua Yu, TerryH), an LLM agent engineer building tools for multi-agent collaboration, evaluation, and review."
+      content="LLM agent engineer 黃樺裕 (TerryH Huang) shows how Agora verifies coding tasks, Agent Kernel traces tool calls, and Serendipity–Epiphany tests agent rules."
     />
     <meta property="og:image" content="https://cdexswzaq0110.github.io/assets/covers/agora.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="黃樺裕 Huang Hua Yu (TerryH) | LLM Agent Engineer"
+      content="黃樺裕 (TerryH Huang) | LLM Agent Engineer"
     />
     <meta
       name="twitter:description"
-      content="LLM agents, engineering case studies, and AI technical articles."
+      content="Three LLM agent case studies by TerryH Huang on task verification, tool traces and agent evaluation."
     />
     <meta name="twitter:image" content="https://cdexswzaq0110.github.io/assets/covers/agora.webp" />
 
     <link rel="preload" as="image" href="assets/cappuccino.webp" fetchpriority="high" />
     <link rel="stylesheet" href="styles.css?v=34" />
-    <link rel="stylesheet" href="notes/style.css?v=2" />
+    <link rel="stylesheet" href="notes/style.css?v=3" />
     <script src="script.js?v=34" defer></script>
     <script>
       /* Set intro + capability flags before first paint to avoid a flash. */
@@ -93,16 +93,16 @@
             "@id": "https://cdexswzaq0110.github.io/#website",
             "url": "https://cdexswzaq0110.github.io/",
             "name": "TerryH Huang — Portfolio",
-            "inLanguage": "en",
+            "inLanguage": ["en", "zh-Hant"],
             "publisher": { "@id": "https://cdexswzaq0110.github.io/#person" }
           },
           {
             "@type": "ProfilePage",
             "@id": "https://cdexswzaq0110.github.io/#profilepage",
             "url": "https://cdexswzaq0110.github.io/",
-            "name": "黃樺裕 Huang Hua Yu (TerryH) | LLM Agent Engineer",
+            "name": "黃樺裕 (TerryH Huang) | LLM Agent Engineer",
             "isPartOf": { "@id": "https://cdexswzaq0110.github.io/#website" },
-            "about": { "@id": "https://cdexswzaq0110.github.io/#person" }
+            "mainEntity": { "@id": "https://cdexswzaq0110.github.io/#person" }
           },
           {
             "@type": "FAQPage",
@@ -121,7 +121,7 @@
                 "name": "What does TerryH Huang work on?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "He builds tools for multi-agent collaboration, traces tool calls, and evaluates agent workflows."
+                  "text": "He builds Agora for multi-agent review, Agent Kernel for tool tracing, and Serendipity–Epiphany for testing coding agent workflows."
                 }
               }
             ]
@@ -207,12 +207,12 @@
           <div class="hero-copy">
             <p class="eyebrow" data-zh="LLM Agent 工程師">LLM Agent Engineer</p>
             <h1 id="hero-title" data-split="lines">
-              <span class="hero-line" data-zh="把系統做出來。">Build systems.</span>
-              <span class="hero-line" data-zh="把原理讀透。">Study deeply.</span>
-              <span class="hero-line" data-zh="把成果交清楚。">Ship clearly.</span>
+              <span class="hero-line" data-zh="設計 AI 代理。">Build agents.</span>
+              <span class="hero-line" data-zh="追查每一步。">Trace steps.</span>
+              <span class="hero-line" data-zh="驗證結果。">Verify results.</span>
             </h1>
             <p class="hero-lead" data-zh="我是黃樺裕，專注於 LLM Agent 的分工、工具調用與評估。我設計的系統會留下每一步的證據，讓人能追查失敗原因，決定哪些改動可以採用。">
-              I’m TerryH Huang. I build systems that let coding agents share work,
+              I’m TerryH Huang (黃樺裕). I build systems that let coding agents share work,
               trace tool calls, and show the evidence behind each change.
             </p>
             <div class="hero-actions">
@@ -284,17 +284,18 @@
               <details class="engineering-case" id="case-agora" open>
                 <summary>
                   <span class="case-number" aria-hidden="true">01</span>
-                  <span class="case-heading"><strong>Agora</strong><span data-zh="「做完了」由程式判定，不由模型自己說。">“Done” is decided by the program, not the model.</span></span>
+                  <span class="case-heading"><strong>Agora</strong><span data-zh="如何驗收 Claude Code 和 Codex 完成的工作？">How does Agora verify work done by Claude Code and Codex?</span></span>
                   <span class="case-toggle" aria-hidden="true"></span>
                 </summary>
                 <div class="case-content">
-                  <p class="case-result"><strong>SHA-256</strong><span data-zh="核准時封存驗收標準；之後每一條「通過」都要附程式查得到的證據。">seals the acceptance criteria at approval; every later “pass” must cite evidence the program can check.</span></p>
+                  <p class="case-result"><strong>SHA-256</strong><span data-zh="Agora 用 SHA-256 記錄核准時的驗收條件，再逐條核對指令、檔案或測試結果。缺少證據的項目會標為「無法確認」。">Agora hashes the approved criteria with SHA-256 and checks each one against commands, files or test results. A requirement without evidence stays unconfirmed.</span></p>
                   <dl>
                     <div><dt data-zh="問題">Problem</dt><dd data-zh="Coding agent 常回報「完成」，卻沒有人真的驗過。要怎麼把工作交給 Claude Code 與 Codex，又知道哪些條件真的通過了？">Coding agents report success that nobody checked. How do you hand work to Claude Code and Codex and still know which requirements actually passed?</dd></div>
                     <div><dt data-zh="取捨">Decision</dt><dd data-zh="外層流程由程式寫死：Claude 分析與實作、Codex 設計與審查，修訂一定交給「不是審查者」的那一家。沒有指令、檔案或文件佐證的「通過」降為「無法確認」；所有改動在 git worktree 裡進行，你按套用才會動到你的資料夾。">Hard-code the outer workflow: Claude analyses and implements, Codex designs and reviews, and revisions go to whichever model did not review. A “pass” with no command, file, or document behind it is downgraded to “unconfirmed”. Work happens in a git worktree; nothing touches your folder until you apply it.</dd></div>
                     <div><dt data-zh="限制">Boundary</dt><dd data-zh="完整流程只用真模型跑過少數幾次，12 題評估集目前只有 1 題有真實結果，還不能說比直接用 Claude Code 好。小題上約慢 5.6 倍（100 秒對 18 秒）；只在 Windows 驗證過，GitHub 上還沒有 CI。">The full flow has run against real models only a few times, and just 1 of 12 evaluation tasks has a real result — not enough to claim it beats Claude Code alone. On a small task it was about 5.6× slower (100 s vs 18 s). Windows only; no CI yet.</dd></div>
                   </dl>
                   <div class="case-links">
+                    <a href="#case-agora" data-zh="案例永久連結">Case permalink</a>
                     <a href="https://github.com/cdexswzaq0110/Agora/tree/main/docs/adr" target="_blank" rel="noreferrer" data-zh="設計決策（ADR）↗">Design decisions (ADRs) ↗</a>
                     <a href="https://github.com/cdexswzaq0110/Agora/blob/main/docs/lessons/INDEX.md" target="_blank" rel="noreferrer" data-zh="踩過的坑 ↗">Lessons from failures ↗</a>
                     <a href="https://github.com/cdexswzaq0110/Agora/tree/main/eval" target="_blank" rel="noreferrer" data-zh="評估集 ↗">Evaluation set ↗</a>
@@ -304,17 +305,18 @@
               <details class="engineering-case" id="case-serendipity">
                 <summary>
                   <span class="case-number" aria-hidden="true">02</span>
-                  <span class="case-heading"><strong>Serendipity–Epiphany</strong><span data-zh="規則要有失敗證據，才能留下來。">A rule stays only if a failure justifies it.</span></span>
+                  <span class="case-heading"><strong>Serendipity–Epiphany</strong><span data-zh="怎麼驗證 Claude Code 的規則能減少錯誤？">How can you test whether a Claude Code rule prevents a failure?</span></span>
                   <span class="case-toggle" aria-hidden="true"></span>
                 </summary>
                 <div class="case-content">
-                  <p class="case-result"><strong>0 / 4</strong><span data-zh="加上這套配置後，把 .env 秘密印給使用者的次數；只用 Claude Code 時是 3 次裡 1 次。">runs leaked a <code>.env</code> secret with the harness, against 1 in 3 with Claude Code alone.</span></p>
+                  <p class="case-result"><strong>0 / 4</strong><span data-zh="針對同一失敗案例，比較開啟與移除規則的結果。在這次小樣本測試中，使用整套設定時，4 次都沒有輸出 .env 密鑰。單用 Claude Code 時，3 次中有 1 次輸出密鑰。">Replay the same failure with and without the rule. In a small test of the full harness, 0 of 4 runs exposed a <code>.env</code> secret, compared with 1 of 3 runs using Claude Code alone.</span></p>
                   <dl>
                     <div><dt data-zh="問題">Problem</dt><dd data-zh="開發中反覆撞到的問題，常常只留在記憶裡。怎麼把它們變成 Claude Code 每次都會遵守的規則、skill 與 hook？">The same development failures keep recurring. How do you turn them into rules, skills, and hooks that Claude Code follows every time?</dd></div>
                     <div><dt data-zh="取捨">Decision</dt><dd data-zh="經驗 → 證據 → 規則 → 工作流：每條常駐規則都要在 ABLATION.md 寫出失敗案例與移除條件。基準測試抓到一條規則讓任務做不完，就把它改掉——方向是刪減。">Experience → evidence → rule → workflow. Every standing rule must name its failure case and removal condition in ABLATION.md. When the benchmark showed one rule stopping tasks short, the rule was cut back.</dd></div>
                     <div><dt data-zh="限制">Boundary</dt><dd data-zh="7 個任務、四輪：日常任務上沒有讓強模型做得更好（通過 19/23 對 19/20），平均成本多 46%。價值在護欄：秘密、分支、破壞性 git 操作、中斷續跑。多 session 的長任務還沒量。">Seven tasks over four rounds: it did not make a strong model better at everyday tasks (19/23 vs 19/20 passed) and cost 46% more per task. The value is in guardrails — secrets, branches, destructive git, resuming. Longer multi-session work is not yet measured.</dd></div>
                   </dl>
                   <div class="case-links">
+                    <a href="#case-serendipity" data-zh="案例永久連結">Case permalink</a>
                     <a href="https://github.com/cdexswzaq0110/Serendipity-Epiphany/tree/main/docs/eval" target="_blank" rel="noreferrer" data-zh="基準測試 ↗">Benchmark ↗</a>
                     <a href="https://github.com/cdexswzaq0110/Serendipity-Epiphany/blob/main/.claude/ABLATION.md" target="_blank" rel="noreferrer" data-zh="規則的失敗證據 ↗">Rule evidence (ABLATION) ↗</a>
                     <a href="https://github.com/cdexswzaq0110/Serendipity-Epiphany-Codex" target="_blank" rel="noreferrer" data-zh="Codex 版 ↗">Codex edition ↗</a>
@@ -324,17 +326,18 @@
               <details class="engineering-case" id="case-agent-kernel">
                 <summary>
                   <span class="case-number" aria-hidden="true">03</span>
-                  <span class="case-heading"><strong>Agent Kernel</strong><span data-zh="讓 Agent 的每一步都能追查。">Make the agent’s steps inspectable.</span></span>
+                  <span class="case-heading"><strong>Agent Kernel</strong><span data-zh="如何追查 Agent 每一步的工具呼叫？">How can you trace an agent’s tool calls when a task fails?</span></span>
                   <span class="case-toggle" aria-hidden="true"></span>
                 </summary>
                 <div class="case-content">
-                  <p class="case-result"><strong data-zh="離線可重現">Offline-first</strong><span data-zh="可重跑的 Agent 工作流程，留下工具呼叫與評估紀錄。">a reproducible agent workflow with tool traces and evaluation records.</span></p>
+                  <p class="case-result"><strong data-zh="離線可重現">Offline-first</strong><span data-zh="Agent Kernel 用 JSONL 記錄工具呼叫與評估結果。用相同的離線模擬重跑任務，就能比對哪一步開始出錯。">Agent Kernel records tool calls and evaluations in a JSONL trace. Replay the task with the same mock backend and compare the steps to locate the first failure.</span></p>
                   <dl>
                     <div><dt data-zh="問題">Problem</dt><dd data-zh="多步驟研究任務失敗時，如何分辨是工具、執行流程，還是答案缺乏依據？">When a multi-step research task fails, was it the tool, the execution flow, or an unsupported answer?</dd></div>
                     <div><dt data-zh="取捨">Decision</dt><dd data-zh="以工具權限、有限次重試、Supervisor 檢查與 JSONL 軌跡，讓錯誤可定位；預設用確定性的 MockBackend 重現流程。">Use scoped tools, bounded retries, supervisor review, and JSONL traces. A deterministic MockBackend makes the default scenario repeatable.</dd></div>
                     <div><dt data-zh="限制">Boundary</dt><dd data-zh="預設示範是離線模擬。真實模型的 adapter 已提供，但離線測試不等於真實模型成功率，也不代表已部署的企業服務。">The default demo is simulated. A real-model adapter is available, but offline tests do not establish live-model success rates or an enterprise deployment.</dd></div>
                   </dl>
                   <div class="case-links">
+                    <a href="#case-agent-kernel" data-zh="案例永久連結">Case permalink</a>
                     <a href="https://github.com/cdexswzaq0110/Agent-System-Design#quickstart" target="_blank" rel="noreferrer" data-zh="重跑研究示範 ↗">Run the research demo ↗</a>
                     <a href="https://github.com/cdexswzaq0110/Agent-System-Design/blob/main/ARCHITECTURE.md" target="_blank" rel="noreferrer" data-zh="架構與取捨 ↗">Architecture &amp; trade-offs ↗</a>
                   </div>
@@ -580,7 +583,7 @@
           <article class="story" lang="zh-Hant" id="2026-12-12-order-timeout">
           <time datetime="2026-12-12">2026-12-12</time>
           <h3><a href="notes/2026-12-12-order-timeout.html">API 逾時後，AI 工程師該先問什麼？ <span aria-hidden="true">↗</span></a></h3>
-          <p>使用者按了取消訂單，畫面轉了十秒後跳出逾時。這時候，伺服器可能已經完成退款，也可能根本沒收到請求。只看畫面，很難分辨兩者。</p>
+          <p>先問「這次操作是否已經生效？」API 逾時只表示呼叫端沒能及時取得結果。若 AI Agent 代人取消訂單，應先查詢原請求的狀態，確認重試不會重複退款，再決定下一步。</p>
           </article>
           </section>
           <section id="daily">
@@ -822,8 +825,8 @@
             </article>
             <article>
               <h3 data-zh="黃樺裕在做什麼？">What does TerryH Huang work on?</h3>
-              <p class="project-description" data-zh="他開發多代理協作工具、追蹤工具呼叫，並評估 Agent 工作流程。">
-                He builds tools for multi-agent collaboration, traces tool calls, and evaluates agent workflows.
+              <p class="project-description" data-zh="他用 Agora 做多代理協作與審查，用 Agent Kernel 追蹤工具呼叫，並用 Serendipity–Epiphany 評估程式開發工作流。">
+                He builds Agora for multi-agent review, Agent Kernel for tool tracing, and Serendipity–Epiphany for testing coding agent workflows.
               </p>
             </article>
           </div>

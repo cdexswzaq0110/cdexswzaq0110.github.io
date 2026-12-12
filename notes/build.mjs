@@ -44,9 +44,9 @@ function parseArticle(file) {
   let summary = "";
   function flush() {
     if (!paragraph.length) return;
-    const text = escape(paragraph.join(" "));
+    const text = paragraph.join(" ");
     summary ||= text;
-    blocks.push(`<p>${text}</p>`);
+    blocks.push(`<p>${escape(text)}</p>`);
     paragraph = [];
   }
   for (const line of lines) {
@@ -72,7 +72,7 @@ function parseArticle(file) {
   flush();
   if (code !== null || !blocks.length) throw Error("Unclosed code block or missing body: " + file);
   const id = file.slice(0, -3);
-  return { id, date, title: escape(heading.slice(2).trim()), summary, body: blocks.join("\n"), href: "notes/" + id + ".html" };
+  return { id, date, title: heading.slice(2).trim(), summary, body: blocks.join("\n"), href: "notes/" + id + ".html" };
 }
 
 const articles = readdirSync(path(".")).filter(name => /^\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.md$/.test(name))
@@ -81,8 +81,8 @@ const articles = readdirSync(path(".")).filter(name => /^\d{4}-\d{2}-\d{2}-[a-z0
 function preview({ id, date, title, href, summary }) {
   return `<article class="story" lang="zh-Hant" id="${id}">
 <time datetime="${date}">${date}</time>
-<h3><a href="${href}">${title} <span aria-hidden="true">↗</span></a></h3>
-<p>${summary}</p>
+<h3><a href="${href}">${escape(title)} <span aria-hidden="true">↗</span></a></h3>
+<p>${escape(summary)}</p>
 </article>`;
 }
 
@@ -101,24 +101,57 @@ ${(home ? daily.slice(0, 1) : daily).join("\n")}
 </div>`;
 }
 
+const author = {
+  "@type": "Person", "@id": base + "#person", name: "黃樺裕",
+  alternateName: ["Huang Hua Yu", "TerryH Huang", "TerryH"], url: base,
+};
+
 function page(article) {
   const prefix = article ? "../" : "";
-  const title = article?.title || "AI 工程筆記與每日情報";
+  const url = base + (article?.href || "notes.html");
+  const name = article?.title || "AI 工程筆記與每日情報";
+  const title = escape(name) + " | 黃樺裕 (TerryH Huang)";
+  const description = article?.summary || "黃樺裕的 AI 工程筆記，記錄 LLM Agent 的工具調用、工作流與驗收方法，並整理從 Agora 挑選的每日情報。";
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": article ? "BlogPosting" : "CollectionPage",
+    url, name, description, author, inLanguage: "zh-Hant",
+    isPartOf: { "@id": base + "#website" },
+    ...(article ? {
+      headline: name, datePublished: article.date, mainEntityOfPage: url,
+    } : {
+      hasPart: articles.map(post => ({ "@type": "BlogPosting", headline: post.title, url: base + post.href })),
+    }),
+  };
+  // Prevent article text containing </script> from terminating the JSON-LD block.
+  const json = JSON.stringify(schema, null, 2).replaceAll("<", "\\u003c");
+  const byline = `<a rel="author" href="${prefix}index.html#about">黃樺裕（TerryH Huang）</a>`;
   const content = article ? `<article class="reader">
 <a class="back" href="../notes.html#${article.id}">← AI 技術文章</a>
-<h1>${article.title}</h1>
-<time datetime="${article.date}">${article.date}</time>
+<h1>${escape(name)}</h1>
+<div class="byline">${byline}<time datetime="${article.date}">${article.date}</time></div>
 ${article.body}
-</article>` : `<h1>AI 工程筆記<span>.</span></h1>\n${columns(false)}`;
+</article>` : `<h1>AI 工程筆記<span>.</span></h1>
+<p>${byline}記錄 LLM Agent 的工具調用、工作流與驗收方法，並整理從 Agora 挑選的每日情報。</p>
+${columns(false)}`;
   return `<!doctype html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title} · Terry H.</title>
-<meta name="description" content="${article?.summary || "AI 技術文章與從 Agora 挑選的每日情報。"}">
-<link rel="canonical" href="${base}${article?.href || "notes.html"}">
-<link rel="stylesheet" href="${prefix}notes/style.css?v=2">
+<title>${title}</title>
+<meta name="author" content="黃樺裕 (TerryH Huang)">
+<meta name="description" content="${escape(description)}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="${article ? "article" : "website"}">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="${url}">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${escape(description)}">
+<meta property="og:image" content="${base}assets/covers/agora.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${json}</script>
+<link rel="stylesheet" href="${prefix}notes/style.css?v=3">
 </head>
 <body class="notes-page">
 <header><a href="${prefix}index.html" lang="en">← Terry H.</a><nav aria-label="筆記導覽"><a href="${prefix}notes.html#articles">技術文章</a><a href="${prefix}notes.html#daily">每日情報</a></nav></header>
