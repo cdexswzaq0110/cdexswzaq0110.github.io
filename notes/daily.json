@@ -1,0 +1,9 @@
+[
+  {
+    "date": "2026-12-12",
+    "items": [
+      {"title": "NVIDIA SkillSpector · 檢查 AI Skill 的工具權限與風險", "url": "https://github.com/NVIDIA/SkillSpector"},
+      {"title": "Agent Memory · 用 Markdown 保存跨代理的專案記憶", "url": "https://github.com/tigerless-labs/agent-memory"}
+    ]
+  }
+]

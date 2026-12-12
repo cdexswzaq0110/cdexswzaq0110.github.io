@@ -131,6 +131,7 @@ html.lenis-active {
 }
 
 #work,
+#notes,
 #lab,
 #about,
 #faq,
@@ -1179,16 +1180,19 @@ h3,
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.06)
-    translate3d(var(--media-x, 0), calc(var(--media-y, 0px) + var(--scroll-media-y, 0px)), 0);
+  /* Small movements keep the edges of the physical models in frame. */
+  transform: scale(1.025) translate3d(
+    clamp(-1%, var(--media-x, 0px), 1%),
+    clamp(-1%, calc(var(--media-y, 0px) + var(--scroll-media-y, 0px) * .25), 1%), 0);
   transition: transform 180ms linear;
   will-change: transform;
 }
 
 .project-card a:hover .project-visual img,
 .project-card a:focus-visible .project-visual img {
-  transform: scale(1.1)
-    translate3d(var(--media-x, 0), calc(var(--media-y, 0px) + var(--scroll-media-y, 0px)), 0);
+  transform: scale(1.04) translate3d(
+    clamp(-1.5%, var(--media-x, 0px), 1.5%),
+    clamp(-1.5%, calc(var(--media-y, 0px) + var(--scroll-media-y, 0px) * .25), 1.5%), 0);
 }
 
 .project-card a:hover .project-visual::after,
@@ -3890,7 +3894,7 @@ h3,
   border-radius: 50%;
 }
 
-.map-key i.is-ml {
+.map-key i.is-agents {
   background: var(--ink);
 }
 

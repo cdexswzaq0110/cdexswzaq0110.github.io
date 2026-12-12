@@ -2,7 +2,49 @@
 
 Personal portfolio published with GitHub Pages.
 
-## Preview and check
+## LLM Agent 工程師作品集
+
+首頁依序展示 Agora、Agent Kernel、Serendipity–Epiphany、System Design、Data Structures & Algorithms，最後的 More Projects 連到 GitHub 儲存庫清單。地圖只列出前五個專案。保留原始封面，新增的 Agora 圖片與提示詞見 [封面紀錄](docs/project-covers.md)。
+
+## AI 技術文章與每日情報
+
+首頁顯示最新一篇文章和最新一期情報。[AI 工程筆記](notes.html) 依日期倒序收錄歷史文章與情報。每篇文章有獨立網址。網站使用靜態 HTML，無需登入或執行後端。
+
+### 寫文章
+
+在 `notes/` 新建 `YYYY-MM-DD-英文短名.md`，短名可用小寫英文字母、數字和連字號。第一行放 `# 標題`，第一段會作為列表摘要。空行分段，支援 `## 小標題` 和三個反引號包住的多行程式碼。其他語法按純文字顯示。範例見 [現有文章](notes/2026-12-12-order-timeout.md)。
+
+### 從 Agora 挑選每日情報
+
+Agora 產生的原始 JSON 留在本機。使用其 `scripts/export-digest.mjs` 先預覽，再指定網站目錄匯入。只公開已確認的日期、標題和 HTTPS 來源。第一期是手選連結，沒有設定自動推送或排程。以下範例假設兩個專案在相鄰目錄，請依當日檔案、項目編號和網站路徑調整。
+
+```sh
+# Windows PowerShell / Linux / WSL，從 Agora 根目錄執行
+node scripts/export-digest.mjs .agora-data/digests/2026-12-13.json 1,3
+# 看過預覽並核對發布權限後才能匯入
+node scripts/export-digest.mjs .agora-data/digests/2026-12-13.json 1,3 ../github.io
+```
+
+也可以直接編輯 [notes/daily.json](notes/daily.json)。同日條目放在同一個 `items` 陣列。含帳密、查詢參數、片段或內網位址的連結應先排除。產生器有基本格式檢查，公開權限仍需人工核對。
+
+### 建置與驗證
+
+```sh
+# Windows PowerShell / Linux / WSL，從網站根目錄執行
+node notes/build.mjs
+node notes/build.mjs --check
+node --check script.js
+node tests/portfolio.mjs
+python -m http.server 8765 --bind 127.0.0.1
+```
+
+使用 Node.js 24 驗證。建置會產生 `notes.html`、`notes/*.html`，並更新 `index.html` 和 `sitemap.xml` 的 `notes:begin` 至 `notes:end` 區段。只編輯來源檔，發布時一併納入生成頁。若 `--check` 報告內容過期，重新建置後檢查差異。文章改名或停用時需另行檢查舊網址與頁面，產生器不刪檔。
+
+開啟 [本機首頁](http://127.0.0.1:8765/) 核對最新內容。在另一個終端機執行 `node tests/motion.cjs`，需讓 Node 能載入 Playwright 且本機已安裝 Chrome。測試使用現有文章與情報，檢查六張封面、地圖、篩選、動效、手機導覽與文章往返。成功時輸出 `PASS`。連線錯誤時先檢查本機伺服器和 `PORTFOLIO_URL`。測試不會發布網站，也不會驗證外站內容。
+
+## Historical notes for v3 (superseded by the instructions above)
+
+### Preview and check
 
 Serve this directory with `python -m http.server 8765 --bind 127.0.0.1`, then open
 `http://127.0.0.1:8765/`. There is no build step or package install.
@@ -24,7 +66,7 @@ Motion is enabled by default in the current owner-selected design, including
 on a reduced-motion device. The footer's **Motion Off/On** control remembers the
 visitor's explicit choice. The v3 content update does not change that behavior.
 
-## Engineering cases (v3)
+### Engineering cases (v3)
 
 The homepage now has three bilingual, native `<details>` cases before the
 unchanged project collection: VeloGuard, Agent Kernel, and ThermoForge.
@@ -54,7 +96,7 @@ Use `git revert`, not a force push or hard reset, so the history remains intact.
 Do not revert subsequent unrelated commits. This documents a recovery path;
 no rollback is performed by the update.
 
-## Project collection
+### Project collection (v3)
 
 The homepage contains 14 entries in the curated order defined in `index.html`.
 The project index and category controls navigate the same collection.

@@ -7,6 +7,21 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const html = readFileSync(resolve(root, "index.html"), "utf8");
 const expected = [
   [
+    "agora",
+    "Agora",
+    "https://github.com/cdexswzaq0110/Agora"
+  ],
+  [
+    "agent-kernel",
+    "Agent Kernel",
+    "https://github.com/cdexswzaq0110/Agent-System-Design"
+  ],
+  [
+    "serendipity",
+    "Serendipity–Epiphany",
+    "https://github.com/cdexswzaq0110/Serendipity-Epiphany"
+  ],
+  [
     "system-design",
     "System Design",
     "https://github.com/cdexswzaq0110/build-moat-system-design-portfolio"
@@ -15,61 +30,6 @@ const expected = [
     "algorithms",
     "Data Structures & Algorithms",
     "https://github.com/cdexswzaq0110/Data-Structures-Algorithms"
-  ],
-  [
-    "serendipity",
-    "Serendipity–Epiphany",
-    "https://github.com/cdexswzaq0110/Serendipity-Epiphany"
-  ],
-  [
-    "agent-kernel",
-    "Agent Kernel",
-    "https://github.com/cdexswzaq0110/Agent-System-Design"
-  ],
-  [
-    "ordostack",
-    "OrdoStack",
-    "https://github.com/cdexswzaq0110/Ordostack"
-  ],
-  [
-    "veloguard",
-    "VeloGuard",
-    "https://github.com/cdexswzaq0110/VeloGuard"
-  ],
-  [
-    "esp8266",
-    "ESP8266 Distance Sensor",
-    "https://github.com/cdexswzaq0110/Arduino_obstacle_avoidance"
-  ],
-  [
-    "indoor-positioning",
-    "Indoor Positioning",
-    "https://github.com/cdexswzaq0110/Indoor-Positioning-System"
-  ],
-  [
-    "titanic",
-    "Titanic Control Tower",
-    "https://github.com/cdexswzaq0110/Titanic-ML-Control-Tower"
-  ],
-  [
-    "house-prices",
-    "House Prices",
-    "https://github.com/cdexswzaq0110/House-Prices-Advanced-Regression-Techniques"
-  ],
-  [
-    "signalweave",
-    "SignalWeave",
-    "https://github.com/cdexswzaq0110/SignalWeave"
-  ],
-  [
-    "skin-lesion",
-    "Skin Lesion Vision",
-    "https://github.com/cdexswzaq0110/Skin-Lesion-Vision"
-  ],
-  [
-    "thermoforge",
-    "ThermoForge",
-    "https://github.com/cdexswzaq0110/ThermoForge"
   ],
   [
     "more-projects",
@@ -88,12 +48,15 @@ const cards = [...html.matchAll(/<article class="project-card"[^>]*>[\s\S]*?<\/a
 }));
 assert.deepEqual(cards.map(({id, title, href}) => [id, title, href]), expected,
   "Project order, display names, and GitHub destinations must match the approved collection.");
-assert.equal(new Set(cards.map(card => card.id)).size, 14);
-assert.equal(new Set(cards.map(card => card.image)).size, 14, "Covers must not be reused across projects.");
+assert.equal(new Set(cards.map(card => card.id)).size, expected.length);
+assert.equal(new Set(cards.map(card => card.image)).size, expected.length, "Covers must not be reused across projects.");
 for (const card of cards) {
   assert.ok(statSync(resolve(root, card.image)).size > 0, `Missing image: ${card.image}`);
   assert.ok(card.alt.length > 20, `Missing descriptive alt text: ${card.id}`);
 }
+assert.equal(Number(html.match(/data-project-total>(\d+)/)[1]), expected.length);
+assert.deepEqual([...html.matchAll(/class="project-index">(\d+)/g)].map(m => Number(m[1])), [1, 2, 3, 4, 5, 6]);
+assert.ok(!html.toLowerCase().includes("signalweave"));
 const filters = [...html.matchAll(/<button[^>]*data-filter="([^"]+)"[^>]*>[\s\S]*?<sup>(\d+)<\/sup>/g)];
 assert.equal(filters.length, 4);
 for (const [, filter, total] of filters) {
@@ -130,11 +93,25 @@ for (const [, id, content] of cases) {
 assert.ok(html.includes("SHA-256") && html.includes("just 1 of 12 evaluation tasks has a real result"));
 assert.ok(html.includes("19/23 vs 19/20") && html.includes("cost 46% more per task"));
 assert.ok(html.includes("MockBackend") && html.includes("offline tests do not establish live-model success rates"));
-assert.ok(html.includes('href="assets/Huang_Hua_Yu_Resume.pdf"\n                download'));
+assert.match(html, /href="assets\/Huang_Hua_Yu_Resume\.pdf"\s+download\b/);
+assert.equal(html.match(/href="notes\.html"/g)?.length, 2);
+const notes = readFileSync(resolve(root, "notes.html"), "utf8");
+for (const target of ["articles", "daily"]) assert.ok(notes.includes('id="' + target + '"'));
+assert.ok(!notes.includes("127.0.0.1"));
+const sitemap = readFileSync(resolve(root, "sitemap.xml"), "utf8");
+for (const anchor of ["articles", "daily"]) assert.ok(html.includes('href="notes.html#' + anchor + '"'));
+for (const [, href] of notes.matchAll(/href="(notes\/[^"]+\.html)"/g)) {
+  const page = readFileSync(resolve(root, href), "utf8");
+  assert.ok(page.includes('<article class="reader">'));
+  assert.ok(page.includes('href="../notes.html#' + href.slice(6, -5) + '"'));
+  assert.ok(sitemap.includes('https://cdexswzaq0110.github.io/' + href));
+}
+assert.ok(html.includes(notes.match(/<h3><a href="notes\/[^"]+\.html"/)[0]));
+assert.ok(html.includes(notes.match(/<a class="source" href="[^"]+"/)[0]));
 assert.ok(statSync(resolve(root, "assets/Huang_Hua_Yu_Resume.pdf")).size > 0);
 for (const file of ["index.html", "resume.html", "links.html", "script.js"]) {
   const content = readFileSync(resolve(root, file), "utf8");
   assert.ok(content.includes("https://www.linkedin.com/in/huayu-huang/"));
   assert.ok(!content.includes("%E6%A8%BA%E8%A3%95-%E9%BB%83-terryh") && !content.includes("linkedin.com/in/樺裕"));
 }
-console.log("PASS: 14 ordered projects, unique covers, filters, lab count, SEO, three sourced bilingual cases, résumé access, and consistent LinkedIn.");
+console.log("PASS: five projects and an archive link, unique covers, filters, lab count, SEO, three sourced bilingual cases, résumé access, and consistent LinkedIn.");
