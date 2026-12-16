@@ -1,0 +1,20 @@
+# TerryH Huang (黃樺裕) — LLM agent engineer
+
+> Portfolio of TerryH Huang (黃樺裕, Huang Hua Yu), an LLM agent engineer in Taipei, Taiwan. He builds and measures coding-agent systems: Agora (a cross-model harness for Claude Code and OpenAI Codex), Agent Kernel (an OS-inspired multi-agent runtime with JSONL tool traces) and Serendipity–Epiphany (Claude Code rules tested by ablation). Results on this site come from the projects' own experiment logs and state their sample sizes.
+
+## Projects
+
+- [Agora](https://github.com/cdexswzaq0110/Agora): open-source harness that turns Claude Code and Codex CLI into one reviewed software team — 11-stage role pipeline, cross-model review, hashed rollback, isolated git worktrees, subscription CLIs only
+- [Agent Kernel](https://github.com/cdexswzaq0110/Agent-System-Design): multi-agent runtime with scoped tools, bounded retries, a supervisor and replayable JSONL traces
+- [Serendipity–Epiphany](https://github.com/cdexswzaq0110/Serendipity-Epiphany): Claude Code rules, skills and hooks, each backed by a failure case and an ablation
+
+## Articles
+
+- [Is a multi-agent coding pipeline better than a single agent? One measured comparison](https://cdexswzaq0110.github.io/notes/2026-12-16-multi-agent-vs-single-agent-coding.html)
+- [What should an AI engineer ask first after an API timeout?](https://cdexswzaq0110.github.io/notes/2026-12-12-what-to-ask-after-an-api-timeout.html)
+
+## Optional
+
+- [Résumé](https://cdexswzaq0110.github.io/resume.html)
+- [Links](https://cdexswzaq0110.github.io/links.html)
+- [GitHub profile](https://github.com/cdexswzaq0110)

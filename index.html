@@ -123,8 +123,28 @@
                   "@type": "Answer",
                   "text": "He builds Agora for multi-agent review, Agent Kernel for tool tracing, and Serendipity–Epiphany for testing coding agent workflows."
                 }
+              },
+              {
+                "@type": "Question",
+                "name": "What is Agora?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Agora is an open-source coding-agent harness that turns Claude Code and OpenAI Codex CLI into one reviewed software team: an 11-stage role pipeline, cross-model review, rollback at every stage and isolated git worktrees, using subscription CLIs only, never a paid API key."
+                }
               }
             ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://github.com/cdexswzaq0110/Agora#software",
+            "name": "Agora",
+            "description": "Open-source harness that turns Claude Code and OpenAI Codex CLI into one reviewed software team with an 11-stage role pipeline, cross-model code review, hashed rollback and isolated git worktrees.",
+            "codeRepository": "https://github.com/cdexswzaq0110/Agora",
+            "programmingLanguage": ["Rust", "JavaScript", "Python"],
+            "runtimePlatform": "Windows",
+            "license": "https://opensource.org/licenses/MIT",
+            "keywords": "Claude Code, OpenAI Codex, AI coding agent, multi-agent, cross-model code review, agent harness",
+            "author": { "@id": "https://cdexswzaq0110.github.io/#person" }
           }
         ]
       }
@@ -292,7 +312,7 @@
                   <dl>
                     <div><dt data-zh="問題">Problem</dt><dd data-zh="Coding agent 常回報「完成」，卻沒有人真的驗過。要怎麼把工作交給 Claude Code 與 Codex，又知道哪些條件真的通過了？">Coding agents report success that nobody checked. How do you hand work to Claude Code and Codex and still know which requirements actually passed?</dd></div>
                     <div><dt data-zh="取捨">Decision</dt><dd data-zh="外層流程由程式寫死：Claude 分析與實作、Codex 設計與審查，修訂一定交給「不是審查者」的那一家。沒有指令、檔案或文件佐證的「通過」降為「無法確認」；所有改動在 git worktree 裡進行，你按套用才會動到你的資料夾。">Hard-code the outer workflow: Claude analyses and implements, Codex designs and reviews, and revisions go to whichever model did not review. A “pass” with no command, file, or document behind it is downgraded to “unconfirmed”. Work happens in a git worktree; nothing touches your folder until you apply it.</dd></div>
-                    <div><dt data-zh="限制">Boundary</dt><dd data-zh="完整流程只用真模型跑過少數幾次，12 題評估集目前只有 1 題有真實結果，還不能說比直接用 Claude Code 好。小題上約慢 5.6 倍（100 秒對 18 秒）；只在 Windows 驗證過，GitHub 上還沒有 CI。">The full flow has run against real models only a few times, and just 1 of 12 evaluation tasks has a real result — not enough to claim it beats Claude Code alone. On a small task it was about 5.6× slower (100 s vs 18 s). Windows only; no CI yet.</dd></div>
+                    <div><dt data-zh="限制">Boundary</dt><dd data-zh="GPT 主責的真模型流程 11 站全部核准（24 次呼叫、約 27 分鐘、23 個測試通過）；Claude 主責目前通過到 Architect。同一題單一 agent 只花 4 分 16 秒，盲審沒有高嚴重度問題，流程版有 2 個，原因是規劃站悄悄刪了一條需求。n=1，12 題評估集也只有 1 題有真實結果，還不能說流程比單一 agent 好。只在 Windows 驗證過，GitHub 上還沒有 CI。">A real-model run with GPT leading passed all 11 stages (24 calls, about 27 minutes, 23 tests passing); the Claude-led run has passed up to Architect. On the same task a single agent took 4 min 16 s and drew no high-severity objection in blind review, while the pipeline drew two, because Planning quietly dropped a requirement. n=1, and just 1 of 12 evaluation tasks has a real result, so it does not prove the pipeline beats a single agent. Windows only; no CI yet.</dd></div>
                   </dl>
                   <div class="case-links">
                     <a href="#case-agora" data-zh="案例永久連結">Case permalink</a>
@@ -580,10 +600,10 @@
           <div class="journal-grid">
           <section id="articles">
           <h2><a href="notes.html#articles" data-zh="AI 技術文章 →">AI articles →</a></h2>
-          <article class="story" lang="zh-Hant" id="2026-12-12-order-timeout">
-          <time datetime="2026-12-12">2026-12-12</time>
-          <h3><a href="notes/2026-12-12-order-timeout.html">API 逾時後，AI 工程師該先問什麼？ <span aria-hidden="true">↗</span></a></h3>
-          <p>先問「這次操作是否已經生效？」API 逾時只表示呼叫端沒能及時取得結果。若 AI Agent 代人取消訂單，應先查詢原請求的狀態，確認重試不會重複退款，再決定下一步。</p>
+          <article class="story" lang="en" id="2026-12-16-multi-agent-vs-single-agent-coding">
+          <time datetime="2026-12-16">2026-12-16</time>
+          <h3><a href="notes/2026-12-16-multi-agent-vs-single-agent-coding.html">Is a multi-agent coding pipeline better than a single agent? One measured comparison <span aria-hidden="true">↗</span></a></h3>
+          <p>Not automatically. On the same small task, a single coding agent finished in 4 minutes 16 seconds with 23 passing tests, while an 11-stage multi-agent pipeline took about 27 minutes and 24 model calls for the same 23 passing tests. In a blind review the single agent's code drew no high-severity objection; the pipeline's code drew two, both caused by a requirement dropped at the planning stage.</p>
           </article>
           </section>
           <section id="daily">
@@ -827,6 +847,12 @@
               <h3 data-zh="黃樺裕在做什麼？">What does TerryH Huang work on?</h3>
               <p class="project-description" data-zh="他用 Agora 做多代理協作與審查，用 Agent Kernel 追蹤工具呼叫，並用 Serendipity–Epiphany 評估程式開發工作流。">
                 He builds Agora for multi-agent review, Agent Kernel for tool tracing, and Serendipity–Epiphany for testing coding agent workflows.
+              </p>
+            </article>
+            <article>
+              <h3 data-zh="Agora 是什麼？">What is Agora?</h3>
+              <p class="project-description" data-zh="Agora 是開源的 coding agent harness，把 Claude Code 和 OpenAI Codex CLI 組成一支有審查的軟體團隊：11 站角色流程、跨家模型審查、每站可退回、在隔離的 git worktree 實作，只用訂閱 CLI，不用付費 API key。">
+                Agora is an open-source coding-agent harness that turns Claude Code and OpenAI Codex CLI into one reviewed software team: an 11-stage role pipeline, cross-model review, rollback at every stage and isolated git worktrees, using subscription CLIs only, never a paid API key.
               </p>
             </article>
           </div>

@@ -72,14 +72,17 @@ function parseArticle(file) {
   flush();
   if (code !== null || !blocks.length) throw Error("Unclosed code block or missing body: " + file);
   const id = file.slice(0, -3);
-  return { id, date, title: heading.slice(2).trim(), summary, body: blocks.join("\n"), href: "notes/" + id + ".html" };
+  const title = heading.slice(2).trim();
+  // An article without CJK characters in its title is published as English.
+  const lang = /[\u4e00-\u9fff]/.test(title) ? "zh-Hant" : "en";
+  return { id, date, title, lang, summary, body: blocks.join("\n"), href: "notes/" + id + ".html" };
 }
 
 const articles = readdirSync(path(".")).filter(name => /^\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.md$/.test(name))
   .sort().reverse().map(parseArticle);
 
-function preview({ id, date, title, href, summary }) {
-  return `<article class="story" lang="zh-Hant" id="${id}">
+function preview({ id, date, title, href, summary, lang }) {
+  return `<article class="story" lang="${lang}" id="${id}">
 <time datetime="${date}">${date}</time>
 <h3><a href="${href}">${escape(title)} <span aria-hidden="true">↗</span></a></h3>
 <p>${escape(summary)}</p>
@@ -87,8 +90,8 @@ function preview({ id, date, title, href, summary }) {
 }
 
 function columns(home) {
-  const articleHeading = home ? '<a href="notes.html#articles" data-zh="AI 技術文章 →">AI articles →</a>' : 'AI 技術文章';
-  const dailyHeading = home ? '<a href="notes.html#daily" data-zh="每日情報 →">Daily intelligence →</a>' : '每日情報';
+  const articleHeading = home ? '<a href="notes.html#articles" data-zh="AI 技術文章 →">AI articles →</a>' : 'AI articles';
+  const dailyHeading = home ? '<a href="notes.html#daily" data-zh="每日情報 →">Daily intelligence →</a>' : 'Daily intelligence';
   return `<div class="journal-grid">
 <section id="articles">
 <h2>${articleHeading}</h2>
@@ -109,13 +112,15 @@ const author = {
 function page(article) {
   const prefix = article ? "../" : "";
   const url = base + (article?.href || "notes.html");
-  const name = article?.title || "AI 工程筆記與每日情報";
+  const lang = article?.lang || "en";
+  const en = lang === "en";
+  const name = article?.title || "AI engineering notes and daily intelligence";
   const title = escape(name) + " | 黃樺裕 (TerryH Huang)";
-  const description = article?.summary || "黃樺裕的 AI 工程筆記，記錄 LLM Agent 的工具調用、工作流與驗收方法，並整理從 Agora 挑選的每日情報。";
+  const description = article?.summary || "AI engineering notes by TerryH Huang (黃樺裕) on LLM agent tool use, workflows and acceptance testing, plus daily intelligence picked with Agora.";
   const schema = {
     "@context": "https://schema.org",
     "@type": article ? "BlogPosting" : "CollectionPage",
-    url, name, description, author, inLanguage: "zh-Hant",
+    url, name, description, author, inLanguage: article ? lang : ["en", "zh-Hant"],
     isPartOf: { "@id": base + "#website" },
     ...(article ? {
       headline: name, datePublished: article.date, mainEntityOfPage: url,
@@ -125,17 +130,17 @@ function page(article) {
   };
   // Prevent article text containing </script> from terminating the JSON-LD block.
   const json = JSON.stringify(schema, null, 2).replaceAll("<", "\\u003c");
-  const byline = `<a rel="author" href="${prefix}index.html#about">黃樺裕（TerryH Huang）</a>`;
+  const byline = `<a rel="author" href="${prefix}index.html#about">${en ? "TerryH Huang (黃樺裕)" : "黃樺裕（TerryH Huang）"}</a>`;
   const content = article ? `<article class="reader">
-<a class="back" href="../notes.html#${article.id}">← AI 技術文章</a>
+<a class="back" href="../notes.html#${article.id}">${en ? "← AI articles" : "← AI 技術文章"}</a>
 <h1>${escape(name)}</h1>
 <div class="byline">${byline}<time datetime="${article.date}">${article.date}</time></div>
 ${article.body}
-</article>` : `<h1>AI 工程筆記<span>.</span></h1>
-<p>${byline}記錄 LLM Agent 的工具調用、工作流與驗收方法，並整理從 Agora 挑選的每日情報。</p>
+</article>` : `<h1>AI engineering notes<span>.</span></h1>
+<p>${byline} writes about LLM agent tool use, workflows and acceptance testing, with daily intelligence picked with Agora. Some articles and the daily digest are in Traditional Chinese.</p>
 ${columns(false)}`;
   return `<!doctype html>
-<html lang="zh-Hant">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -144,7 +149,7 @@ ${columns(false)}`;
 <meta name="description" content="${escape(description)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="${article ? "article" : "website"}">
-<meta property="og:locale" content="zh_TW">
+<meta property="og:locale" content="${en ? "en_US" : "zh_TW"}">
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${escape(description)}">
@@ -154,9 +159,9 @@ ${columns(false)}`;
 <link rel="stylesheet" href="${prefix}notes/style.css?v=3">
 </head>
 <body class="notes-page">
-<header><a href="${prefix}index.html" lang="en">← Terry H.</a><nav aria-label="筆記導覽"><a href="${prefix}notes.html#articles">技術文章</a><a href="${prefix}notes.html#daily">每日情報</a></nav></header>
+<header><a href="${prefix}index.html" lang="en">← Terry H.</a><nav aria-label="${en ? "Notes" : "筆記導覽"}"><a href="${prefix}notes.html#articles">${en ? "Articles" : "技術文章"}</a><a href="${prefix}notes.html#daily">${en ? "Daily intelligence" : "每日情報"}</a></nav></header>
 <main>${content}</main>
-<footer><a href="${prefix}index.html#work">查看作品 ↗</a><a href="#">回到頁首 ↑</a></footer>
+<footer><a href="${prefix}index.html#work">${en ? "See my work ↗" : "查看作品 ↗"}</a><a href="#">${en ? "Back to top ↑" : "回到頁首 ↑"}</a></footer>
 </body></html>
 `;
 }
@@ -178,8 +183,8 @@ const home = `      <section class="section journal" id="notes" aria-labelledby=
 ${columns(true).replace(/^/gm, "          ")}
         </div>
       </section>`;
-const urls = ["notes.html", ...articles.map(a => a.href)].map(href =>
-  `  <url><loc>${base}${href}</loc></url>`).join("\n");
+const urls = [{ href: "notes.html", date: articles[0]?.date }, ...articles].map(({ href, date }) =>
+  `  <url><loc>${base}${href}</loc>${date ? `<lastmod>${date}</lastmod>` : ""}</url>`).join("\n");
 const outputs = new Map([
   ["../index.html", insert("../index.html", home)],
   ["../sitemap.xml", insert("../sitemap.xml", urls)],
