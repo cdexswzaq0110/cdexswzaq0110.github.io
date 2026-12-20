@@ -13,11 +13,32 @@ const url = process.env.PORTFOLIO_URL || "http://127.0.0.1:8765/";
     document.querySelector(".hero").classList.contains("is-visible") &&
     !document.documentElement.classList.contains("is-loading"));
 
+  async function checkPortrait(page) {
+    const coffee = page.locator(".hero .portrait-media img");
+    await coffee.evaluate(el => el.decode());
+    assert.equal(await coffee.getAttribute("src"), "assets/cappuccino.webp");
+    const image = page.locator("#about .about-photo");
+    await image.evaluate(el => el.decode());
+    assert.ok(await image.isVisible());
+    const ratio = await coffee.evaluate(el => el.clientWidth / el.clientHeight);
+    assert.ok(Math.abs(ratio - 3 / 4) < 0.01, "Coffee must fit its 3:4 frame at every viewport.");
+    const {width, height} = await image.evaluate(el => ({ width: el.clientWidth, height: el.clientHeight }));
+    assert.ok(width <= (page.viewportSize().width < 700 ? 88 : 112));
+    assert.ok(Math.abs(width / height - 4 / 5) < 0.01, "Keep the original portrait ratio.");
+    const preview = await page.locator('meta[property="og:image"]').getAttribute("content");
+    const src = await image.evaluate(el => el.currentSrc);
+    assert.equal(new URL(src).pathname, new URL(preview).pathname);
+    assert.ok(await image.evaluate(el =>
+      el.naturalWidth === Number(el.getAttribute("width")) &&
+      el.naturalHeight === Number(el.getAttribute("height"))));
+  }
+
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: "no-preference" });
     watch(page);
     await page.goto(url);
     await ready(page);
+    await checkPortrait(page);
     assert.equal(await page.locator(".grain").evaluate(el => getComputedStyle(el).animationName), "grain-shift");
     const canvasBefore = await page.locator(".hero-canvas").evaluate(el => el.toDataURL());
     await page.waitForTimeout(200);
@@ -85,6 +106,7 @@ const url = process.env.PORTFOLIO_URL || "http://127.0.0.1:8765/";
     assert.equal(await page.locator("#case-agent-kernel").evaluate(el => el.open), true);
     await page.locator("[data-lang-toggle]").click();
     assert.equal(await page.locator("html").getAttribute("lang"), "zh-Hant");
+    assert.equal(await page.locator(".hero-copy .eyebrow").textContent(), "LLM 應用工程師");
     assert.ok((await summary.textContent()).includes("每一步"));
     assert.ok((await page.locator("#case-agent-kernel .case-content").textContent()).includes("離線模擬"));
     assert.equal(await page.locator("#case-agent-kernel").evaluate(el => el.open), true, "Language switching must preserve the open case.");
@@ -135,6 +157,7 @@ const url = process.env.PORTFOLIO_URL || "http://127.0.0.1:8765/";
     watch(mobile);
     await mobile.goto(url);
     await ready(mobile);
+    await checkPortrait(mobile);
     await mobile.locator("#case-serendipity > summary").click();
     assert.equal(await mobile.locator("#case-serendipity").evaluate(el => el.open), true);
     assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
@@ -153,11 +176,17 @@ const url = process.env.PORTFOLIO_URL || "http://127.0.0.1:8765/";
     await story.click();
     assert.equal(await mobile.locator(".reader h1").textContent(), headline);
     assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-    await mobile.locator(".reader .back").click();
+    const back = mobile.locator(".reader .back");
+    const returnURL = new URL(await back.getAttribute("href"), mobile.url());
+    await back.click();
+    await mobile.waitForURL(returnURL.href);
+    await mobile.locator(".story:target").waitFor({ state: "visible" });
+    assert.equal((await mobile.locator(".story:target h3 a").textContent()).replace("↗", "").trim(), headline);
     assert.ok(await mobile.locator(".story:target").isVisible());
     console.log("PASS: mobile daily digest, article and return link.");
     const noJS = await browser.newPage({ javaScriptEnabled: false });
     await noJS.goto(url);
+    await checkPortrait(noJS);
     assert.equal(await noJS.locator(".project-card:visible").count(), 6);
     assert.equal(await noJS.locator(".journal .story a").count(), 1);
     const dimensions = await noJS.locator(".project-visual img").evaluateAll(async images => {

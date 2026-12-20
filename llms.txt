@@ -1,6 +1,9 @@
-# TerryH Huang (黃樺裕) — LLM agent engineer
+# TerryH Huang (黃樺裕) — LLM Application Engineer
 
-> Portfolio of TerryH Huang (黃樺裕, Huang Hua Yu), an LLM agent engineer in Taipei, Taiwan. He builds and measures coding-agent systems: Agora (a cross-model harness for Claude Code and OpenAI Codex), Agent Kernel (an OS-inspired multi-agent runtime with JSONL tool traces) and Serendipity–Epiphany (Claude Code rules tested by ablation). Results on this site come from the projects' own experiment logs and state their sample sizes.
+> Portfolio of TerryH Huang (黃樺裕, Huang Hua Yu), an LLM application engineer in Taipei, Taiwan. He builds and measures coding-agent systems: Agora (a cross-model harness for Claude Code and OpenAI Codex), Agent Kernel (an OS-inspired multi-agent runtime with JSONL tool traces) and Serendipity–Epiphany (Claude Code rules tested by ablation). Results on this site come from the projects' own experiment logs and state their sample sizes.
+
+- [Portfolio and engineering case studies](https://cdexswzaq0110.github.io/)
+- [LinkedIn](https://www.linkedin.com/in/huayu-huang/)
 
 ## Projects
 

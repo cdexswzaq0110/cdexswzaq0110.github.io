@@ -44,6 +44,10 @@ python -m http.server 8765 --bind 127.0.0.1
 
 ## 搜尋曝光與 AI 引用
 
+首屏沿用並預載咖啡照片 `assets/cappuccino.webp`。「關於我」的小幅個人照片使用 LinkedIn 無框原圖 `assets/huang-hua-yu-terryh.jpg`（720 × 900）。更新時保留原始比例，確認照片可公開且不含位置資訊。同步更新「關於我」圖片、分享預覽、ProfilePage.primaryImageOfPage 及首頁、履歷和連結頁的 Person.image。只使用網站上的固定網址。
+
+主要職稱為 LLM Application Engineer。修改定位時同步檢查 `llms.txt`、中英文簡介、終端機自介與結構化資料。首頁 FAQ 應與可見英文問答相符。執行 `node tests/portfolio.mjs`，再查看桌機和手機的照片裁切。
+
 - **SEO**　首頁、履歷、連結頁與文章共用 `https://cdexswzaq0110.github.io/#person`。首頁的 `ProfilePage.mainEntity` 指向作者。網站地圖只收錄各頁主要網址。用 [Google 個人資料頁指南](https://developers.google.com/search/docs/appearance/structured-data/profile-page) 核對人物標記。
 - **GEO**　案例保留可追查的專案連結、實驗條件與限制。更新數據時同步修改中英文和引用來源。搜尋爬蟲沿用公開讀取設定，參考 [Google 的 AI 搜尋指南](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) 與 [OpenAI 爬蟲說明](https://developers.openai.com/api/docs/bots)。
 - **AEO**　文章標題提出具體問題，第一段直接回答，再補例子和驗證方法。第一段同時是預覽與搜尋描述，檔名日期用作發布日期。產生器將作者、標題、日期與主要網址寫入 [BlogPosting](https://developers.google.com/search/docs/appearance/structured-data/article)。不要在公開資料夾放草稿或私人對話。

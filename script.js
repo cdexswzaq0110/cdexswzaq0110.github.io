@@ -3026,8 +3026,8 @@ function initTerminal() {
 
       case "whoami":
         print(t(
-          "TerryH Huang (黃樺裕) — LLM Agent Engineer, Taipei.",
-          "黃樺裕（TerryH Huang）——在台北的 LLM Agent 工程師。",
+          "TerryH Huang (黃樺裕) — LLM Application Engineer, Taipei.",
+          "黃樺裕（TerryH Huang）——在台北的 LLM 應用工程師。",
         ));
         break;
 
