@@ -137,6 +137,29 @@
 .notes-page a[rel="author"] { color: #794829; text-decoration: underline; text-underline-offset: .22em; }
 .reader p { font-size: 1.1rem; margin-block: .85em; }
 .reader h2 { margin: 1.9em 0 .45em; font-size: 1.4rem; }
+.reader:lang(zh-Hant) h1 { letter-spacing: 0; line-height: 1.45; }
+.reader h3 { margin: 1.65em 0 .5em; font-size: 1.16rem; color: #633f2c; }
+.reader .source {
+  display: flex;
+  gap: 1em;
+  justify-content: space-between;
+  color: #794829;
+  font-size: .98rem;
+  padding: .7rem 0;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+.table-wrap { overflow-x: auto; margin: 1.4em 0; }
+.reader table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+.reader th, .reader td {
+  min-width: 8em;
+  padding: .75em;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #cfc8be;
+}
+.reader thead { background: #eae4da; }
+.reader tbody th { color: #69452c; }
 .reader pre {
   overflow-x: auto;
   background: #242220;

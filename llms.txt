@@ -1,6 +1,9 @@
-# TerryH Huang (黃樺裕) — LLM agent engineer
+# TerryH Huang (黃樺裕) — LLM Application Engineer
 
-> Portfolio of TerryH Huang (黃樺裕, Huang Hua Yu), an LLM agent engineer in Taipei, Taiwan. He builds and measures coding-agent systems: Agora (a cross-model harness for Claude Code and OpenAI Codex), Agent Kernel (an OS-inspired multi-agent runtime with JSONL tool traces) and Serendipity–Epiphany (Claude Code rules tested by ablation). Results on this site come from the projects' own experiment logs and state their sample sizes.
+> Portfolio of TerryH Huang (黃樺裕, Huang Hua Yu), an LLM application engineer in Taipei, Taiwan. He builds and measures coding-agent systems: Agora (a cross-model harness for Claude Code and OpenAI Codex), Agent Kernel (an OS-inspired multi-agent runtime with JSONL tool traces) and Serendipity–Epiphany (Claude Code rules tested by ablation). Results on this site come from the projects' own experiment logs and state their sample sizes.
+
+- [Portfolio and engineering case studies](https://cdexswzaq0110.github.io/)
+- [LinkedIn](https://www.linkedin.com/in/huayu-huang/)
 
 ## Projects
 
@@ -10,6 +13,10 @@
 
 ## Articles
 
+- [硬體狂熱、軟體寒冬：AI 時代還會有下一波軟體爆發潮嗎？](https://cdexswzaq0110.github.io/notes/2026-12-20-software-winter.html)
+- [台灣每月徵十萬名 AI 人才，為什麼初階軟體工程師還是覺得難找？](https://cdexswzaq0110.github.io/notes/2026-12-20-software-hiring-taiwan.html)
+- [2027 年全球軟體支出預估多 2,150 億美元，誰能拿到這筆錢？](https://cdexswzaq0110.github.io/notes/2026-12-20-software-budgets.html)
+- [AI Agent 跑了 72 億個工作單位，究竟替客戶做完多少事？](https://cdexswzaq0110.github.io/notes/2026-12-20-agent-work-units.html)
 - [Is a multi-agent coding pipeline better than a single agent? One measured comparison](https://cdexswzaq0110.github.io/notes/2026-12-16-multi-agent-vs-single-agent-coding.html)
 - [What should an AI engineer ask first after an API timeout?](https://cdexswzaq0110.github.io/notes/2026-12-12-what-to-ask-after-an-api-timeout.html)
 

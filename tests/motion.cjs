@@ -13,11 +13,66 @@ const url = process.env.PORTFOLIO_URL || "http://127.0.0.1:8765/";
     document.querySelector(".hero").classList.contains("is-visible") &&
     !document.documentElement.classList.contains("is-loading"));
 
+  async function checkPortrait(page) {
+    const coffee = page.locator(".hero .portrait-media img");
+    await coffee.evaluate(el => el.decode());
+    assert.equal(await coffee.getAttribute("src"), "assets/cappuccino.webp");
+    const image = page.locator("#about .about-photo");
+    await image.evaluate(el => el.decode());
+    assert.ok(await image.isVisible());
+    const ratio = await coffee.evaluate(el => el.clientWidth / el.clientHeight);
+    assert.ok(Math.abs(ratio - 3 / 4) < 0.01, "Coffee must fit its 3:4 frame at every viewport.");
+    const {width, height} = await image.evaluate(el => ({ width: el.clientWidth, height: el.clientHeight }));
+    assert.ok(width <= (page.viewportSize().width < 700 ? 88 : 112));
+    assert.ok(Math.abs(width / height - 4 / 5) < 0.01, "Keep the original portrait ratio.");
+    const preview = await page.locator('meta[property="og:image"]').getAttribute("content");
+    const src = await image.evaluate(el => el.currentSrc);
+    assert.equal(new URL(src).pathname, new URL(preview).pathname);
+    assert.ok(await image.evaluate(el =>
+      el.naturalWidth === Number(el.getAttribute("width")) &&
+      el.naturalHeight === Number(el.getAttribute("height"))));
+  }
+
+  async function checkBoundary(page, touch = false) {
+    const canvas = page.locator("[data-knn-canvas]");
+    const count = page.locator("[data-knn-count]");
+    const status = page.locator("[data-knn-feedback]");
+    const add = async (x, y) => {
+      await canvas.scrollIntoViewIfNeeded();
+      const box = await canvas.boundingBox();
+      const position = { x: x * box.width, y: y * box.height };
+      if (touch) await canvas.tap({ position });
+      else await canvas.click({ position });
+    };
+    assert.equal(await count.textContent(), "22");
+    await page.locator('[data-knn-class="1"]').click();
+    await add(.92, .58);
+    assert.equal(await count.textContent(), "23");
+    assert.match(await status.textContent(), /Point 23 · Class B · Boundary unchanged/);
+    await page.locator('[data-knn-class="0"]').click();
+    await add(.82, .82);
+    await add(.86, .78);
+    await add(.88, .83);
+    assert.equal(await count.textContent(), "26");
+    assert.match(await status.textContent(), /Point 26 · Class A · Boundary moved/);
+    if (!touch) {
+      await page.locator("[data-lang-toggle]").click();
+      assert.match(await status.textContent(), /第 26 點 · A 類 · 邊界移動/);
+      assert.match(await page.locator(".lab-card-boundary .lab-readout").textContent(), /留一驗證準確率/);
+      await page.locator("[data-lang-toggle]").click();
+    }
+    await page.locator("[data-knn-reset]").click();
+    assert.equal(await count.textContent(), "22");
+    assert.match(await status.textContent(), /without its own vote/);
+    console.log("PASS: k-NN counts, unchanged and changed boundaries, reset", touch ? "touch" : "mouse");
+  }
+
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: "no-preference" });
     watch(page);
     await page.goto(url);
     await ready(page);
+    await checkPortrait(page);
     assert.equal(await page.locator(".grain").evaluate(el => getComputedStyle(el).animationName), "grain-shift");
     const canvasBefore = await page.locator(".hero-canvas").evaluate(el => el.toDataURL());
     await page.waitForTimeout(200);
@@ -85,6 +140,7 @@ const url = process.env.PORTFOLIO_URL || "http://127.0.0.1:8765/";
     assert.equal(await page.locator("#case-agent-kernel").evaluate(el => el.open), true);
     await page.locator("[data-lang-toggle]").click();
     assert.equal(await page.locator("html").getAttribute("lang"), "zh-Hant");
+    assert.equal(await page.locator(".hero-copy .eyebrow").textContent(), "LLM 應用工程師");
     assert.ok((await summary.textContent()).includes("每一步"));
     assert.ok((await page.locator("#case-agent-kernel .case-content").textContent()).includes("離線模擬"));
     assert.equal(await page.locator("#case-agent-kernel").evaluate(el => el.open), true, "Language switching must preserve the open case.");
@@ -135,6 +191,7 @@ const url = process.env.PORTFOLIO_URL || "http://127.0.0.1:8765/";
     watch(mobile);
     await mobile.goto(url);
     await ready(mobile);
+    await checkPortrait(mobile);
     await mobile.locator("#case-serendipity > summary").click();
     assert.equal(await mobile.locator("#case-serendipity").evaluate(el => el.open), true);
     assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
@@ -143,6 +200,7 @@ const url = process.env.PORTFOLIO_URL || "http://127.0.0.1:8765/";
     assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await mobile.locator('[data-filter="agents"]').click();
     assert.equal(await mobile.locator(".project-card:not(.is-filtered)").count(), 3);
+    await checkBoundary(mobile, true);
     await mobile.locator("#daily h2 a").click();
     await mobile.waitForURL("**/notes.html#daily");
     assert.ok(await mobile.locator("#daily .source").count());
@@ -153,11 +211,17 @@ const url = process.env.PORTFOLIO_URL || "http://127.0.0.1:8765/";
     await story.click();
     assert.equal(await mobile.locator(".reader h1").textContent(), headline);
     assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-    await mobile.locator(".reader .back").click();
+    const back = mobile.locator(".reader .back");
+    const returnURL = new URL(await back.getAttribute("href"), mobile.url());
+    await back.click();
+    await mobile.waitForURL(returnURL.href);
+    await mobile.locator(".story:target").waitFor({ state: "visible" });
+    assert.equal((await mobile.locator(".story:target h3 a").textContent()).replace("↗", "").trim(), headline);
     assert.ok(await mobile.locator(".story:target").isVisible());
     console.log("PASS: mobile daily digest, article and return link.");
     const noJS = await browser.newPage({ javaScriptEnabled: false });
     await noJS.goto(url);
+    await checkPortrait(noJS);
     assert.equal(await noJS.locator(".project-card:visible").count(), 6);
     assert.equal(await noJS.locator(".journal .story a").count(), 1);
     const dimensions = await noJS.locator(".project-visual img").evaluateAll(async images => {
@@ -169,6 +233,9 @@ const url = process.env.PORTFOLIO_URL || "http://127.0.0.1:8765/";
     assert.equal(await noJS.locator("#case-agent-kernel .case-content").isVisible(), true);
     await page.goto(new URL("index.html#case-agent-kernel", url).href);
     assert.equal(await page.locator("#case-agent-kernel").evaluate(el => el.open), true, "A résumé deep link must open its case.");
+    await page.goto(url);
+    await ready(page);
+    await checkBoundary(page);
     for (const file of ["resume.html", "links.html"]) {
       await page.goto(new URL(file, url).href);
       assert.ok(await page.locator('a[href="https://www.linkedin.com/in/huayu-huang/"]').count());

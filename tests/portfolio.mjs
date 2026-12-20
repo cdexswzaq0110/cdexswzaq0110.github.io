@@ -114,11 +114,43 @@ function checkMetadata(source, path) {
 const graph = checkMetadata(html, "")["@graph"];
 const person = graph.find(item => item["@type"] === "Person");
 assert.equal(person["@id"], base + "#person");
-assert.equal(graph.find(item => item["@type"] === "ProfilePage").mainEntity["@id"], person["@id"]);
+const profile = graph.find(item => item["@type"] === "ProfilePage");
+assert.equal(profile.mainEntity["@id"], person["@id"]);
+assert.equal(person.jobTitle, "LLM Application Engineer");
+const hero = html.split('id="top"')[1].split("</section>")[0];
+const about = html.split('id="about"')[1].split("</section>")[0];
+const portrait = about.match(/<img class="about-photo"[^>]+>/)[0];
+const portraitPath = portrait.match(/src="([^"]+)"/)[1];
+assert.match(portraitPath, /^assets\/[\w-]+\.(jpg|webp|png)$/);
+assert.ok(statSync(resolve(root, portraitPath)).size > 0);
+assert.ok(portrait.includes(person.name) && portrait.includes("TerryH Huang"));
+assert.equal(person.image, base + portraitPath);
+assert.equal(profile.primaryImageOfPage["@type"], "ImageObject");
+assert.equal(profile.primaryImageOfPage.contentUrl, person.image);
+for (const dimension of ["width", "height"]) {
+  const size = profile.primaryImageOfPage[dimension];
+  assert.ok(portrait.includes(dimension + '="' + size + '"'));
+  assert.ok(html.includes('property="og:image:' + dimension + '" content="' + size + '"'));
+}
+assert.ok(!hero.includes(portraitPath));
+assert.ok(hero.includes('src="assets/cappuccino.webp"'));
+assert.ok(statSync(resolve(root, "assets/cappuccino.webp")).size > 0);
+assert.ok(html.includes('rel="preload" as="image" href="assets/cappuccino.webp"'));
+for (const tag of ["og:image", "twitter:image"]) {
+  assert.ok(html.includes('"' + tag + '" content="' + person.image + '"'), tag);
+}
+const faq = graph.find(item => item["@type"] === "FAQPage");
+const visibleFAQ = html.split('id="faq"')[1].split("</section>")[0];
+for (const question of faq.mainEntity) {
+  assert.ok(visibleFAQ.includes(question.name));
+  assert.ok(visibleFAQ.includes(question.acceptedAnswer.text), question.name);
+}
+assert.ok(readFileSync(resolve(root, "llms.txt"), "utf8").includes(person.jobTitle));
 for (const file of ["links.html", "resume.html"]) {
   const page = checkMetadata(readFileSync(resolve(root, file), "utf8"), file);
   assert.equal(page.about["@id"], person["@id"]);
   assert.equal(page.about.jobTitle, person.jobTitle);
+  assert.equal(page.about.image, person.image);
 }
 for (const [_, id, content] of cases) assert.ok(content.includes(`href="#${id}"`));
 const journal = checkMetadata(notes, "notes.html");
@@ -151,4 +183,4 @@ for (const file of ["index.html", "resume.html", "links.html", "script.js"]) {
   assert.ok(content.includes("https://www.linkedin.com/in/huayu-huang/"));
   assert.ok(!content.includes("%E6%A8%BA%E8%A3%95-%E9%BB%83-terryh") && !content.includes("linkedin.com/in/樺裕"));
 }
-console.log("PASS: five projects and an archive link, unique covers, filters, lab count, SEO, three sourced bilingual cases, résumé access, and consistent LinkedIn.");
+console.log("PASS: five projects and an archive link, unique covers, filters, lab count, portrait metadata, FAQ, SEO, three sourced bilingual cases, résumé access, and consistent LinkedIn.");

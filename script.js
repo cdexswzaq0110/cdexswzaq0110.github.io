@@ -1479,6 +1479,9 @@ function initBoundaryLab() {
   const CELL = 16;
   const width = canvas.width;
   const height = canvas.height;
+  const feedback = document.querySelector("[data-knn-feedback]");
+  const field = new Uint8Array(Math.ceil(width / CELL) * Math.ceil(height / CELL));
+  let lastChange = null;
   const palette = [
     { fill: "#111111", ring: "#111111", field: "17, 17, 17" },
     { fill: "#f5f5f5", ring: "#111111", field: "163, 130, 96" },
@@ -1531,11 +1534,15 @@ function initBoundaryLab() {
   }
 
   function draw() {
+    let changed = 0;
+    let cell = 0;
     context.clearRect(0, 0, width, height);
 
     for (let x = 0; x < width; x += CELL) {
       for (let y = 0; y < height; y += CELL) {
         const { label, confidence } = classify((x + CELL / 2) / width, (y + CELL / 2) / height);
+        if (field[cell] !== label) changed += 1;
+        field[cell++] = label;
         const alpha = (0.06 + confidence * 0.13).toFixed(3);
 
         context.fillStyle = `rgba(${palette[label].field}, ${alpha})`;
@@ -1555,6 +1562,7 @@ function initBoundaryLab() {
       context.fill();
       context.stroke();
     });
+    return changed;
   }
 
   /* Leave-one-out: scoring a point against itself would be free marks. */
@@ -1577,10 +1585,31 @@ function initBoundaryLab() {
     accuracyOut.textContent = `${Math.round((correct / points.length) * 100)}%`;
   }
 
-  function refresh() {
-    draw();
-    report();
+  function showFeedback() {
+    if (!feedback) return;
+    const zh = root.lang === "zh-Hant";
+    if (lastChange === null) {
+      feedback.textContent = zh ? "驗證時，每個點都不投給自己。" : "Each point is scored without its own vote.";
+      return;
+    }
+
+    const label = points.at(-1).label === 0 ? "A" : "B";
+    const result = zh
+      ? (lastChange ? "邊界移動，" + lastChange + " 格改變分類" : "邊界未移動，各格多數票不變")
+      : (lastChange ? "Boundary moved · cells changed: " + lastChange : "Boundary unchanged · same majority in every cell");
+    feedback.textContent = zh
+      ? "第 " + points.length + " 點 · " + label + " 類 · " + result
+      : "Point " + points.length + " · Class " + label + " · " + result;
   }
+
+  function refresh(added = false) {
+    const changed = draw();
+    lastChange = added ? changed : null;
+    report();
+    showFeedback();
+  }
+
+  document.addEventListener("langchange", showFeedback);
 
   function addPoint(event) {
     const bounds = canvas.getBoundingClientRect();
@@ -1589,7 +1618,7 @@ function initBoundaryLab() {
 
     points.push({ x, y, label: active });
     hint?.setAttribute("data-spent", "");
-    refresh();
+    refresh(true);
   }
 
   canvas.addEventListener("pointerdown", (event) => {
@@ -3026,8 +3055,8 @@ function initTerminal() {
 
       case "whoami":
         print(t(
-          "TerryH Huang (黃樺裕) — LLM Agent Engineer, Taipei.",
-          "黃樺裕（TerryH Huang）——在台北的 LLM Agent 工程師。",
+          "TerryH Huang (黃樺裕) — LLM Application Engineer, Taipei.",
+          "黃樺裕（TerryH Huang）——在台北的 LLM 應用工程師。",
         ));
         break;
 

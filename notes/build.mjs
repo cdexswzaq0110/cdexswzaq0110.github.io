@@ -39,6 +39,19 @@ function parseArticle(file) {
   const [heading, ...lines] = read(file).trim().split("\n");
   if (!heading.startsWith("# ") || !heading.slice(2).trim()) throw Error("Missing title: " + file);
   const blocks = [];
+  let table = [];
+  function flushTable() {
+    if (!table.length) return;
+    const [header, divider, ...rows] = table;
+    if (!rows.length || table.some(row => row.length !== header.length) ||
+        !divider.every(cell => /^-{3,}$/.test(cell))) throw Error("Malformed table in " + file);
+    const headings = header.map(cell => '<th scope="col">' + escape(cell) + '</th>').join("");
+    const body = rows.map(([key, ...values]) =>
+      '<tr><th scope="row">' + escape(key) + '</th>' + values.map(v => '<td>' + escape(v) + '</td>').join("") + '</tr>');
+    blocks.push('<div class="table-wrap" tabindex="0" role="region" aria-label="' + escape(header.join(" · ")) +
+      '"><table><thead><tr>' + headings + '</tr></thead><tbody>' + body.join("") + '</tbody></table></div>');
+    table = [];
+  }
   let paragraph = [];
   let code = null;
   let summary = "";
@@ -50,6 +63,12 @@ function parseArticle(file) {
     paragraph = [];
   }
   for (const line of lines) {
+    if (code === null && line.startsWith("|") && line.endsWith("|")) {
+      flush();
+      table.push(line.slice(1, -1).split("|").map(cell => cell.trim()));
+      continue;
+    }
+    flushTable();
     if (code !== null) {
       if (line.trim() !== "```") {
         code.push(line);
@@ -60,6 +79,14 @@ function parseArticle(file) {
     } else if (line.startsWith("```")) {
       flush();
       code = [];
+    } else if (line.startsWith("### ")) {
+      flush();
+      blocks.push("<h3>" + escape(line.slice(4)) + "</h3>");
+    } else if (line.startsWith("[") && line.endsWith(")")) {
+      flush();
+      const link = /^\[([^\]]+)\]\((https:\/\/\S+)\)$/.exec(line);
+      if (!link) throw Error("Invalid source in " + file);
+      blocks.push(renderLink({ title: link[1], url: link[2] }));
     } else if (line.startsWith("## ")) {
       flush();
       blocks.push(`<h2>${escape(line.slice(3))}</h2>`);
@@ -70,6 +97,7 @@ function parseArticle(file) {
     }
   }
   flush();
+  flushTable();
   if (code !== null || !blocks.length) throw Error("Unclosed code block or missing body: " + file);
   const id = file.slice(0, -3);
   const title = heading.slice(2).trim();
@@ -116,7 +144,7 @@ function page(article) {
   const en = lang === "en";
   const name = article?.title || "AI engineering notes and daily intelligence";
   const title = escape(name) + " | 黃樺裕 (TerryH Huang)";
-  const description = article?.summary || "AI engineering notes by TerryH Huang (黃樺裕) on LLM agent tool use, workflows and acceptance testing, plus daily intelligence picked with Agora.";
+  const description = article?.summary || "AI engineering notes by TerryH Huang (黃樺裕) on LLM agents, testing and the software industry, plus daily intelligence picked with Agora.";
   const schema = {
     "@context": "https://schema.org",
     "@type": article ? "BlogPosting" : "CollectionPage",
@@ -137,7 +165,7 @@ function page(article) {
 <div class="byline">${byline}<time datetime="${article.date}">${article.date}</time></div>
 ${article.body}
 </article>` : `<h1>AI engineering notes<span>.</span></h1>
-<p>${byline} writes about LLM agent tool use, workflows and acceptance testing, with daily intelligence picked with Agora. Some articles and the daily digest are in Traditional Chinese.</p>
+<p>${byline} writes about LLM agents, testing and the software industry, with daily intelligence picked with Agora. Some articles and the daily digest are in Traditional Chinese.</p>
 ${columns(false)}`;
   return `<!doctype html>
 <html lang="${lang}">
@@ -156,7 +184,7 @@ ${columns(false)}`;
 <meta property="og:image" content="${base}assets/covers/agora.webp">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${json}</script>
-<link rel="stylesheet" href="${prefix}notes/style.css?v=3">
+<link rel="stylesheet" href="${prefix}notes/style.css?v=4">
 </head>
 <body class="notes-page">
 <header><a href="${prefix}index.html" lang="en">← Terry H.</a><nav aria-label="${en ? "Notes" : "筆記導覽"}"><a href="${prefix}notes.html#articles">${en ? "Articles" : "技術文章"}</a><a href="${prefix}notes.html#daily">${en ? "Daily intelligence" : "每日情報"}</a></nav></header>
