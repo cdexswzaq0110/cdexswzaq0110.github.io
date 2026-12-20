@@ -44,9 +44,9 @@
     <meta name="twitter:image:alt" content="Portrait of TerryH Huang (黃樺裕)" />
 
     <link rel="preload" as="image" href="assets/cappuccino.webp" fetchpriority="high" />
-    <link rel="stylesheet" href="styles.css?v=36" />
-    <link rel="stylesheet" href="notes/style.css?v=3" />
-    <script src="script.js?v=35" defer></script>
+    <link rel="stylesheet" href="styles.css?v=37" />
+    <link rel="stylesheet" href="notes/style.css?v=4" />
+    <script src="script.js?v=36" defer></script>
     <script>
       /* Set intro + capability flags before first paint to avoid a flash. */
       (function () {
@@ -200,6 +200,7 @@
         <a class="brand" href="#top" data-scramble aria-label="TerryH Huang, home">Terry H.</a>
         <nav class="site-nav" aria-label="Primary navigation">
           <a href="#work" data-scramble data-zh="作品">Work</a>
+          <a href="#about" data-scramble data-zh="關於我">About</a>
           <a href="notes.html" data-scramble data-zh="AI 筆記">AI Notes</a>
           <a href="resume.html" data-scramble data-zh="履歷">Resume</a>
           <a href="links.html" data-scramble data-zh="連結">Links</a>
@@ -619,10 +620,10 @@
           <div class="journal-grid">
           <section id="articles">
           <h2><a href="notes.html#articles" data-zh="AI 技術文章 →">AI articles →</a></h2>
-          <article class="story" lang="en" id="2026-12-16-multi-agent-vs-single-agent-coding">
-          <time datetime="2026-12-16">2026-12-16</time>
-          <h3><a href="notes/2026-12-16-multi-agent-vs-single-agent-coding.html">Is a multi-agent coding pipeline better than a single agent? One measured comparison <span aria-hidden="true">↗</span></a></h3>
-          <p>Not automatically. On the same small task, a single coding agent finished in 4 minutes 16 seconds with 23 passing tests, while an 11-stage multi-agent pipeline took about 27 minutes and 24 model calls for the same 23 passing tests. In a blind review the single agent's code drew no high-severity objection; the pipeline's code drew two, both caused by a requirement dropped at the planning stage.</p>
+          <article class="story" lang="zh-Hant" id="2026-12-20-software-winter">
+          <time datetime="2026-12-20">2026-12-20</time>
+          <h3><a href="notes/2026-12-20-software-winter.html">硬體狂熱、軟體寒冬：AI 時代還會有下一波軟體爆發潮嗎？ <span aria-hidden="true">↗</span></a></h3>
+          <p>軟體支出還在成長，為什麼新鮮人依然覺得工作難找？我把 2026 年的股價、企業採購和工程師職缺分開看，試著找出下一波軟體成長會落在哪裡。</p>
           </article>
           </section>
           <section id="daily">
@@ -654,30 +655,29 @@
                 <p class="lab-index" data-zh="01 / 分類">01 / Classification</p>
                 <h3 id="lab-knn-title" data-zh="決策邊界">Decision boundary</h3>
               </div>
-              <p class="lab-copy" data-zh="一個 k-近鄰分類器，每點一次就重算一次。加入資料點，看邊界怎麼跟著彎——小的 <em>k</em> 之所以容易過擬合，靠的正是同一個偏差–變異權衡。">
-                A k-nearest-neighbours classifier, recomputed on every click. Add
-                points and watch the boundary bend around them — the same
-                bias–variance trade-off that makes small <em>k</em> overfit.
+              <p class="lab-copy" data-zh="選 A 或 B，再點圖加點。每格由最近的 5 個點投票決定類別。只加一點，多數票可能不變。試著在白點附近連加 3 個黑點。">
+                Pick A or B and click the plot. Each cell takes a majority vote among its five nearest neighbours. One point might leave the vote unchanged. Try adding three black points close together among the white ones.
               </p>
               <div class="lab-stage">
                 <canvas data-knn-canvas width="640" height="480" role="img"
                   aria-label="Interactive scatter plot of two classes with a k-nearest-neighbours decision boundary"></canvas>
-                <p class="lab-hint" data-knn-hint>Click to add a point</p>
+                <p class="lab-hint" data-knn-hint data-zh="點圖新增資料點">Click to add a point</p>
               </div>
               <div class="lab-controls" role="group" aria-label="Classifier controls">
                 <button type="button" class="lab-chip is-active" data-knn-class="0" aria-pressed="true">
-                  <i aria-hidden="true"></i>Class A
+                  <i aria-hidden="true"></i><span data-zh="A 類">Class A</span>
                 </button>
                 <button type="button" class="lab-chip" data-knn-class="1" aria-pressed="false">
-                  <i aria-hidden="true"></i>Class B
+                  <i aria-hidden="true"></i><span data-zh="B 類">Class B</span>
                 </button>
-                <button type="button" class="lab-chip lab-chip-ghost" data-knn-reset>Reset</button>
+                <button type="button" class="lab-chip lab-chip-ghost" data-knn-reset data-zh="重設">Reset</button>
               </div>
               <p class="lab-readout">
-                <span><b data-knn-k>5</b> neighbours</span>
-                <span><b data-knn-count>0</b> points</span>
-                <span><b data-knn-acc>—</b> train accuracy</span>
+                <span><b data-knn-k>5</b> <span data-zh="個鄰居">neighbours</span></span>
+                <span><b data-knn-count>0</b> <span data-zh="個點">points</span></span>
+                <span><b data-knn-acc>—</b> <span data-zh="留一驗證準確率">leave-one-out accuracy</span></span>
               </p>
+              <p class="knn-feedback" data-knn-feedback role="status" aria-atomic="true"></p>
             </article>
 
             <article class="lab-card" aria-labelledby="lab-attn-title">
@@ -806,14 +806,20 @@
               </p>
             </div>
             <div class="about-copy">
-              <p data-zh="我畢業於淡江大學資訊管理學系。做畢業專題時，我和同學把手機鏡頭、超音波感測器和語音提示接在一起，幫助視障者察覺前方的障礙物。">
-                I studied Information Management at Tamkang University. For our final project, we built a wearable navigation aid. It used a phone camera and ultrasonic sensors to warn people with visual impairments about obstacles ahead.
+              <p data-zh="我是黃樺裕（Terry），住在台北，正在找 LLM 應用工程師的工作。我用 Python 和 Rust 做開發工具。最近我花最多時間追的一個問題是，AI 說它做完了，我要怎麼驗收？">
+                I’m Terry Huang, a developer in Taipei looking for an LLM application engineering role. I build tools in Python and Rust. Lately I’ve spent a lot of time on one question. When an agent says it’s done, how do I check its work?
               </p>
-              <p data-zh="我在 Agent Kernel 裡做過一個實驗。工具回傳的結果還不確定，模型寫進草稿時，卻把它當成了事實。為了找出語氣在哪一步變了，我做了執行紀錄的回放功能。">
-                In one of my Agent Kernel demos, a tool returns a tentative finding. By the time it reaches the first draft, it reads like a fact. I built a replay feature so I could see exactly where the wording changed.
+              <p data-zh="我在淡江大學念資訊管理。畢業專題是給視障者用的穿戴式導航輔具。我負責把手機鏡頭辨識到的障礙物和超音波測到的距離接起來，讓使用者能聽到語音提醒。">
+                I studied Information Management at Tamkang University. My classmates and I built a wearable navigation aid for people with visual impairments. I connected obstacle detection on a phone to distance readings from ultrasonic sensors so the device could give spoken warnings.
               </p>
-              <p data-zh="我也用共享單車資料研究時間序列預測。我想知道，預測更準，能不能讓人少碰到無車可借的情況？">
-                I also work with bike-share data. If a model predicts demand more accurately, how often does that actually help someone find a bike?
+              <p data-zh="後來我寫了 Agora，讓 Claude Code 和 Codex 分工寫程式、審查彼此的修改。有次我請它們處理退款，23 個測試全過了。拿最初的需求一條條比對，才發現「逾時後要重試」在寫計畫時就漏掉了。">
+                I built Agora so Claude Code and Codex could write and review each other’s code. On a refund task, all 23 tests passed. Checking the result against the original request revealed a missing requirement. The retry after a timeout had already disappeared from the plan.
+              </p>
+              <p data-zh="在另一個專案 Agent Kernel 裡，我做了執行紀錄回放。工具回傳「可能」的結果，到了草稿卻寫得像已經確定。現在可以逐步往回看，找出哪一步把推測寫成了定論。">
+                In an Agent Kernel demo, a tool returned a tentative finding that read like a fact by the first draft. I added trace replay so I could follow that sentence back to the step where its meaning changed.
+              </p>
+              <p data-zh="我也用約 188 萬筆共享單車行程做了 VeloGuard。模型把需求預測得更準，模擬調度時，借還車失敗的次數卻增加了。接下來我想繼續研究這段落差，往機器學習、深度學習和演算法工程發展。">
+                For VeloGuard, I used about 1.88 million bike-share trips to forecast station demand. The forecasts improved, yet the simulation produced more failed pickups and returns overall. I want to study that gap as I move deeper into machine learning, deep learning and algorithm design.
               </p>
             </div>
           </div>
@@ -983,6 +989,7 @@
           <a href="resume.html">Resume<b aria-hidden="true">02</b></a>
           <a href="links.html">Links<b aria-hidden="true">03</b></a>
           <a href="notes.html">AI Notes<b aria-hidden="true">04</b></a>
+          <a href="#about"><span data-zh="關於我">About</span><b aria-hidden="true">05</b></a>
           <a href="https://github.com/cdexswzaq0110" target="_blank" rel="noreferrer">GitHub<b aria-hidden="true">↗</b></a>
           <a href="mailto:cdexswzaq0110@gmail.com">Email<b aria-hidden="true">→</b></a>
         </nav>

@@ -12,7 +12,7 @@ Personal portfolio published with GitHub Pages.
 
 ### 寫文章
 
-在 `notes/` 新建 `YYYY-MM-DD-英文短名.md`，短名可用小寫英文字母、數字和連字號。第一行放 `# 標題`，第一段會作為列表摘要。空行分段，支援 `## 小標題` 和三個反引號包住的多行程式碼。其他語法按純文字顯示。範例見 [現有文章](notes/2026-12-12-order-timeout.md)。
+在 `notes/` 新建 `YYYY-MM-DD-英文短名.md`，短名可用小寫英文字母、數字和連字號。第一行放 `# 標題`，第一段會作為列表摘要。空行分段，支援 `## 小標題` 和三個反引號包住的多行程式碼。另支援 `###`、獨立成行的 `[來源名稱](https://example.com/path)` 與含標題和分隔列的 Markdown 表格。來源沿用每日情報的網址檢查。其他語法按純文字顯示。範例見 [現有文章](notes/2026-12-12-order-timeout.md)。
 
 ### 從 Agora 挑選每日情報
 
@@ -53,6 +53,10 @@ python -m http.server 8765 --bind 127.0.0.1
 - **AEO**　文章標題提出具體問題，第一段直接回答，再補例子和驗證方法。第一段同時是預覽與搜尋描述，檔名日期用作發布日期。產生器將作者、標題、日期與主要網址寫入 [BlogPosting](https://developers.google.com/search/docs/appearance/structured-data/article)。不要在公開資料夾放草稿或私人對話。
 
 發布後，用 [Google Search Console](https://search.google.com/search-console) 核對 `sitemap.xml` 和單篇網址索引狀態。若有歷史資料，按相同頁面比較更新前後各 28 天的曝光、點擊與點閱率，分開看姓名與技術問題查詢。另用 [Bing Webmaster Tools 的 AI Performance](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) 查看被引用網址和引用次數。缺少基準時先記錄第一個完整週期。頁面上線、收錄、曝光、引用是不同指標。
+
+## k-NN 互動驗證
+
+開啟首頁的 `#lab`。先選 B 在白點深處點一下，點數從 22 增為 23，邊界可能不動。再選 A，在同一區連加三個相近的點，觀察改變分類的格數。按重設回到 22 點。背景依最近五點的多數決更新，格子濃淡也受票差影響。留一驗證會先排除受測點，四捨五入的百分比不一定隨每次點擊改變。瀏覽器測試涵蓋滑鼠、觸控、語言切換與重設。
 
 ## Historical notes for v3 (superseded by the instructions above)
 

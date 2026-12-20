@@ -1583,6 +1583,15 @@ h3,
   letter-spacing: 0.06em;
 }
 
+.knn-feedback {
+  min-height: 3em;
+  margin-top: .55rem;
+  color: #69452c;
+  font-size: .84rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
 .lab-readout span {
   display: inline-flex;
   align-items: center;
