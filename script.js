@@ -2436,7 +2436,6 @@ function initCommandMenu() {
       ["#lab", "In the Model", "模型內部", "lab interactive demos"],
       ["#about", "About", "關於我", "bio profile"],
       ["#faq", "FAQ", "常見問題", "questions"],
-      ["#principles", "How I Work", "我的工作方式", "principles"],
       ["#contact", "Contact", "聯絡", "email hire"],
     ].forEach(([hash, en, zhText, keys]) => {
       add("navigate", en, zhText, () => go(hash), { keys, icon: "#" });
@@ -2816,7 +2815,7 @@ function initTerminal() {
 
   const sections = {
     top: "", work: "#work", notes: "#notes", lab: "#lab", about: "#about",
-    faq: "#faq", principles: "#principles", contact: "#contact",
+    faq: "#faq", contact: "#contact",
   };
 
   const skills = [

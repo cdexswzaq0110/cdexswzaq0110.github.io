@@ -85,7 +85,7 @@ visitor's explicit choice. The v3 content update does not change that behavior.
 ### Engineering cases (v3)
 
 The homepage now has three bilingual, native `<details>` cases before the
-unchanged project collection: VeloGuard, Agent Kernel, and ThermoForge.
+unchanged project collection: Agora, Serendipity–Epiphany, and Agent Kernel.
 Each separates the problem, decision, evidence, and limitation, with direct
 repository sources. The results are project records, not production claims;
 the Agent Kernel default is explicitly a mock-backed demonstration.

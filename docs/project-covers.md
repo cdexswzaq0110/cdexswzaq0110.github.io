@@ -24,42 +24,17 @@ Generated with the built-in ImageGen tool. Final assets are 1448 × 1086 (4:3) W
 
 Source concepts were checked against the repositories before generation:
 
-- [ThermoForge](https://github.com/cdexswzaq0110/ThermoForge): 2D steady-state board heat conduction and model verification, not CFD or proven acceleration over its solver.
 - [Agent Kernel](https://github.com/cdexswzaq0110/Agent-System-Design): OS-inspired scheduling, isolated agent tasks, context, and supervision.
 - [Indoor Positioning](https://github.com/cdexswzaq0110/Indoor-Positioning-System): camera-based landmark recognition and coordinate mapping, not radio triangulation. Geometric floor marks are a text-free visual metaphor for the repository's numeric landmarks.
 - [SignalWeave](https://github.com/cdexswzaq0110/SignalWeave): four retrieval routes, explainable ranking, and constrained slate selection; evaluation uses synthetic data.
 
 The old SignalWeave cover and Megumi cover remain available. New homepage assets:
 
-- `assets/thermoforge.webp`
 - `assets/agent-kernel.webp`
 - `assets/indoor-positioning.webp`
 - `assets/signalweave-v2.webp`
 
 ## Final prompt set
-
-### thermoforge
-
-```text
-Use case: product-mockup
-Asset type: portfolio project cover.
-Style: Warm neutral editorial product photography, tactile architectural model, understated Scandinavian industrial design, sculptural still life, soft brutalist geometry. A photorealistic premium design-magazine photograph of one coherent tabletop-scale physical model, not a diagram.
-Scene: Warm greige seamless studio backdrop and pale limestone tabletop.
-Materials: warm ivory limestone with fine real stone grain, charcoal matte powder-coated metal, frosted translucent acrylic, restrained brushed copper accents.
-Composition: landscape 4:3 canvas, balanced object group, generous breathing room around every edge and above, all objects and bases fully visible. Three-quarter architectural product viewpoint with real depth and clearly separated components. Every part has a purpose, supported and mechanically believable.
-Lighting: Soft directional window light from upper left, realistic gentle cast shadows, calm and precise mood.
-Palette: warm ivory, warm greige, charcoal, muted taupe, small copper highlights.
-Constraints: minimal polished model, a distinct project-specific silhouette, photograph-real materials and connections.
-Avoid: text, letters, numbers, logos, watermarks, charts, screenshots, floating UI, floating objects, neon colors, plastic toys, cartoon rendering, impossible geometry, disconnected wires, broken lines, hands, people, decorative clutter. No actual lettering or digits anywhere even when the concept involves them.
-Primary request: Create a premium portfolio cover for ThermoForge, a board-layout thermal-conduction surrogate model with physics-consistency diagnostics. Communicate heat spreading from component placements through one planar board, with a separate verification of a predicted thermal field. This is 2D steady-state conduction, not a fluid cooling or CFD system.
-Subject: One low broad rectangular limestone board in a thin charcoal tray, carrying three small copper heat-source blocks in an intentionally asymmetric layout. Extremely shallow concentric rounded contour grooves spread outward from the sources across the ivory planar board, subtly copper-inlaid nearest the sources. A single frosted acrylic sheet with a corresponding soft embossed contour relief is supported just above the rear portion by four short precise metal standoffs, representing a predicted field. A compact charcoal measurement carriage on a short mechanically attached side rail holds one copper contact probe that reaches the board. A spare thin ivory candidate-layout plate is seated in a fitted recess beside the board. Restrained, open planar composition, one believable thermal inspection instrument, no heat-sink fins or coolant pipes.
-```
-
-Final targeted edit:
-
-```text
-Use case: precise-object-edit. Edit this portfolio cover. Change only framing: pull the camera back so the complete instrument INCLUDING the left charcoal tray edge, right rear carriage, all four corners of the base and every support is fully inside the 4:3 landscape canvas, with a generous margin of empty pale stone tabletop of at least 8% of image width on BOTH the left and right, and generous negative space above. Preserve exactly the subject, heat-source blocks, planar board, contour grooves, frosted raised prediction sheet, measurement probe, material texture, warm neutral palette, soft upper-left window lighting, and premium photographic realism. No cropping, no new components, no text, no logos. The object group must be visibly smaller in the frame to restore spatial breathing room.
-```
 
 ### agent-kernel
 
