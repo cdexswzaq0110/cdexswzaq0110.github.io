@@ -3961,7 +3961,7 @@ h3,
   border-radius: 50%;
 }
 
-.map-key i.is-agents {
+.map-key i.is-ml {
   background: var(--ink);
 }
 

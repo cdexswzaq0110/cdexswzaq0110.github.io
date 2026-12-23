@@ -2,9 +2,9 @@
 
 Personal portfolio published with GitHub Pages.
 
-## LLM Agent 工程師作品集
+## 機器學習／演算法工程師作品集
 
-首頁依序展示 Agora、Agent Kernel、Serendipity–Epiphany、System Design、Data Structures & Algorithms，最後的 More Projects 連到 GitHub 儲存庫清單。地圖只列出前五個專案。保留原始封面，新增的 Agora 圖片與提示詞見 [封面紀錄](docs/project-covers.md)。
+首頁依序展示 House Prices、Machine Learning Labs、Deep Learning Labs、Data Structures & Algorithms、Titanic ML Control Tower，最後的 More Projects 連到 GitHub 儲存庫清單。地圖只列出前五個專案。封面來源見 [封面紀錄](docs/project-covers.md)。
 
 ## AI 技術文章與每日情報
 
@@ -46,7 +46,7 @@ python -m http.server 8765 --bind 127.0.0.1
 
 首屏沿用並預載咖啡照片 `assets/cappuccino.webp`。「關於我」的小幅個人照片使用 LinkedIn 無框原圖 `assets/huang-hua-yu-terryh.jpg`（720 × 900）。更新時保留原始比例，確認照片可公開且不含位置資訊。同步更新「關於我」圖片、分享預覽、ProfilePage.primaryImageOfPage 及首頁、履歷和連結頁的 Person.image。只使用網站上的固定網址。
 
-主要職稱為 LLM Application Engineer。修改定位時同步檢查 `llms.txt`、中英文簡介、終端機自介與結構化資料。首頁 FAQ 應與可見英文問答相符。執行 `node tests/portfolio.mjs`，再查看桌機和手機的照片裁切。
+主要職稱為 Machine Learning Engineer。修改定位時同步檢查 `llms.txt`、中英文簡介、終端機自介與結構化資料。首頁 FAQ 應與可見英文問答相符。執行 `node tests/portfolio.mjs`，再查看桌機和手機的照片裁切。
 
 - **SEO**　首頁、履歷、連結頁與文章共用 `https://cdexswzaq0110.github.io/#person`。首頁的 `ProfilePage.mainEntity` 指向作者。網站地圖只收錄各頁主要網址。用 [Google 個人資料頁指南](https://developers.google.com/search/docs/appearance/structured-data/profile-page) 核對人物標記。
 - **GEO**　案例保留可追查的專案連結、實驗條件與限制。更新數據時同步修改中英文和引用來源。搜尋爬蟲沿用公開讀取設定，參考 [Google 的 AI 搜尋指南](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) 與 [OpenAI 爬蟲說明](https://developers.openai.com/api/docs/bots)。
@@ -84,8 +84,8 @@ visitor's explicit choice. The v3 content update does not change that behavior.
 
 ### Engineering cases (v3)
 
-The homepage now has three bilingual, native `<details>` cases before the
-unchanged project collection: Agora, Serendipity–Epiphany, and Agent Kernel.
+In v3 the homepage gained three bilingual, native `<details>` cases before the
+project collection. They now cover House Prices, overfitting and C++ algorithms.
 Each separates the problem, decision, evidence, and limitation, with direct
 repository sources. The results are project records, not production claims;
 the Agent Kernel default is explicitly a mock-backed demonstration.

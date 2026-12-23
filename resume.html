@@ -3,26 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="TerryH Huang (黃樺裕) shares his résumé, agent engineering projects, evaluation results and technical skills. Read the engineering cases or download the PDF." />
+    <meta name="description" content="TerryH Huang (黃樺裕) shares his résumé, machine learning projects, validation results and technical skills. Read the model cases or download the PDF." />
     <meta name="author" content="黃樺裕 Huang Hua Yu (TerryH)" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#111111" />
-    <title>LLM Application Engineer Résumé | 黃樺裕 (TerryH Huang)</title>
+    <title>Machine Learning Engineer Résumé | 黃樺裕 (TerryH Huang)</title>
     <link rel="canonical" href="https://cdexswzaq0110.github.io/resume.html" />
 
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="TerryH Huang" />
     <meta property="og:url" content="https://cdexswzaq0110.github.io/resume.html" />
-    <meta property="og:title" content="LLM Application Engineer Résumé | 黃樺裕 (TerryH Huang)" />
+    <meta property="og:title" content="Machine Learning Engineer Résumé | 黃樺裕 (TerryH Huang)" />
     <meta
       property="og:description"
-      content="TerryH Huang (黃樺裕) shares his résumé, agent engineering projects, evaluation results and technical skills. Read the engineering cases or download the PDF."
+      content="TerryH Huang (黃樺裕) shares his résumé, machine learning projects, validation results and technical skills. Read the model cases or download the PDF."
     />
-    <meta property="og:image" content="https://cdexswzaq0110.github.io/assets/system-design.webp" />
+    <meta property="og:image" content="https://cdexswzaq0110.github.io/assets/house-prices.webp" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="stylesheet" href="styles.css?v=34" />
-    <script src="script.js?v=35" defer></script>
+    <link rel="stylesheet" href="styles.css?v=38" />
+    <script src="script.js?v=37" defer></script>
     <script>
       /* Apply the remembered motion choice before first paint. */
       (function () {
@@ -40,7 +40,7 @@
         "@context": "https://schema.org",
         "@type": "WebPage",
         "url": "https://cdexswzaq0110.github.io/resume.html",
-        "name": "LLM Application Engineer Résumé | 黃樺裕 (TerryH Huang)",
+        "name": "Machine Learning Engineer Résumé | 黃樺裕 (TerryH Huang)",
         "inLanguage": "en",
         "isPartOf": { "@id": "https://cdexswzaq0110.github.io/#website" },
         "about": {
@@ -48,7 +48,7 @@
           "@id": "https://cdexswzaq0110.github.io/#person",
           "name": "黃樺裕",
           "alternateName": ["Huang Hua Yu", "TerryH Huang", "TerryH"],
-          "jobTitle": "LLM Application Engineer",
+          "jobTitle": "Machine Learning Engineer",
           "image": "https://cdexswzaq0110.github.io/assets/huang-hua-yu-terryh.jpg",
           "url": "https://cdexswzaq0110.github.io/",
           "sameAs": [
@@ -106,9 +106,9 @@
             <p class="eyebrow" data-zh="專業簡介">Professional profile</p>
             <h1 data-split="words" data-zh="履歷">Resume</h1>
           </div>
-          <p class="page-lead" data-zh="黃樺裕（TerryH Huang）正在尋找 LLM 應用工程師職缺。專案涵蓋多代理協作、工具呼叫追蹤與工作流評估。">
-            I’m TerryH Huang (黃樺裕), seeking LLM Application Engineer roles. My projects cover multi-agent collaboration,
-            tool tracing and workflow evaluation.
+          <p class="page-lead" data-zh="黃樺裕（TerryH Huang）正在尋找機器學習或演算法工程師職缺。專案涵蓋迴歸、分類、模型驗證和 C++ 演算法。">
+            I’m TerryH Huang (黃樺裕), seeking machine learning and algorithm engineering roles. My projects cover regression,
+            classification, model validation and algorithms in C++.
           </p>
         </div>
       </section>
@@ -160,11 +160,11 @@
             <section class="resume-block" aria-labelledby="profile-title">
               <h2 id="profile-title" data-zh="簡介">Profile</h2>
               <div>
-                <p data-zh="我做的是包在 coding agent 外面的 harness：決定「什麼叫做完」，並證明它真的做完。我從機器學習起步，在那裡學到：追不回計算過程的數字，就不要相信。以下案例列出設計取捨、證據與限制。">I build the harness around coding agents: the part that decides what “done” means and proves it. I came from machine learning, where I learned not to trust a number I can’t trace back to its computation. These cases connect the evidence to decisions and limitations.</p>
+                <p data-zh="我用 Python 訓練和驗證模型，用 C++ 練演算法。我習慣先確認分數怎麼算出來，再判斷模型好不好。以下案例都寫了做法、結果和限制。">I train and validate models in Python and practise algorithms in C++. I check how a score was computed before deciding whether a model is good. Each case below covers the approach, the result and its limits.</p>
                 <div class="case-links">
-                  <a href="index.html#case-agora" data-zh="Agora：由程式判定的驗收 →">Agora: acceptance the program checks →</a>
-                  <a href="index.html#case-serendipity" data-zh="Serendipity–Epiphany：有失敗證據的規則 →">Serendipity–Epiphany: rules backed by failures →</a>
-                  <a href="index.html#case-agent-kernel" data-zh="Agent Kernel：可追查的執行流程 →">Agent Kernel: inspectable execution →</a>
+                  <a href="index.html#case-house-prices" data-zh="House Prices：交叉驗證與排行榜 →">House Prices: cross-validation and the leaderboard →</a>
+                  <a href="index.html#case-overfitting" data-zh="過擬合：四種網路的比較 →">Overfitting: four networks compared →</a>
+                  <a href="index.html#case-algorithms" data-zh="C++ 演算法：最大相連區域 →">C++ algorithms: largest connected region →</a>
                 </div>
               </div>
             </section>
@@ -184,18 +184,23 @@
                       <p data-zh="同年參加 CYBERSEC 2023 臺灣資安大會。">Also attended CYBERSEC 2023, Taiwan’s cybersecurity conference.</p>
                     </li>
                     <li>
+                      <time datetime="2023-06">2023.06</time>
+                      <h3 data-zh="富邦銀行徵審助理">Credit review assistant, Fubon Bank</h3>
+                      <p data-zh="2023 年 6 月至 8 月。">June to August 2023.</p>
+                    </li>
+                    <li>
                       <time datetime="2024">2024</time>
                       <h3 data-zh="資訊應用服務創新競賽">Information Application Service Innovation Contest</h3>
                     </li>
                     <li>
                       <time datetime="2024-07">2024.07</time>
-                      <h3 data-zh="穿戴式導航裝置——獲獎畢業專題">Wearable navigation device — award-winning capstone</h3>
+                      <h3 data-zh="穿戴式導航裝置：系專題競賽第二名">Wearable navigation device: second place, department capstone competition</h3>
                       <p data-zh="YOLOv8 影像辨識，結合超音波測距與 ESP8266。">YOLOv8 vision combined with ultrasonic sensing on an ESP8266.</p>
                     </li>
                     <li>
                       <time datetime="2025-02">2025.02</time>
                       <h3 data-zh="機器學習與深度學習實作">Machine learning and deep learning labs</h3>
-                      <p data-zh="在公開資料集上比較六種分類器；用 TensorFlow／Keras 建 DNN 預測 King County 房價，MAPE 約 13%。">Six classifiers compared on public datasets; a TensorFlow/Keras DNN for King County house prices at about 13% MAPE.</p>
+                      <p data-zh="在公開資料集上比較六種分類器；用 TensorFlow／Keras 建 DNN 預測 King County 房價，平均絕對誤差約為平均房價的 13%。">Six classifiers compared on public datasets; a TensorFlow/Keras DNN for King County house prices, with a mean absolute error of about 13% of the average price.</p>
                     </li>
                     <li>
                       <time datetime="2025">2025</time>
@@ -209,17 +214,12 @@
                     <li>
                       <time datetime="2026-07">2026.07</time>
                       <h3>Titanic ML Control Tower</h3>
-                      <p data-zh="準確率 81.6%，ROC-AUC 0.849。">81.6% accuracy, 0.849 ROC-AUC.</p>
+                      <p data-zh="比較五種分類器：SVM 準確率最高（81.6%），Extra Trees 的 ROC-AUC 最高（0.849）。">Five classifiers compared: SVM had the best accuracy (81.6%), Extra Trees the best ROC-AUC (0.849).</p>
                     </li>
                     <li>
                       <time datetime="2026-08">2026.08</time>
                       <h3>House Prices</h3>
-                      <p data-zh="Kaggle 前 2.25%（3,989 隊中第 90 名），OOF RMSE 降低 13%。">Kaggle top 2.25% (90 of 3,989); out-of-fold RMSE down 13%.</p>
-                    </li>
-                    <li>
-                      <time datetime="2026-09">2026.09</time>
-                      <h3>SignalWeave</h3>
-                      <p data-zh="一個確定性的多目標推薦系統。">A deterministic multi-objective recommender.</p>
+                      <p data-zh="2026 年 8 月 3 日 Kaggle 第 90 名，共 4,023 隊（前 2.24%）；OOF RMSE 0.1058。">Kaggle rank 90 of 4,023 (top 2.24%) on 3 August 2026; out-of-fold RMSE 0.1058.</p>
                     </li>
                   </ol>
                 </div>
@@ -232,7 +232,7 @@
               <div class="resume-columns">
                 <div>
                   <h3>Machine Learning</h3>
-                  <p>Scikit-learn, Pandas, NumPy, model validation, ensemble methods</p>
+                  <p>Scikit-learn, XGBoost, TensorFlow/Keras, Pandas, NumPy, cross-validation, ensemble methods</p>
                 </div>
                 <div>
                   <h3>Programming</h3>
@@ -240,7 +240,7 @@
                 </div>
                 <div>
                   <h3>Engineering</h3>
-                  <p>Git, GitHub, Linux, Docker fundamentals, API and backend design</p>
+                  <p>Git, SQL, MLflow, FastAPI, Flask, Docker and Linux basics</p>
                 </div>
               </div>
             </section>
@@ -249,19 +249,19 @@
               <h2 id="projects-title" data-zh="精選專案">Selected projects</h2>
               <div class="resume-projects">
                 <article>
-                  <p>Backend · API Design</p>
-                  <h3>System Design Portfolio</h3>
-                  <span>Three local-first prototypes covering QR generation, knowledge retrieval, and task scheduling.</span>
+                  <p>Regression · Ensemble</p>
+                  <h3>House Prices</h3>
+                  <span>Fold-local preprocessing, repeated cross-validation and a three-model blend, tracked with MLflow.</span>
+                </article>
+                <article>
+                  <p>Deep Learning · Keras</p>
+                  <h3>House Price Networks</h3>
+                  <span>Four networks on 21,613 sales, comparing a smaller model, L2 and dropout against overfitting.</span>
                 </article>
                 <article>
                   <p>Computer Science · C++</p>
                   <h3>Data Structures &amp; Algorithms</h3>
-                  <span>Structured implementations covering trees, graphs, dynamic programming, and string matching.</span>
-                </article>
-                <article>
-                  <p>Embedded · IoT</p>
-                  <h3>ESP8266 Distance System</h3>
-                  <span>Ultrasonic measurement with filtering, buzzer feedback, and a Wi-Fi display.</span>
+                  <span>Sorting, trees, graphs, shortest paths, dynamic programming and string matching.</span>
                 </article>
               </div>
             </section>
@@ -269,9 +269,8 @@
             <section class="resume-block" aria-labelledby="focus-title">
               <h2 id="focus-title" data-zh="目前精進的方向">Current development</h2>
               <p>
-                End-to-end ML pipelines, regression and ensemble modeling,
-                cross-validation, error analysis, C++ algorithms, Docker, Linux,
-                and deployment fundamentals.
+                Statistics, deep learning, model validation, error analysis
+                and C++ algorithms.
               </p>
             </section>
           </div>
@@ -282,7 +281,7 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <p>TerryH Huang</p>
-        <p data-zh="LLM 應用工程師">LLM Application Engineer</p>
+        <p data-zh="機器學習／演算法工程師">Machine Learning Engineer</p>
         <a href="index.html" data-magnetic>Home</a>
         <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false">
           <i aria-hidden="true"></i>Motion <span data-motion-state>Off</span>
@@ -307,7 +306,7 @@
           <a href="https://github.com/cdexswzaq0110" target="_blank" rel="noreferrer">GitHub<b aria-hidden="true">↗</b></a>
           <a href="mailto:cdexswzaq0110@gmail.com">Email<b aria-hidden="true">→</b></a>
         </nav>
-        <p class="nav-sheet-note">TerryH Huang — LLM Application Engineer</p>
+        <p class="nav-sheet-note">TerryH Huang — Machine Learning Engineer</p>
       </div>
     </div>
   </body>

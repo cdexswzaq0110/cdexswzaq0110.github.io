@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="TerryH Huang (黃樺裕) builds AI agents in Taipei. Explore Agora and Agent Kernel to see how he traces tool calls and tests whether code meets its requirements."
+      content="TerryH Huang (黃樺裕) is a machine learning engineer in Taipei. See how he validates regression models, measures overfitting and implements algorithms in C++."
     />
     <meta name="author" content="黃樺裕 Huang Hua Yu (TerryH)" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#111111" />
-    <title>黃樺裕 (TerryH Huang) | LLM Application Engineer in Taipei</title>
+    <title>黃樺裕 (TerryH Huang) | Machine Learning Engineer in Taipei</title>
     <link rel="canonical" href="https://cdexswzaq0110.github.io/" />
 
     <meta property="og:type" content="website" />
@@ -20,11 +20,11 @@
     <meta property="og:url" content="https://cdexswzaq0110.github.io/" />
     <meta
       property="og:title"
-      content="黃樺裕 (TerryH Huang) | LLM Application Engineer in Taipei"
+      content="黃樺裕 (TerryH Huang) | Machine Learning Engineer in Taipei"
     />
     <meta
       property="og:description"
-      content="TerryH Huang (黃樺裕) builds AI agents in Taipei. Explore Agora and Agent Kernel to see how he traces tool calls and tests whether code meets its requirements."
+      content="TerryH Huang (黃樺裕) is a machine learning engineer in Taipei. See how he validates regression models, measures overfitting and implements algorithms in C++."
     />
     <meta property="og:image" content="https://cdexswzaq0110.github.io/assets/huang-hua-yu-terryh.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
@@ -34,19 +34,19 @@
     <meta name="twitter:card" content="summary" />
     <meta
       name="twitter:title"
-      content="黃樺裕 (TerryH Huang) | LLM Application Engineer in Taipei"
+      content="黃樺裕 (TerryH Huang) | Machine Learning Engineer in Taipei"
     />
     <meta
       name="twitter:description"
-      content="TerryH Huang (黃樺裕) builds AI agents in Taipei. Explore Agora and Agent Kernel to see how he traces tool calls and tests whether code meets its requirements."
+      content="TerryH Huang (黃樺裕) is a machine learning engineer in Taipei. See how he validates regression models, measures overfitting and implements algorithms in C++."
     />
     <meta name="twitter:image" content="https://cdexswzaq0110.github.io/assets/huang-hua-yu-terryh.jpg" />
     <meta name="twitter:image:alt" content="Portrait of TerryH Huang (黃樺裕)" />
 
     <link rel="preload" as="image" href="assets/cappuccino.webp" fetchpriority="high" />
-    <link rel="stylesheet" href="styles.css?v=37" />
+    <link rel="stylesheet" href="styles.css?v=38" />
     <link rel="stylesheet" href="notes/style.css?v=4" />
-    <script src="script.js?v=36" defer></script>
+    <script src="script.js?v=37" defer></script>
     <script>
       /* Set intro + capability flags before first paint to avoid a flash. */
       (function () {
@@ -74,20 +74,18 @@
             "alternateName": ["Huang Hua Yu", "TerryH Huang", "TerryH"],
             "url": "https://cdexswzaq0110.github.io/",
             "email": "mailto:cdexswzaq0110@gmail.com",
-            "jobTitle": "LLM Application Engineer",
+            "jobTitle": "Machine Learning Engineer",
             "image": "https://cdexswzaq0110.github.io/assets/huang-hua-yu-terryh.jpg",
-            "description": "Taipei-based LLM application engineer specializing in AI agents, tool calling and LLM evaluation.",
+            "description": "Taipei-based machine learning engineer working on model validation, regression, classification and algorithms.",
             "knowsAbout": [
-              "LLM Agents",
-              "LLM Evaluation",
-              "Agent Evaluation",
-              "Rust",
               "Machine Learning",
+              "Deep Learning",
+              "Model Validation",
+              "Ensemble Learning",
               "Algorithms",
               "Data Structures",
-              "Backend Systems",
-              "FastAPI",
-              "Docker",
+              "scikit-learn",
+              "TensorFlow",
               "Python",
               "C++"
             ],
@@ -108,7 +106,7 @@
             "@type": "ProfilePage",
             "@id": "https://cdexswzaq0110.github.io/#profilepage",
             "url": "https://cdexswzaq0110.github.io/",
-            "name": "黃樺裕 (TerryH Huang) | LLM Application Engineer in Taipei",
+            "name": "黃樺裕 (TerryH Huang) | Machine Learning Engineer in Taipei",
             "isPartOf": { "@id": "https://cdexswzaq0110.github.io/#website" },
             "primaryImageOfPage": {
               "@type": "ImageObject",
@@ -124,26 +122,26 @@
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "Which project should I try first?",
+                "name": "Which project shows how you build models?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Try Agent Kernel. The Python demo runs offline without an API key. You can follow a claim from the first tool call to the point where a reviewer asks for a revision."
+                  "text": "Start with House Prices. The README lists the cross-validation and Kaggle score of each run, and the methods I tried and dropped."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Was one coding agent faster than eleven stages?",
+                "name": "How do you tell whether a model is overfitting?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "On my refund task, one agent took 4 minutes and 16 seconds. Agora took about 27 minutes. Each setup ran once, with different models, so I can’t tell how much of the gap came from the workflow."
+                  "text": "I compare training and validation error. My baseline house-price network reached a training MAE of 0.123 but 0.211 on validation. With L2 the two were 0.160 and 0.182."
                 }
               },
               {
                 "@type": "Question",
-                "name": "What did you build in Agora?",
+                "name": "Which language do you use for algorithms?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "I built the workflow around Claude Code and Codex. One model writes a change and the other reviews it. You can inspect the patch in a separate Git worktree before applying it."
+                  "text": "C++17. Sorting, trees, graphs, shortest paths, dynamic programming and string matching each have standalone files you can compile and run."
                 }
               },
               {
@@ -151,21 +149,19 @@
                 "name": "What kind of work are you looking for?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "I’m looking for an LLM application engineering role in Taipei. I’m especially interested in developer tools, agent evaluation and the debugging work that comes with both."
+                  "text": "I’m looking for a machine learning or algorithm engineering role in Taipei, working on training, validating and applying models."
                 }
               }
             ]
           },
           {
             "@type": "SoftwareSourceCode",
-            "@id": "https://github.com/cdexswzaq0110/Agora#software",
-            "name": "Agora",
-            "description": "Open-source harness that turns Claude Code and OpenAI Codex CLI into one reviewed software team with an 11-stage role pipeline, cross-model code review, hashed rollback and isolated git worktrees.",
-            "codeRepository": "https://github.com/cdexswzaq0110/Agora",
-            "programmingLanguage": ["Rust", "JavaScript", "Python"],
-            "runtimePlatform": "Windows",
-            "license": "https://opensource.org/licenses/MIT",
-            "keywords": "Claude Code, OpenAI Codex, AI coding agent, multi-agent, cross-model code review, agent harness",
+            "@id": "https://github.com/cdexswzaq0110/House-Prices-Advanced-Regression-Techniques#software",
+            "name": "House Prices",
+            "description": "Reproducible Kaggle House Prices regression pipeline with repeated cross-validation, out-of-fold ensembling and MLflow tracking.",
+            "codeRepository": "https://github.com/cdexswzaq0110/House-Prices-Advanced-Regression-Techniques",
+            "programmingLanguage": "Python",
+            "keywords": "machine learning, regression, cross-validation, ensemble learning, XGBoost, MLflow",
             "author": { "@id": "https://cdexswzaq0110.github.io/#person" }
           }
         ]
@@ -236,8 +232,8 @@
     <nav class="section-rail" data-rail aria-label="Section shortcuts">
       <a href="#top"><span class="rail-label">Intro</span><span class="rail-dot"></span></a>
       <a href="#work"><span class="rail-label">Work</span><span class="rail-dot"></span></a>
-      <a href="#notes"><span class="rail-label">AI Notes</span><span class="rail-dot"></span></a>
       <a href="#lab"><span class="rail-label">Model</span><span class="rail-dot"></span></a>
+      <a href="#notes"><span class="rail-label">AI Notes</span><span class="rail-dot"></span></a>
       <a href="#about"><span class="rail-label">About</span><span class="rail-dot"></span></a>
       <a href="#contact"><span class="rail-label">Contact</span><span class="rail-dot"></span></a>
     </nav>
@@ -247,15 +243,15 @@
         <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
         <div class="container hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow" data-zh="LLM 應用工程師">LLM Application Engineer</p>
+            <p class="eyebrow" data-zh="機器學習／演算法工程師">Machine Learning Engineer</p>
             <h1 id="hero-title" data-split="lines">
               <span class="hero-line" data-zh="黃樺裕">TerryH Huang</span>
             </h1>
-            <p class="hero-lead" data-zh="我在台北，主要用 Python 和 Rust 寫程式。我做了 Agora，讓 Claude Code 和 Codex 互相審查程式碼，最後由我決定要採用哪些修改。">
-              I’m a Python and Rust developer in Taipei. I built Agora so Claude Code and Codex can review each other’s work before I apply a change.
+            <p class="hero-lead" data-zh="我在台北，用 Python 做機器學習，用 C++ 寫演算法。做完一個模型，我會先確認分數是怎麼算出來的，再看它好不好。">
+              I work on machine learning in Python and algorithms in C++, based in Taipei. Before I trust a score, I check how it was computed.
             </p>
             <div class="hero-actions">
-              <a class="button" href="#engineering" data-magnetic data-zh="看我的實驗">Explore my work</a>
+              <a class="button" href="#engineering" data-magnetic data-zh="看模型案例">See the model cases</a>
               <a
                 class="button button-secondary"
                 href="assets/Huang_Hua_Yu_Resume.pdf"
@@ -295,14 +291,14 @@
       <section class="marquee-band" aria-label="Focus areas">
         <div class="marquee" data-marquee>
           <div class="marquee-track" data-marquee-track>
-            <span>LLM Agents</span><b aria-hidden="true">✳</b>
+            <span>Machine Learning</span><b aria-hidden="true">✳</b>
+            <span>Deep Learning</span><b aria-hidden="true">✳</b>
             <span>Algorithms</span><b aria-hidden="true">✳</b>
-            <span>System Design</span><b aria-hidden="true">✳</b>
+            <span>Data Structures</span><b aria-hidden="true">✳</b>
             <span>Python</span><b aria-hidden="true">✳</b>
             <span>C++</span><b aria-hidden="true">✳</b>
-            <span>FastAPI</span><b aria-hidden="true">✳</b>
-            <span>Docker</span><b aria-hidden="true">✳</b>
-            <span>Agent Evaluation</span><b aria-hidden="true">✳</b>
+            <span>scikit-learn</span><b aria-hidden="true">✳</b>
+            <span>Model Validation</span><b aria-hidden="true">✳</b>
           </div>
         </div>
       </section>
@@ -310,76 +306,73 @@
       <section class="section engineering-section" id="engineering" aria-labelledby="engineering-title">
         <div class="container">
           <div class="section-heading">
-            <h2 id="engineering-title" data-zh="工程案例">Engineering cases</h2>
+            <h2 id="engineering-title" data-zh="模型與演算法案例">Model &amp; algorithm cases</h2>
             <span aria-hidden="true"></span>
           </div>
           <div class="engineering-layout">
             <div class="engineering-intro">
-              <p class="engineering-lead" data-zh="23 個測試都過了，怎麼還漏了一條需求？">How did a refund system pass 23 tests and still miss a requirement?</p>
-            <p data-zh="我回頭翻了 Agora 的規劃紀錄。原始需求寫「逾時後重試」，到了計畫裡卻變成「等待對帳」。程式照著計畫做，測試也沒抓到這個差異。">I found the change in Agora’s planning notes. The requirement said “retry after a timeout.” The plan said “wait for reconciliation.” The code followed the plan.</p>
-            <a class="text-link" href="notes/2026-12-16-multi-agent-vs-single-agent-coding.html" data-zh="看完整比較 ↗">Read the experiment ↗</a>
+              <p class="engineering-lead" data-zh="驗證分數進步了，為什麼 Kaggle 分數反而變差？">Why did a better validation score lead to a worse Kaggle score?</p>
+            <p data-zh="我在 House Prices 遇過一次。OOF RMSE 從 0.1221 降到 0.1165，公開分數卻從 0.12072 變成 0.12153。後來我改成每筆資料驗證兩次，不再只看單一次切分。">It happened to me on House Prices. Out-of-fold RMSE fell from 0.1221 to 0.1165, yet the public score went from 0.12072 to 0.12153. I switched to validating every row twice instead of relying on a single split.</p>
+            <a class="text-link" href="https://github.com/cdexswzaq0110/House-Prices-Advanced-Regression-Techniques#readme" target="_blank" rel="noreferrer" data-zh="看每次執行的紀錄 ↗">See every run ↗</a>
             <a class="text-link" href="#work" data-zh="瀏覽精選作品 ↓">Explore selected work ↓</a>
             </div>
             <div class="engineering-cases">
-              <details class="engineering-case" id="case-agora" open>
+              <details class="engineering-case" id="case-house-prices" open>
                 <summary>
                   <span class="case-number" aria-hidden="true">01</span>
-                  <span class="case-heading"><strong>Agora</strong><span data-zh="如何驗收 Claude Code 和 Codex 完成的工作？">How does Agora verify work done by Claude Code and Codex?</span></span>
+                  <span class="case-heading"><strong>House Prices</strong><span data-zh="交叉驗證分數變好，就代表模型真的變好嗎？">Does a better cross-validation score mean a better model?</span></span>
                   <span class="case-toggle" aria-hidden="true"></span>
                 </summary>
                 <div class="case-content">
-                  <p class="case-result"><strong>SHA-256</strong><span data-zh="Agora 用 SHA-256 記錄核准時的驗收條件，再逐條核對指令、檔案或測試結果。缺少證據的項目會標為「無法確認」。">Agora hashes the approved criteria with SHA-256 and checks each one against commands, files or test results. A requirement without evidence stays unconfirmed.</span></p>
+                  <p class="case-result"><strong>90 / 4,023</strong><span data-zh="2026 年 8 月 3 日的 Kaggle 排名，約前 2.24%，公開分數 0.11675。那次提交的 OOF RMSE 是 0.1058，只用交叉驗證選模型，沒有拿排行榜分數調權重。">Kaggle rank on 3 August 2026, about the top 2.24%, with a public score of 0.11675. That run had an out-of-fold RMSE of 0.1058. I chose models by cross-validation and never tuned weights on the leaderboard.</span></p>
                   <dl>
-                    <div><dt data-zh="問題">Problem</dt><dd data-zh="Coding agent 常回報「完成」，卻沒有人真的驗過。要怎麼把工作交給 Claude Code 與 Codex，又知道哪些條件真的通過了？">Coding agents report success that nobody checked. How do you hand work to Claude Code and Codex and still know which requirements actually passed?</dd></div>
-                    <div><dt data-zh="取捨">Decision</dt><dd data-zh="我把每次修改留在獨立的 Git 工作區。由另一個模型審查，找不到對應指令、檔案或測試結果的需求，就保留為待確認。">I keep edits in a separate Git worktree and ask a second model to review them. If it can’t point to a command, file or test result, I leave that requirement open.</dd></div>
-                    <div><dt data-zh="限制">Limits</dt><dd data-zh="我只跑過一題實際比較，兩邊還用了不同模型。12 題評估集目前只有 1 題有真實結果。">I used different models for the two runs, and just 1 of 12 evaluation tasks has a real result. I can’t say yet which workflow is more reliable.</dd></div>
+                    <div><dt data-zh="問題">Problem</dt><dd data-zh="只有 1,460 筆訓練資料。如果補缺失值或做轉換時用到驗證資料，分數會好看，但不能信。">There are only 1,460 training rows. If imputation or scaling touches validation data, the score looks good and means little.</dd></div>
+                    <div><dt data-zh="做法">Approach</dt><dd data-zh="所有前處理都在每一折的訓練資料裡計算，再用 5 折 × 2 次重複驗證。最後混合 Lasso、XGBoost 和 Huber GBR。Ridge stacking 和校準沒有比較好，所以沒有採用。">Preprocessing is fitted inside each training fold, and validation runs 5 folds twice. The final blend uses Lasso, XGBoost and Huber GBR. Ridge stacking and calibration did not beat it, so I left them out.</dd></div>
+                    <div><dt data-zh="限制">Limits</dt><dd data-zh="曾有一版 OOF 進步，Kaggle 分數反而退步。最後一版也針對一筆極端的測試資料做了特別處理，我沒有提交過未處理的版本，不知道它影響多少分數。">One earlier run improved out-of-fold but scored worse on Kaggle. The final run also adjusts one extreme test row, and I never submitted a version without it, so I can’t say how much that changed the score.</dd></div>
                   </dl>
                   <div class="case-links">
-                    <a href="#case-agora" data-zh="案例永久連結">Case permalink</a>
-                    <a href="https://github.com/cdexswzaq0110/Agora/tree/main/docs/adr" target="_blank" rel="noreferrer" data-zh="設計決策（ADR）↗">Design decisions (ADRs) ↗</a>
-                    <a href="https://github.com/cdexswzaq0110/Agora/blob/main/docs/lessons/INDEX.md" target="_blank" rel="noreferrer" data-zh="踩過的坑 ↗">Lessons from failures ↗</a>
-                    <a href="https://github.com/cdexswzaq0110/Agora/tree/main/eval" target="_blank" rel="noreferrer" data-zh="評估集 ↗">Evaluation set ↗</a>
+                    <a href="#case-house-prices" data-zh="案例永久連結">Case permalink</a>
+                    <a href="https://github.com/cdexswzaq0110/House-Prices-Advanced-Regression-Techniques#readme" target="_blank" rel="noreferrer" data-zh="每次執行的分數 ↗">Scores for every run ↗</a>
+                    <a href="https://github.com/cdexswzaq0110/House-Prices-Advanced-Regression-Techniques/tree/main/src" target="_blank" rel="noreferrer" data-zh="訓練程式 ↗">Training code ↗</a>
                   </div>
                 </div>
               </details>
-              <details class="engineering-case" id="case-serendipity">
+              <details class="engineering-case" id="case-overfitting">
                 <summary>
                   <span class="case-number" aria-hidden="true">02</span>
-                  <span class="case-heading"><strong>Serendipity–Epiphany</strong><span data-zh="怎麼驗證 Claude Code 的規則能減少錯誤？">How can you test whether a Claude Code rule prevents a failure?</span></span>
+                  <span class="case-heading"><strong>Overfitting, measured</strong><span data-zh="縮小模型、L2 和 Dropout，哪個比較能改善過擬合？">Smaller network, L2 or Dropout: which reduces overfitting?</span></span>
                   <span class="case-toggle" aria-hidden="true"></span>
                 </summary>
                 <div class="case-content">
-                  <p class="case-result"><strong>0 / 4</strong><span data-zh="針對同一失敗案例，比較開啟與移除規則的結果。在這次小樣本測試中，使用整套設定時，4 次都沒有輸出 .env 密鑰。單用 Claude Code 時，3 次中有 1 次輸出密鑰。">Replay the same failure with and without the rule. In a small test of the full harness, 0 of 4 runs exposed a <code>.env</code> secret, compared with 1 of 3 runs using Claude Code alone.</span></p>
+                  <p class="case-result"><strong>13.17% → 12.69%</strong><span data-zh="測試誤差（MAE ÷ 平均房價）從基本版的 13.17% 降到 L2 版的 12.69%。訓練和驗證 MAE 的差距也從 0.088 縮小到 0.022。">Test error, measured as MAE divided by the mean price, fell from 13.17% for the baseline to 12.69% with L2. The gap between training and validation MAE shrank from 0.088 to 0.022.</span></p>
                   <dl>
-                    <div><dt data-zh="問題">Problem</dt><dd data-zh="開發中反覆撞到的問題，常常只留在記憶裡。怎麼把它們變成 Claude Code 每次都會遵守的規則、skill 與 hook？">The same development failures keep recurring. How do you turn them into rules, skills, and hooks that Claude Code follows every time?</dd></div>
-                    <div><dt data-zh="取捨">Decision</dt><dd data-zh="我在 ABLATION.md 記下每條規則想避免的錯誤，也寫清楚什麼情況該移除它。有一條規則讓任務提早結束，於是我縮小了適用範圍。">I document the failure behind each rule and when to remove it. When one rule made the agent stop before finishing a task, I narrowed its scope.</dd></div>
-                    <div><dt data-zh="限制">Boundary</dt><dd data-zh="7 個任務、四輪：日常任務上沒有讓強模型做得更好（通過 19/23 對 19/20），平均成本多 46%。價值在護欄：秘密、分支、破壞性 git 操作、中斷續跑。多 session 的長任務還沒量。">Seven tasks over four rounds: it did not make a strong model better at everyday tasks (19/23 vs 19/20 passed) and cost 46% more per task. The value is in guardrails — secrets, branches, destructive git, resuming. Longer multi-session work is not yet measured.</dd></div>
+                    <div><dt data-zh="問題">Problem</dt><dd data-zh="用 King County 的 21,613 筆房屋交易訓練神經網路時，訓練誤差一直下降，驗證誤差卻高出很多。">I trained neural networks on 21,613 King County house sales. Training error kept falling while validation error stayed much higher.</dd></div>
+                    <div><dt data-zh="做法">Approach</dt><dd data-zh="用同一份資料比較四種網路：64-64、16-16、64-64 加 L2、64-64 加 Dropout 0.3。訓練都用 Adam，並只保留驗證誤差最低的權重。">I compared four networks on the same split: 64-64, 16-16, 64-64 with L2, and 64-64 with 0.3 dropout. All used Adam, and I kept the weights with the lowest validation error.</dd></div>
+                    <div><dt data-zh="限制">Limits</dt><dd data-zh="四個模型差不到 1 個百分點，而且只跑一次、沒有固定亂數種子，不能說 L2 一定最好。這是課程練習，參考了 MMSLAB 的範例。">All four are within one percentage point. I ran each once without a fixed seed, so this does not show that L2 is always best. It is coursework based on the MMSLAB examples.</dd></div>
                   </dl>
                   <div class="case-links">
-                    <a href="#case-serendipity" data-zh="案例永久連結">Case permalink</a>
-                    <a href="https://github.com/cdexswzaq0110/Serendipity-Epiphany/tree/main/docs/eval" target="_blank" rel="noreferrer" data-zh="基準測試 ↗">Benchmark ↗</a>
-                    <a href="https://github.com/cdexswzaq0110/Serendipity-Epiphany/blob/main/.claude/ABLATION.md" target="_blank" rel="noreferrer" data-zh="規則的失敗證據 ↗">Rule evidence (ABLATION) ↗</a>
-                    <a href="https://github.com/cdexswzaq0110/Serendipity-Epiphany-Codex" target="_blank" rel="noreferrer" data-zh="Codex 版 ↗">Codex edition ↗</a>
+                    <a href="#case-overfitting" data-zh="案例永久連結">Case permalink</a>
+                    <a href="https://github.com/cdexswzaq0110/deep-learning-labs" target="_blank" rel="noreferrer" data-zh="看 notebook ↗">Open the notebook ↗</a>
                   </div>
                 </div>
               </details>
-              <details class="engineering-case" id="case-agent-kernel">
+              <details class="engineering-case" id="case-algorithms">
                 <summary>
                   <span class="case-number" aria-hidden="true">03</span>
-                  <span class="case-heading"><strong>Agent Kernel</strong><span data-zh="如何追查 Agent 每一步的工具呼叫？">How can you trace an agent’s tool calls when a task fails?</span></span>
+                  <span class="case-heading"><strong>Algorithms in C++</strong><span data-zh="怎麼在格子地圖裡找出最大的相連區域？">How do you find the largest connected region in a grid?</span></span>
                   <span class="case-toggle" aria-hidden="true"></span>
                 </summary>
                 <div class="case-content">
-                  <p class="case-result"><strong data-zh="離線可重現">Offline-first</strong><span data-zh="Agent Kernel 用 JSONL 記錄工具呼叫與評估結果。用相同的離線模擬重跑任務，就能比對哪一步開始出錯。">Agent Kernel records tool calls and evaluations in a JSONL trace. Replay the task with the same mock backend and compare the steps to locate the first failure.</span></p>
+                  <p class="case-result"><strong>O(M × N)</strong><span data-zh="用深度優先搜尋，每一格只走一次，時間和空間都和格子數成正比。">Depth-first search visits each cell once, so time and memory both grow with the number of cells.</span></p>
                   <dl>
-                    <div><dt data-zh="問題">Problem</dt><dd data-zh="多步驟研究任務失敗時，如何分辨是工具、執行流程，還是答案缺乏依據？">When a multi-step research task fails, was it the tool, the execution flow, or an unsupported answer?</dd></div>
-                    <div><dt data-zh="取捨">Decision</dt><dd data-zh="以工具權限、有限次重試、Supervisor 檢查與 JSONL 軌跡，讓錯誤可定位；預設用確定性的 MockBackend 重現流程。">Use scoped tools, bounded retries, supervisor review, and JSONL traces. A deterministic MockBackend makes the default scenario repeatable.</dd></div>
-                    <div><dt data-zh="限制">Boundary</dt><dd data-zh="預設示範是離線模擬。真實模型的 adapter 已提供，但離線測試不等於真實模型成功率，也不代表已部署的企業服務。">The default demo is simulated. A real-model adapter is available, but offline tests do not establish live-model success rates or an enterprise deployment.</dd></div>
+                    <div><dt data-zh="問題">Problem</dt><dd data-zh="城市切成格子，0 代表容易淹水的低窪地。要找出上下左右相連、面積最大的一塊。">A city is divided into cells, where 0 marks low ground that floods. The task is to find the largest area connected up, down, left and right.</dd></div>
+                    <div><dt data-zh="做法">Approach</dt><dd data-zh="從每個還沒走過的 0 出發，往四個方向擴散並累加面積。同一個 repo 也用一維陣列寫 0/1 背包，容量由大到小更新，避免同一件物品被選兩次。">I start from every unvisited 0, spread in four directions and add up the area. The same repository solves 0/1 knapsack with a one-dimensional table, updated from high capacity to low so no item is used twice.</dd></div>
+                    <div><dt data-zh="限制">Limits</dt><dd data-zh="這個版本用遞迴，格子很大時可能堆疊溢位。題目上限是 100 × 100；更大的地圖要改用 BFS 或自己維護 stack。">This version is recursive, so a very large grid could overflow the stack. The problem caps the grid at 100 × 100; beyond that I would use BFS or an explicit stack.</dd></div>
                   </dl>
                   <div class="case-links">
-                    <a href="#case-agent-kernel" data-zh="案例永久連結">Case permalink</a>
-                    <a href="https://github.com/cdexswzaq0110/Agent-System-Design#quickstart" target="_blank" rel="noreferrer" data-zh="重跑研究示範 ↗">Run the research demo ↗</a>
-                    <a href="https://github.com/cdexswzaq0110/Agent-System-Design/blob/main/ARCHITECTURE.md" target="_blank" rel="noreferrer" data-zh="架構與取捨 ↗">Architecture &amp; trade-offs ↗</a>
+                    <a href="#case-algorithms" data-zh="案例永久連結">Case permalink</a>
+                    <a href="https://github.com/cdexswzaq0110/Data-Structures-Algorithms/blob/main/Data%20structure%20Application%20Problems/00_Legacy_Practice/the_largest_connected_flood-prone_area.cpp" target="_blank" rel="noreferrer" data-zh="淹水區域程式碼 ↗">Flood-area code ↗</a>
+                    <a href="https://github.com/cdexswzaq0110/Data-Structures-Algorithms/blob/main/Advanced%20Programming%20Problems/02_Dynamic_Programming/Knapsack_Problem.cpp" target="_blank" rel="noreferrer" data-zh="0/1 背包程式碼 ↗">0/1 knapsack code ↗</a>
                   </div>
                 </div>
               </details>
@@ -395,7 +388,7 @@
             <span aria-hidden="true"></span>
           </div>
           <div class="section-intro">
-            <p data-split="words" data-zh="我寫的開發工具、系統原型和演算法練習。">Developer tools, prototypes and algorithm exercises.</p>
+            <p data-split="words" data-zh="機器學習、深度學習和演算法的實作與練習。">Machine learning, deep learning and algorithm work.</p>
             <p class="section-count">
               <span data-project-count>01</span> / <span data-project-total>06</span> entries
             </p>
@@ -403,169 +396,138 @@
 
           <div class="filter-bar" role="group" aria-label="Filter projects by focus">
               <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">All work <sup>06</sup></button>
-              <button type="button" class="filter-chip" data-filter="agents" aria-pressed="false">LLM Agents <sup>03</sup></button>
-              <button type="button" class="filter-chip" data-filter="backend" aria-pressed="false">Systems <sup>03</sup></button>
-              <button type="button" class="filter-chip" data-filter="foundations" aria-pressed="false">Foundations <sup>02</sup></button>
+              <button type="button" class="filter-chip" data-filter="ml" aria-pressed="false">Machine Learning <sup>04</sup></button>
+              <button type="button" class="filter-chip" data-filter="algorithms" aria-pressed="false">Algorithms <sup>02</sup></button>
+              <button type="button" class="filter-chip" data-filter="pipelines" aria-pressed="false">Pipelines <sup>02</sup></button>
             </div>
           <div class="project-grid" data-project-grid>
-            <article class="project-card" id="project-agora" tabindex="-1" data-tags="agents backend">
-              <a href="https://github.com/cdexswzaq0110/Agora" target="_blank" rel="noreferrer"
-                data-cursor-label="View" aria-label="Open Agora on GitHub">
+            <article class="project-card" id="project-house-prices" tabindex="-1" data-tags="ml pipelines">
+              <a href="https://github.com/cdexswzaq0110/House-Prices-Advanced-Regression-Techniques" target="_blank" rel="noreferrer"
+                data-cursor-label="View" aria-label="Open House Prices on GitHub">
                 <div class="project-visual" data-tilt>
-                  <img src="assets/covers/agora.webp" width="1448" height="1086" loading="lazy" decoding="async"
-                    alt="Two card stations feed a shared verification gate through copper tracks on an ivory base" />
+                  <img src="assets/house-prices.webp" width="1448" height="1086" loading="lazy" decoding="async"
+                    alt="Architectural model houses representing a house price regression project" />
                 </div>
                 <div class="project-body">
                   <div>
-                    <p class="project-index">01 / Agent orchestration</p>
-                    <h3>Agora</h3>
+                    <p class="project-index">01 / Regression</p>
+                    <h3>House Prices</h3>
                   </div>
                   <span class="project-arrow" aria-hidden="true">↗</span>
                 </div>
-                <p class="project-description" data-zh="讓 Claude Code 和 Codex 分工實作與審查。每項變更在獨立工作區完成，逐條核對驗收證據後，由使用者決定是否套用。">
-                  Claude Code and Codex implement and review changes in an isolated worktree.
-                  Agora checks the evidence for each requirement before you apply the changes.
-                </p>
-                <ul class="tag-list" aria-label="Technologies">
-                  <li>Rust</li>
-                  <li>Claude Code</li>
-                  <li>Codex</li>
-                </ul>
-                <p class="project-source"><span>Agora</span><span>GitHub ↗</span></p>
-              </a>
-            </article>
-
-            <article class="project-card" id="project-agent-kernel" tabindex="-1" data-tags="agents backend">
-              <a href="https://github.com/cdexswzaq0110/Agent-System-Design" target="_blank" rel="noreferrer"
-                data-cursor-label="View" aria-label="Open Agent Kernel on GitHub">
-                <div class="project-visual" data-tilt>
-                  <img src="assets/agent-kernel.webp" width="1448" height="1086" loading="lazy" decoding="async"
-                    alt="A central scheduling hub linking three isolated work modules, shared context wafers, and a review gate" />
-                </div>
-                <div class="project-body">
-                  <div>
-                    <p class="project-index">02 / Multi-agent runtime</p>
-                    <h3>Agent Kernel</h3>
-                  </div>
-                  <span class="project-arrow" aria-hidden="true">↗</span>
-                </div>
-                <p class="project-description" data-zh="以作業系統為靈感的多代理執行環境，管理上下文、依成本分派任務，並保留工具呼叫與評估紀錄。">An OS-inspired multi-agent runtime with context management, cost-aware routing, isolated dispatch, and supervised evaluation.</p>
-                <ul class="tag-list" aria-label="Technologies">
-                  <li>Python</li>
-                  <li>Agent Runtime</li>
-                  <li>Evaluation</li>
-                </ul>
-                <p class="project-source"><span>Agent-System-Design</span><span>GitHub ↗</span></p>
-              </a>
-            </article>
-
-            <article class="project-card" id="project-serendipity" tabindex="-1" data-tags="agents">
-              <a
-                href="https://github.com/cdexswzaq0110/Serendipity-Epiphany"
-                target="_blank"
-                rel="noreferrer"
-                data-cursor-label="View"
-                aria-label="Open Serendipity–Epiphany on GitHub"
-              >
-                <div class="project-visual visual-serendipity" data-tilt>
-                  <img
-                    src="assets/serendipity-epiphany.webp"
-                    width="1448"
-                    height="1086"
-                    loading="lazy"
-                    alt="Development fragments passing through evidence frames and an ablation gate into reusable rule cards"
-                  />
-                </div>
-                <div class="project-body">
-                  <div>
-                    <p class="project-index">03 / Engineering workflows</p>
-                    <h3>Serendipity–Epiphany</h3>
-                  </div>
-                  <span class="project-arrow" aria-hidden="true">↗</span>
-                </div>
-                <p class="project-description" data-zh="從重複出現的開發問題整理經驗，透過消融測試驗證規則，讓 Claude Code 在後續任務重用。">
-                  I keep a record of mistakes Claude Code has made, then rerun the same tasks without each rule to see which ones help.
-                </p>
-                <ul class="tag-list" aria-label="Technologies">
-                  <li>Shell</li>
-                  <li>Agent Workflows</li>
-                  <li>Evidence</li>
-                </ul>
-                <p class="project-source"><span>Serendipity-Epiphany</span><span>GitHub ↗</span></p>
-              </a>
-            </article>
-
-            <article class="project-card" id="project-system-design" tabindex="-1" data-tags="backend foundations">
-              <a
-                href="https://github.com/cdexswzaq0110/build-moat-system-design-portfolio"
-                target="_blank"
-                rel="noreferrer"
-                data-cursor-label="View"
-                aria-label="Open System Design on GitHub"
-              >
-                <div class="project-visual visual-systems" data-tilt>
-                  <img
-                    src="assets/system-design.webp"
-                    width="1448"
-                    height="1086"
-                    loading="lazy"
-                    alt="Three sculptural modules representing QR generation, knowledge retrieval, and task scheduling"
-                  />
-                </div>
-                <div class="project-body">
-                  <div>
-                    <p class="project-index">04 / System architecture</p>
-                    <h3>System Design</h3>
-                  </div>
-                  <span class="project-arrow" aria-hidden="true">↗</span>
-                </div>
-                <p class="project-description" data-zh="用 QR Code 產生器、知識庫問答和任務排程三個原型，練習 API 設計、資料檢索與驗證。">
-                  Three local-first prototypes exploring API design, retrieval,
-                  scheduling, validation, and product-oriented interfaces.
+                <p class="project-description" data-zh="用 79 個欄位預測房價。前處理在每一折內計算，以重複交叉驗證選模型，再混合 Lasso、XGBoost 和 Huber GBR。">
+                  House price regression from 79 variables, with fold-local preprocessing, repeated cross-validation and a Lasso, XGBoost and Huber GBR blend.
                 </p>
                 <ul class="tag-list" aria-label="Technologies">
                   <li>Python</li>
-                  <li>FastAPI</li>
-                  <li>System Design</li>
+                  <li>XGBoost</li>
+                  <li>MLflow</li>
                 </ul>
-                <p class="project-source"><span>build-moat-system-design-portfolio</span><span>GitHub ↗</span></p>
+                <p class="project-source"><span>House-Prices-Advanced-Regression-Techniques</span><span>GitHub ↗</span></p>
               </a>
             </article>
 
-            <article class="project-card" id="project-algorithms" tabindex="-1" data-tags="foundations">
-              <a
-                href="https://github.com/cdexswzaq0110/Data-Structures-Algorithms"
-                target="_blank"
-                rel="noreferrer"
-                data-cursor-label="View"
-                aria-label="Open Data Structures &amp; Algorithms on GitHub"
-              >
-                <div class="project-visual visual-algorithms" data-tilt>
-                  <img
-                    src="assets/algorithms.webp"
-                    width="1448"
-                    height="1086"
-                    loading="lazy"
-                    alt="Tactile geometric structure representing data structures and algorithms"
-                  />
+            <article class="project-card" id="project-machine-learning-labs" tabindex="-1" data-tags="ml algorithms">
+              <a href="https://github.com/cdexswzaq0110/machine-learning-labs" target="_blank" rel="noreferrer"
+                data-cursor-label="View" aria-label="Open Machine Learning Labs on GitHub">
+                <div class="project-visual" data-tilt>
+                  <img src="assets/covers/machine-learning-labs.webp" width="1448" height="1086" loading="lazy" decoding="async"
+                    alt="Decision regions of six classifiers trained on the same iris petal measurements" />
                 </div>
                 <div class="project-body">
                   <div>
-                    <p class="project-index">05 / Computer science</p>
+                    <p class="project-index">02 / Classification</p>
+                    <h3>Machine Learning Labs</h3>
+                  </div>
+                  <span class="project-arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="project-description" data-zh="六個 scikit-learn 練習：分類器比較、特徵選擇、PCA 與 LDA、學習曲線、AdaBoost 調參，以及影評情感分類。">
+                  Six scikit-learn exercises on classifiers, feature selection, PCA and LDA, learning curves, AdaBoost tuning and movie-review sentiment.
+                </p>
+                <ul class="tag-list" aria-label="Technologies">
+                  <li>Python</li>
+                  <li>scikit-learn</li>
+                  <li>NumPy</li>
+                </ul>
+                <p class="project-source"><span>machine-learning-labs</span><span>GitHub ↗</span></p>
+              </a>
+            </article>
+
+            <article class="project-card" id="project-deep-learning-labs" tabindex="-1" data-tags="ml">
+              <a href="https://github.com/cdexswzaq0110/deep-learning-labs" target="_blank" rel="noreferrer"
+                data-cursor-label="View" aria-label="Open Deep Learning Labs on GitHub">
+                <div class="project-visual" data-tilt>
+                  <img src="assets/covers/deep-learning-labs.webp" width="1448" height="1086" loading="lazy" decoding="async"
+                    alt="Training and validation error of four house-price networks, showing the widest gap for the baseline" />
+                </div>
+                <div class="project-body">
+                  <div>
+                    <p class="project-index">03 / Deep learning</p>
+                    <h3>Deep Learning Labs</h3>
+                  </div>
+                  <span class="project-arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="project-description" data-zh="用 Keras 訓練四種網路預測房價，比較縮小模型、L2 和 Dropout 對過擬合的影響。">
+                  Four Keras networks for house prices, comparing how a smaller model, L2 and dropout affect overfitting.
+                </p>
+                <ul class="tag-list" aria-label="Technologies">
+                  <li>TensorFlow</li>
+                  <li>Keras</li>
+                  <li>Regularisation</li>
+                </ul>
+                <p class="project-source"><span>deep-learning-labs</span><span>GitHub ↗</span></p>
+              </a>
+            </article>
+
+            <article class="project-card" id="project-algorithms" tabindex="-1" data-tags="algorithms">
+              <a href="https://github.com/cdexswzaq0110/Data-Structures-Algorithms" target="_blank" rel="noreferrer"
+                data-cursor-label="View" aria-label="Open Data Structures &amp; Algorithms on GitHub">
+                <div class="project-visual" data-tilt>
+                  <img src="assets/algorithms.webp" width="1448" height="1086" loading="lazy" decoding="async"
+                    alt="Tactile geometric structure representing data structures and algorithms" />
+                </div>
+                <div class="project-body">
+                  <div>
+                    <p class="project-index">04 / Computer science</p>
                     <h3>Data Structures &amp; Algorithms</h3>
                   </div>
                   <span class="project-arrow" aria-hidden="true">↗</span>
                 </div>
-                <p class="project-description" data-zh="用 C++ 實作樹、圖、動態規劃和字串比對，搭配分主題的練習。">
-                  C++ implementations and structured practice covering trees, graphs,
-                  dynamic programming, and string matching.
+                <p class="project-description" data-zh="用 C++17 實作排序、樹、圖、最短路徑、動態規劃和字串比對，每個主題都能單獨編譯。">
+                  C++17 implementations of sorting, trees, graphs, shortest paths, dynamic programming and string matching.
                 </p>
                 <ul class="tag-list" aria-label="Technologies">
-                  <li>C++</li>
+                  <li>C++17</li>
                   <li>Algorithms</li>
                   <li>Problem Solving</li>
                 </ul>
                 <p class="project-source"><span>Data-Structures-Algorithms</span><span>GitHub ↗</span></p>
+              </a>
+            </article>
+
+            <article class="project-card" id="project-titanic" tabindex="-1" data-tags="ml pipelines">
+              <a href="https://github.com/cdexswzaq0110/Titanic-ML-Control-Tower" target="_blank" rel="noreferrer"
+                data-cursor-label="View" aria-label="Open Titanic ML Control Tower on GitHub">
+                <div class="project-visual" data-tilt>
+                  <img src="assets/titanic-control-tower.webp" width="1448" height="1086" loading="lazy" decoding="async"
+                    alt="Ship model and control panels representing the Titanic classification project" />
+                </div>
+                <div class="project-body">
+                  <div>
+                    <p class="project-index">05 / Model serving</p>
+                    <h3>Titanic ML Control Tower</h3>
+                  </div>
+                  <span class="project-arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="project-description" data-zh="在網頁上訓練並比較五種分類器，用 GridSearchCV 調參，管理模型版本，再透過 API 預測。">
+                  Train and compare five classifiers in the browser, tune them with GridSearchCV, manage versions and predict through an API.
+                </p>
+                <ul class="tag-list" aria-label="Technologies">
+                  <li>Flask</li>
+                  <li>scikit-learn</li>
+                  <li>REST API</li>
+                </ul>
+                <p class="project-source"><span>Titanic-ML-Control-Tower</span><span>GitHub ↗</span></p>
               </a>
             </article>
 
@@ -593,9 +555,9 @@
                   </div>
                   <span class="project-arrow" aria-hidden="true">↗</span>
                 </div>
-                <p class="project-description" data-zh="前往 GitHub 瀏覽機器學習、深度學習、資料分析、爬蟲、API 和其他實驗。">
-                  Browse the complete repository archive, including machine learning,
-                  deep learning, data analysis, scraping, APIs, and ongoing experiments.
+                <p class="project-description" data-zh="前往 GitHub 瀏覽課程筆記、電腦視覺、資料分析、開發工具和其他專案。">
+                  Browse the complete repository archive, including course notes, computer vision,
+                  data analysis, developer tools and other projects.
                 </p>
                 <ul class="tag-list" aria-label="Categories">
                   <li>Repositories</li>
@@ -608,33 +570,6 @@
           </div>
         </div>
       </section>
-
-      <!-- notes:begin -->
-      <section class="section journal" id="notes" aria-labelledby="notes-title">
-        <div class="container">
-          <div class="section-heading">
-            <h2 id="notes-title" data-zh="AI 工程筆記">AI engineering notes</h2>
-            <span aria-hidden="true"></span>
-          </div>
-          <div class="journal-grid">
-          <section id="articles">
-          <h2><a href="notes.html#articles" data-zh="AI 技術文章 →">AI articles →</a></h2>
-          <article class="story" lang="zh-Hant" id="2026-12-20-software-winter">
-          <time datetime="2026-12-20">2026-12-20</time>
-          <h3><a href="notes/2026-12-20-software-winter.html">硬體狂熱、軟體寒冬：AI 時代還會有下一波軟體爆發潮嗎？ <span aria-hidden="true">↗</span></a></h3>
-          <p>今年看著雲端大廠一座接一座蓋資料中心，我一直在想，等這些算力真的用起來，軟體業會不會也迎來下一波爆發？</p>
-          </article>
-          </section>
-          <section id="daily">
-          <h2><a href="notes.html#daily" data-zh="每日情報 →">Daily intelligence →</a></h2>
-          <section class="digest" lang="zh-Hant"><time datetime="2026-12-12">2026-12-12</time>
-          <a class="source" href="https://github.com/NVIDIA/SkillSpector" rel="noreferrer"><span>NVIDIA SkillSpector · 檢查 AI Skill 的工具權限與風險</span><span aria-hidden="true">↗</span></a>
-          <a class="source" href="https://github.com/tigerless-labs/agent-memory" rel="noreferrer"><span>Agent Memory · 用 Markdown 保存跨代理的專案記憶</span><span aria-hidden="true">↗</span></a></section>
-          </section>
-          </div>
-        </div>
-      </section>
-      <!-- notes:end -->
 
       <section class="section lab-section" id="lab" aria-labelledby="lab-title">
         <div class="container">
@@ -787,6 +722,33 @@
         </div>
       </section>
 
+      <!-- notes:begin -->
+      <section class="section journal" id="notes" aria-labelledby="notes-title">
+        <div class="container">
+          <div class="section-heading">
+            <h2 id="notes-title" data-zh="AI 工程筆記">AI engineering notes</h2>
+            <span aria-hidden="true"></span>
+          </div>
+          <div class="journal-grid">
+          <section id="articles">
+          <h2><a href="notes.html#articles" data-zh="AI 技術文章 →">AI articles →</a></h2>
+          <article class="story" lang="zh-Hant" id="2026-12-20-software-winter">
+          <time datetime="2026-12-20">2026-12-20</time>
+          <h3><a href="notes/2026-12-20-software-winter.html">硬體狂熱、軟體寒冬：AI 時代還會有下一波軟體爆發潮嗎？ <span aria-hidden="true">↗</span></a></h3>
+          <p>今年看著雲端大廠一座接一座蓋資料中心，我一直在想，等這些算力真的用起來，軟體業會不會也迎來下一波爆發？</p>
+          </article>
+          </section>
+          <section id="daily">
+          <h2><a href="notes.html#daily" data-zh="每日情報 →">Daily intelligence →</a></h2>
+          <section class="digest" lang="zh-Hant"><time datetime="2026-12-12">2026-12-12</time>
+          <a class="source" href="https://github.com/NVIDIA/SkillSpector" rel="noreferrer"><span>NVIDIA SkillSpector · 檢查 AI Skill 的工具權限與風險</span><span aria-hidden="true">↗</span></a>
+          <a class="source" href="https://github.com/tigerless-labs/agent-memory" rel="noreferrer"><span>Agent Memory · 用 Markdown 保存跨代理的專案記憶</span><span aria-hidden="true">↗</span></a></section>
+          </section>
+          </div>
+        </div>
+      </section>
+      <!-- notes:end -->
+
       <section class="section about-section" id="about" aria-labelledby="about-title">
         <div class="about-spotlight" data-spotlight aria-hidden="true"></div>
         <div class="container">
@@ -805,20 +767,17 @@
               </p>
             </div>
             <div class="about-copy">
-              <p data-zh="我是黃樺裕（Terry），住在台北，正在找 LLM 應用工程師的工作。我用 Python 和 Rust 做開發工具。最近我花最多時間追的一個問題是，AI 說它做完了，我要怎麼驗收？">
-                I’m Terry Huang, a developer in Taipei looking for an LLM application engineering role. I build tools in Python and Rust. Lately I’ve spent a lot of time on one question. When an agent says it’s done, how do I check its work?
+              <p data-zh="我是黃樺裕（Terry），住在台北，正在找機器學習或演算法工程師的工作。我用 Python 訓練和驗證模型，用 C++ 練演算法。">
+                I’m Terry Huang, based in Taipei and looking for a machine learning or algorithm engineering role. I train and validate models in Python and practise algorithms in C++.
               </p>
-              <p data-zh="我在淡江大學念資訊管理。畢業專題是給視障者用的穿戴式導航輔具。我負責把手機鏡頭辨識到的障礙物和超音波測到的距離接起來，讓使用者能聽到語音提醒。">
-                I studied Information Management at Tamkang University. My classmates and I built a wearable navigation aid for people with visual impairments. I connected obstacle detection on a phone to distance readings from ultrasonic sensors so the device could give spoken warnings.
+              <p data-zh="我在淡江大學念資訊管理，GPA 3.95，排名前 1%。畢業專題是給視障者用的穿戴式導航輔具，用 YOLO 辨識影像，再搭配超音波測距，拿到系上專題競賽第二名。">
+                I studied Information Management at Tamkang University, graduating with a 3.95 GPA in the top 1%. Our capstone was a wearable navigation aid for people with visual impairments, combining YOLO with ultrasonic ranging. It placed second in the department’s project competition.
               </p>
-              <p data-zh="後來我寫了 Agora，讓 Claude Code 和 Codex 分工寫程式、審查彼此的修改。有次我請它們處理退款，23 個測試全過了。拿最初的需求一條條比對，才發現「逾時後要重試」在寫計畫時就漏掉了。">
-                I built Agora so Claude Code and Codex could write and review each other’s code. On a refund task, all 23 tests passed. Checking the result against the original request revealed a missing requirement. The retry after a timeout had already disappeared from the plan.
+              <p data-zh="學機器學習時，我用 scikit-learn 比較過六種分類器，也用 Keras 比較不同方法對過擬合的影響。後來做 Kaggle 的 House Prices，才真正體會到交叉驗證分數變好，不代表排行榜分數會跟著變好。">
+                While learning machine learning I compared six classifiers in scikit-learn and tested ways to reduce overfitting in Keras. Kaggle’s House Prices then showed me that a better cross-validation score does not always carry over to the leaderboard.
               </p>
-              <p data-zh="在另一個專案 Agent Kernel 裡，我做了執行紀錄回放。工具回傳「可能」的結果，到了草稿卻寫得像已經確定。現在可以逐步往回看，找出哪一步把推測寫成了定論。">
-                In an Agent Kernel demo, a tool returned a tentative finding that read like a fact by the first draft. I added trace replay so I could follow that sentence back to the step where its meaning changed.
-              </p>
-              <p data-zh="接下來我想往機器學習、深度學習和演算法工程發展。">
-                Next, I want to move deeper into machine learning, deep learning and algorithm design.
+              <p data-zh="接下來我想把機率統計和深度學習的基礎補得更扎實，並在工作上參與真實資料的模型。">
+                Next, I want to strengthen my statistics and deep learning, and work on models that use real-world data.
               </p>
             </div>
           </div>
@@ -851,7 +810,7 @@
                 <li>Python &amp; C++</li>
                 <li>Git &amp; Linux</li>
                 <li>Docker basics</li>
-                <li>Backend systems</li>
+                <li>MLflow &amp; REST APIs</li>
               </ul>
             </div>
           </div>
@@ -866,23 +825,23 @@
           </div>
           <div class="about-grid">
             <article>
-              <h3 data-zh="哪個專案最容易試用？">Which project should I try first?</h3>
-              <p class="project-description" data-zh="可以先試 Agent Kernel。用 Python 就能離線跑示範，不需要 API 金鑰。你可以從第一次工具呼叫，一路看到審查者在哪裡要求改稿。">Try Agent Kernel. The Python demo runs offline without an API key. You can follow a claim from the first tool call to the point where a reviewer asks for a revision.</p>
-              <a class="text-link" href="https://github.com/cdexswzaq0110/Agent-System-Design#quickstart" data-zh="試跑範例 ↗">Run the demo ↗</a>
+              <h3 data-zh="哪個專案最能看出你怎麼做模型？">Which project shows how you build models?</h3>
+              <p class="project-description" data-zh="先看 House Prices。README 列出每一次執行的交叉驗證分數和 Kaggle 分數，也寫了哪些方法試過之後沒有採用。">Start with House Prices. The README lists the cross-validation and Kaggle score of each run, and the methods I tried and dropped.</p>
+              <a class="text-link" href="https://github.com/cdexswzaq0110/House-Prices-Advanced-Regression-Techniques" data-zh="看專案 ↗">Open the project ↗</a>
             </article>
             <article>
-              <h3 data-zh="單一 Agent 比十一階段的流程快嗎？">Was one coding agent faster than eleven stages?</h3>
-              <p class="project-description" data-zh="在我的退款測試中，單一 Agent 花了 4 分 16 秒，Agora 約 27 分鐘。兩組各跑一次，模型也不同，無法確定時間差有多少來自流程本身。">On my refund task, one agent took 4 minutes and 16 seconds. Agora took about 27 minutes. Each setup ran once, with different models, so I can’t tell how much of the gap came from the workflow.</p>
-              <a class="text-link" href="notes/2026-12-16-multi-agent-vs-single-agent-coding.html" data-zh="閱讀實驗紀錄 ↗">Read the comparison ↗</a>
+              <h3 data-zh="你怎麼判斷模型有沒有過擬合？">How do you tell whether a model is overfitting?</h3>
+              <p class="project-description" data-zh="我會一起看訓練誤差和驗證誤差。我的基本版房價網路，訓練 MAE 是 0.123，驗證卻是 0.211。加上 L2 之後，差距縮小到 0.160 和 0.182。">I compare training and validation error. My baseline house-price network reached a training MAE of 0.123 but 0.211 on validation. With L2 the two were 0.160 and 0.182.</p>
+              <a class="text-link" href="#case-overfitting" data-zh="看這個案例 ↑">See the case ↑</a>
             </article>
             <article>
-              <h3 data-zh="你在 Agora 裡做了什麼？">What did you build in Agora?</h3>
-              <p class="project-description" data-zh="我把 Claude Code 和 Codex 接在同一個開發流程裡，讓一個模型寫程式，另一個負責審查。你可以在獨立的 Git 工作區先看差異，再決定要不要套用。">I built the workflow around Claude Code and Codex. One model writes a change and the other reviews it. You can inspect the patch in a separate Git worktree before applying it.</p>
-              <a class="text-link" href="https://github.com/cdexswzaq0110/Agora" data-zh="查看原始碼 ↗">See the source ↗</a>
+              <h3 data-zh="你用什麼語言練演算法？">Which language do you use for algorithms?</h3>
+              <p class="project-description" data-zh="C++17。排序、樹、圖、最短路徑、動態規劃和字串比對，每個主題都有獨立的檔案，可以單獨編譯執行。">C++17. Sorting, trees, graphs, shortest paths, dynamic programming and string matching each have standalone files you can compile and run.</p>
+              <a class="text-link" href="https://github.com/cdexswzaq0110/Data-Structures-Algorithms" data-zh="查看原始碼 ↗">See the source ↗</a>
             </article>
             <article>
               <h3 data-zh="目前想找什麼樣的工作？">What kind of work are you looking for?</h3>
-              <p class="project-description" data-zh="我在找台北的 LLM 應用工程師職缺，特別有興趣做開發工具、Agent 評估，以及追查這些系統出錯的原因。">I’m looking for an LLM application engineering role in Taipei. I’m especially interested in developer tools, agent evaluation and the debugging work that comes with both.</p>
+              <p class="project-description" data-zh="我在找台北的機器學習工程師或演算法工程師職缺，希望參與模型訓練、驗證和實際應用。">I’m looking for a machine learning or algorithm engineering role in Taipei, working on training, validating and applying models.</p>
               <a class="text-link" href="resume.html" data-zh="查看履歷 ↗">View my résumé ↗</a>
             </article>
           </div>
@@ -892,14 +851,14 @@
       <section class="contact-section" id="contact" aria-labelledby="contact-title">
         <div class="container contact-grid">
           <div>
-            <p class="eyebrow" data-zh="想聊聊開發工具或 LLM 應用？">Interested in developer tools or LLM applications?</p>
+            <p class="eyebrow" data-zh="想聊聊機器學習或演算法？">Interested in machine learning or algorithms?</p>
             <h2 id="contact-title" data-split="chars" data-zh="聯絡我">Get in touch</h2>
             <p class="local-time">
               <i aria-hidden="true"></i>
               <span data-zh="台北">Taipei</span>
               <time data-taipei-time>--:--</time>
               <span aria-hidden="true">·</span>
-              <span data-zh="目前在做 Agora 和 Agent Kernel">Working on Agora and Agent Kernel</span>
+              <span data-zh="目前在練 C++ 演算法和深度學習">Practising C++ algorithms and deep learning</span>
             </p>
           </div>
           <div class="contact-actions">
@@ -931,7 +890,7 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <p>TerryH Huang</p>
-        <p data-zh="LLM 應用工程師">LLM Application Engineer</p>
+        <p data-zh="機器學習／演算法工程師">Machine Learning Engineer</p>
         <a href="#top" class="to-top" data-magnetic>
           <span data-zh="回到頂端 ↑">Back to top ↑</span>
           <svg class="to-top-ring" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
@@ -964,7 +923,7 @@
           <a href="https://github.com/cdexswzaq0110" target="_blank" rel="noreferrer">GitHub<b aria-hidden="true">↗</b></a>
           <a href="mailto:cdexswzaq0110@gmail.com">Email<b aria-hidden="true">→</b></a>
         </nav>
-        <p class="nav-sheet-note">TerryH Huang — LLM Application Engineer</p>
+        <p class="nav-sheet-note">TerryH Huang — Machine Learning Engineer</p>
       </div>
     </div>
   </body>

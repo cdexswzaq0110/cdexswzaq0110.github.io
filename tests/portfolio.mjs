@@ -7,29 +7,29 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const html = readFileSync(resolve(root, "index.html"), "utf8");
 const expected = [
   [
-    "agora",
-    "Agora",
-    "https://github.com/cdexswzaq0110/Agora"
+    "house-prices",
+    "House Prices",
+    "https://github.com/cdexswzaq0110/House-Prices-Advanced-Regression-Techniques"
   ],
   [
-    "agent-kernel",
-    "Agent Kernel",
-    "https://github.com/cdexswzaq0110/Agent-System-Design"
+    "machine-learning-labs",
+    "Machine Learning Labs",
+    "https://github.com/cdexswzaq0110/machine-learning-labs"
   ],
   [
-    "serendipity",
-    "Serendipity–Epiphany",
-    "https://github.com/cdexswzaq0110/Serendipity-Epiphany"
-  ],
-  [
-    "system-design",
-    "System Design",
-    "https://github.com/cdexswzaq0110/build-moat-system-design-portfolio"
+    "deep-learning-labs",
+    "Deep Learning Labs",
+    "https://github.com/cdexswzaq0110/deep-learning-labs"
   ],
   [
     "algorithms",
     "Data Structures & Algorithms",
     "https://github.com/cdexswzaq0110/Data-Structures-Algorithms"
+  ],
+  [
+    "titanic",
+    "Titanic ML Control Tower",
+    "https://github.com/cdexswzaq0110/Titanic-ML-Control-Tower"
   ],
   [
     "more-projects",
@@ -82,7 +82,7 @@ assert.ok(statSync(resolve(root, "google02af818ae84c33ec.html")).size > 0);
 assert.ok(readFileSync(resolve(root, "robots.txt"), "utf8").includes("Sitemap: https://cdexswzaq0110.github.io/sitemap.xml"));
 
 const cases = [...html.matchAll(/<details class="engineering-case" id="([^"]+)"[^>]*>([\s\S]*?)<\/details>/g)];
-assert.deepEqual(cases.map(([, id]) => id), ["case-agora", "case-serendipity", "case-agent-kernel"]);
+assert.deepEqual(cases.map(([, id]) => id), ["case-house-prices", "case-overfitting", "case-algorithms"]);
 for (const [, id, content] of cases) {
   assert.ok(content.includes("<summary>"), `${id} must work without JavaScript.`);
   assert.equal([...content.matchAll(/<dt /g)].length, 3, `${id} needs problem, decision, and boundary.`);
@@ -90,9 +90,9 @@ for (const [, id, content] of cases) {
   assert.ok(content.includes("data-zh="), `${id} needs the Chinese overlay.`);
   assert.ok(readFileSync(resolve(root, "resume.html"), "utf8").includes(`index.html#${id}`));
 }
-assert.ok(html.includes("SHA-256") && html.includes("just 1 of 12 evaluation tasks has a real result"));
-assert.ok(html.includes("19/23 vs 19/20") && html.includes("cost 46% more per task"));
-assert.ok(html.includes("MockBackend") && html.includes("offline tests do not establish live-model success rates"));
+assert.ok(html.includes("90 / 4,023") && html.includes("3 August 2026") && html.includes("scored worse on Kaggle"));
+assert.ok(html.includes("MAE divided by the mean price") && html.includes("without a fixed seed"));
+assert.ok(!/MAPE/.test(html + readFileSync(resolve(root, "resume.html"), "utf8")), "The house-price metric is MAE over mean price, not MAPE.");
 assert.match(html, /href="assets\/Huang_Hua_Yu_Resume\.pdf"\s+download\b/);
 assert.equal(html.match(/href="notes\.html"/g)?.length, 2);
 const notes = readFileSync(resolve(root, "notes.html"), "utf8");
@@ -116,7 +116,7 @@ const person = graph.find(item => item["@type"] === "Person");
 assert.equal(person["@id"], base + "#person");
 const profile = graph.find(item => item["@type"] === "ProfilePage");
 assert.equal(profile.mainEntity["@id"], person["@id"]);
-assert.equal(person.jobTitle, "LLM Application Engineer");
+assert.equal(person.jobTitle, "Machine Learning Engineer");
 const hero = html.split('id="top"')[1].split("</section>")[0];
 const about = html.split('id="about"')[1].split("</section>")[0];
 const portrait = about.match(/<img class="about-photo"[^>]+>/)[0];

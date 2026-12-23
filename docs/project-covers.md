@@ -99,3 +99,10 @@ Subject: An elegant low horizontal mechanical selection instrument. Four separat
 Applied [TasteSkill's existing-project redesign skill](https://github.com/Leonxlnx/taste-skill/tree/main/skills/redesign-skill): audit first, keep the existing stack, use precise typography, a warm consistent gallery surface, and accessible interaction states. The collection adds a sticky desktop index, a native collapsible mobile index, category controls, and explicit repository names. The cover frame keeps the full image visible rather than scaling away the margins.
 
 The previous deployed version is commit `3e315e8`. Changes are additive to the existing site, retaining the mobile menu, reduced-motion option, and SEO verification files. Run `node tests/portfolio.mjs` for the content contract and use the browser checks in README for interface changes.
+
+## Machine Learning Labs and Deep Learning Labs (2026-12-23)
+
+Both covers are plots, not generated images.
+
+- `assets/covers/machine-learning-labs.webp`: decision regions of six scikit-learn classifiers fitted on the standardised iris petal length and width.
+- `assets/covers/deep-learning-labs.webp`: training and validation MAE after the last epoch for the four networks in the house-price notebook.

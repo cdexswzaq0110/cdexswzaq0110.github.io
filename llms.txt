@@ -1,15 +1,17 @@
-# TerryH Huang (黃樺裕) — LLM Application Engineer
+# TerryH Huang (黃樺裕) — Machine Learning Engineer
 
-> Portfolio of TerryH Huang (黃樺裕, Huang Hua Yu), an LLM application engineer in Taipei, Taiwan. He builds and measures coding-agent systems: Agora (a cross-model harness for Claude Code and OpenAI Codex), Agent Kernel (an OS-inspired multi-agent runtime with JSONL tool traces) and Serendipity–Epiphany (Claude Code rules tested by ablation). Results on this site come from the projects' own experiment logs and state their sample sizes.
+> Portfolio of TerryH Huang (黃樺裕, Huang Hua Yu), a machine learning engineer in Taipei, Taiwan, looking for machine learning and algorithm engineering roles. Projects cover regression with repeated cross-validation, overfitting experiments in Keras, scikit-learn classifiers and C++17 algorithms. Results come from the projects' own records and state their limits.
 
-- [Portfolio and engineering case studies](https://cdexswzaq0110.github.io/)
+- [Portfolio and model case studies](https://cdexswzaq0110.github.io/)
 - [LinkedIn](https://www.linkedin.com/in/huayu-huang/)
 
 ## Projects
 
-- [Agora](https://github.com/cdexswzaq0110/Agora): open-source harness that turns Claude Code and Codex CLI into one reviewed software team — 11-stage role pipeline, cross-model review, hashed rollback, isolated git worktrees, subscription CLIs only
-- [Agent Kernel](https://github.com/cdexswzaq0110/Agent-System-Design): multi-agent runtime with scoped tools, bounded retries, a supervisor and replayable JSONL traces
-- [Serendipity–Epiphany](https://github.com/cdexswzaq0110/Serendipity-Epiphany): Claude Code rules, skills and hooks, each backed by a failure case and an ablation
+- [House Prices](https://github.com/cdexswzaq0110/House-Prices-Advanced-Regression-Techniques): Kaggle regression pipeline with fold-local preprocessing, 5x2 repeated cross-validation and an out-of-fold blend; rank 90 of 4,023 on 2026-08-03
+- [Machine Learning Labs](https://github.com/cdexswzaq0110/machine-learning-labs): scikit-learn exercises on classifiers, feature selection, dimensionality reduction, learning curves and text classification
+- [Deep Learning Labs](https://github.com/cdexswzaq0110/deep-learning-labs): four Keras networks comparing ways to reduce overfitting on 21,613 house sales
+- [Data Structures & Algorithms](https://github.com/cdexswzaq0110/Data-Structures-Algorithms): C++17 implementations of sorting, trees, graphs, shortest paths, dynamic programming and string matching
+- [Titanic ML Control Tower](https://github.com/cdexswzaq0110/Titanic-ML-Control-Tower): Flask app that trains, compares and serves five classifiers
 
 ## Articles
 

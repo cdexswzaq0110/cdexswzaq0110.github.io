@@ -2823,15 +2823,15 @@ function initTerminal() {
       ["資料前處理", "特徵工程", "模型驗證", "集成方法"]],
     ["Computer Science", "資訊科學", ["Data structures", "Algorithms", "Operating systems", "Problem solving"],
       ["資料結構", "演算法", "作業系統", "解題能力"]],
-    ["Engineering", "工程實務", ["Python & C++", "Git & Linux", "Docker basics", "Backend systems"],
-      ["Python 與 C++", "Git 與 Linux", "Docker 基礎", "後端系統"]],
+    ["Engineering", "工程實務", ["Python & C++", "Git & Linux", "Docker basics", "MLflow & REST APIs"],
+      ["Python 與 C++", "Git 與 Linux", "Docker 基礎", "MLflow 與 REST API"]],
   ];
 
   const help = [
     ["help", "list commands", "列出所有指令"],
     ["whoami", "who is behind this site", "這個網站的主人"],
     ["about", "the short version", "簡短的自我介紹"],
-    ["projects [agents|backend|foundations]", "list projects, optionally filtered", "列出專案，可加分類篩選"],
+    ["projects [ml|algorithms|pipelines]", "list projects, optionally filtered", "列出專案，可加分類篩選"],
     ["open <name|number>", "open a project on GitHub", "在 GitHub 開啟專案"],
     ["skills", "what I work with", "技能與工具"],
     ["train", "train a tiny model, live", "現場訓練一個小模型"],
@@ -2905,8 +2905,8 @@ function initTerminal() {
   function greet() {
     print(["TerryH Huang — portfolio shell", "strong"]);
     print(t(
-      "Try help, projects agents, open agora or train.",
-      "試試 help、projects agents、open agora 或 train。",
+      "Try help, projects ml, open house or train.",
+      "試試 help、projects ml、open house 或 train。",
     ));
     blank();
   }
@@ -2934,9 +2934,9 @@ function initTerminal() {
   function listProjects(filter) {
     const chosen = filter ? projects.filter((project) => project.tags.includes(filter)) : projects;
 
-    if (filter && !["agents", "backend", "foundations"].includes(filter)) {
+    if (filter && !["ml", "algorithms", "pipelines"].includes(filter)) {
       print([t(`unknown filter: ${filter}`, `沒有這個分類：${filter}`), "err"]);
-      print(["  agents · backend · foundations", "dim"]);
+      print(["  ml · algorithms · pipelines", "dim"]);
       return;
     }
 
@@ -3054,23 +3054,23 @@ function initTerminal() {
 
       case "whoami":
         print(t(
-          "TerryH Huang (黃樺裕) — LLM Application Engineer, Taipei.",
-          "黃樺裕（TerryH Huang）——在台北的 LLM 應用工程師。",
+          "TerryH Huang (黃樺裕) — Machine Learning Engineer, Taipei.",
+          "黃樺裕（TerryH Huang）——在台北的機器學習／演算法工程師。",
         ));
         break;
 
       case "about":
         print(t(
-          "Works across machine learning, algorithms and software systems,",
-          "專注於機器學習、演算法與軟體系統，",
+          "Trains and validates models in Python, practises algorithms in C++,",
+          "用 Python 訓練和驗證模型，用 C++ 練演算法，",
         ));
         print(t(
-          "building projects with Python, Scikit-learn, FastAPI, Docker and Git.",
-          "主要用 Python、Scikit-learn、FastAPI、Docker 與 Git 做專案。",
+          "with scikit-learn, XGBoost, TensorFlow/Keras and Git.",
+          "常用 scikit-learn、XGBoost、TensorFlow／Keras 和 Git。",
         ));
         print([t(
-          "Right now: making the path from data preparation to deployment more solid.",
-          "最近在把資料準備到部署這條路走得更紮實。",
+          "Right now: strengthening statistics and deep learning.",
+          "最近在補機率統計和深度學習的基礎。",
         ), "dim"]);
         break;
 
@@ -3200,7 +3200,7 @@ function initTerminal() {
     } else if (/^(cd|goto)$/i.test(parts[0])) {
       pool = [...Object.keys(sections), "resume", "links"];
     } else if (/^projects$/i.test(parts[0])) {
-      pool = ["agents", "backend", "foundations"];
+      pool = ["ml", "algorithms", "pipelines"];
     } else if (/^lang$/i.test(parts[0])) {
       pool = ["en", "zh"];
     } else if (/^copy$/i.test(parts[0])) {
@@ -3494,8 +3494,8 @@ function initProjectMap() {
     <div class="map-tip" aria-hidden="true"><strong></strong><span></span><em></em></div>
     <ul class="map-list visually-hidden"></ul>
     <p class="map-legend">
-      <span class="map-key"><i class="is-agents"></i><span data-zh="LLM 代理">LLM Agents</span></span>
-      <span class="map-key"><i></i><span data-zh="系統與基礎">Systems &amp; foundations</span></span>
+      <span class="map-key"><i class="is-ml"></i><span data-zh="機器學習">Machine learning</span></span>
+      <span class="map-key"><i></i><span data-zh="演算法">Algorithms</span></span>
       <span class="map-note" data-zh="每個點是一個專案。位置由描述與標籤的 TF-IDF 算出，以古典 MDS 初始化，再用 t-SNE 降到二維——越近代表越相似。">Each dot is a project. Positions come from TF-IDF over its description and tags, started with classical MDS and embedded in 2D with t-SNE — closer means more alike.</span>
     </p>`;
   grid.after(map);
@@ -3510,7 +3510,7 @@ function initProjectMap() {
     home: points[i],
     x: 0, y: 0, tx: 0, ty: 0, sx: 0, sy: 0,
     glow: 0,
-    agents: project.tags.includes("agents"),
+    ml: project.tags.includes("ml"),
   }));
 
   /* Keyboard and screen reader path: real links, one per dot. */
@@ -3686,7 +3686,7 @@ function initProjectMap() {
       context.beginPath();
       context.arc(node.x, node.y, radius, 0, Math.PI * 2);
 
-      if (node.agents) {
+      if (node.ml) {
         context.fillStyle = "#111111";
         context.fill();
       } else {
