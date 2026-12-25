@@ -1,17 +1,17 @@
 # TerryH Huang (黃樺裕) — Machine Learning Engineer
 
-> Portfolio of TerryH Huang (黃樺裕, Huang Hua Yu), a machine learning engineer in Taipei, Taiwan, looking for machine learning and algorithm engineering roles. Projects cover regression with repeated cross-validation, overfitting experiments in Keras, scikit-learn classifiers and C++17 algorithms. Results come from the projects' own records and state their limits.
+> TerryH Huang (黃樺裕, Huang Hua Yu) is a machine learning engineer in Taipei, Taiwan, who trains computer vision models and writes sensor firmware. Information Management graduate of Tamkang University (2025).
 
-- [Portfolio and model case studies](https://cdexswzaq0110.github.io/)
-- [LinkedIn](https://www.linkedin.com/in/huayu-huang/)
+- [Portfolio](https://cdexswzaq0110.github.io/)
+- [LinkedIn](https://www.linkedin.com/in/%E6%A8%BA%E8%A3%95-%E9%BB%83-terryh/)
 
 ## Projects
 
-- [House Prices](https://github.com/cdexswzaq0110/House-Prices-Advanced-Regression-Techniques): Kaggle regression pipeline with fold-local preprocessing, 5x2 repeated cross-validation and an out-of-fold blend; rank 90 of 4,023 on 2026-08-03
-- [Machine Learning Labs](https://github.com/cdexswzaq0110/machine-learning-labs): scikit-learn exercises on classifiers, feature selection, dimensionality reduction, learning curves and text classification
-- [Deep Learning Labs](https://github.com/cdexswzaq0110/deep-learning-labs): four Keras networks comparing ways to reduce overfitting on 21,613 house sales
-- [Data Structures & Algorithms](https://github.com/cdexswzaq0110/Data-Structures-Algorithms): C++17 implementations of sorting, trees, graphs, shortest paths, dynamic programming and string matching
-- [Titanic ML Control Tower](https://github.com/cdexswzaq0110/Titanic-ML-Control-Tower): Flask app that trains, compares and serves five classifiers
+- [Wisdom Vision: technical choices](https://cdexswzaq0110.github.io/wisdom-vision.html): six-person capstone (2024) on indoor guidance for visually impaired people. TerryH Huang made the wearable obstacle sensor (HC-SR04, ESP8266, C++, HTTP over Wi-Fi) and the indoor positioning (29 markers read by YOLOv8n, matched to coordinates in a table). The page explains each choice, the 2026 retest and how it would be rebuilt with AprilTag
+- [Obstacle sensor firmware](https://github.com/cdexswzaq0110/Arduino_obstacle_avoidance): the capstone's C++ code
+- [Indoor positioning rebuild](https://github.com/cdexswzaq0110/Indoor-Positioning-System): FastAPI, YOLO11n and WebSocket, September 2026, AI-assisted
+- [Machine Learning Labs](https://github.com/cdexswzaq0110/machine-learning-labs) and [Deep Learning Labs](https://github.com/cdexswzaq0110/deep-learning-labs): coursework in scikit-learn and Keras
+- [Agora](https://github.com/cdexswzaq0110/Agora): code review workflow for AI coding tools, AI-assisted
 
 ## Articles
 

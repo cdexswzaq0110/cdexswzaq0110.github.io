@@ -5,63 +5,36 @@ import { dirname, resolve } from "node:path";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const html = readFileSync(resolve(root, "index.html"), "utf8");
-const expected = [
-  [
-    "house-prices",
-    "House Prices",
-    "https://github.com/cdexswzaq0110/House-Prices-Advanced-Regression-Techniques"
-  ],
-  [
-    "machine-learning-labs",
-    "Machine Learning Labs",
-    "https://github.com/cdexswzaq0110/machine-learning-labs"
-  ],
-  [
-    "deep-learning-labs",
-    "Deep Learning Labs",
-    "https://github.com/cdexswzaq0110/deep-learning-labs"
-  ],
-  [
-    "algorithms",
-    "Data Structures & Algorithms",
-    "https://github.com/cdexswzaq0110/Data-Structures-Algorithms"
-  ],
-  [
-    "titanic",
-    "Titanic ML Control Tower",
-    "https://github.com/cdexswzaq0110/Titanic-ML-Control-Tower"
-  ],
-  [
-    "more-projects",
-    "More Projects",
-    "https://github.com/cdexswzaq0110?tab=repositories"
-  ]
-];
-const decode = (value) => value.replaceAll("&amp;", "&").replaceAll("&quot;", '"');
-const cards = [...html.matchAll(/<article class="project-card"[^>]*>[\s\S]*?<\/article>/g)].map(([card]) => ({
-  id: card.match(/id="project-([^"]+)"/)[1],
-  title: decode(card.match(/<h3>(.*?)<\/h3>/)[1]),
-  href: card.match(/href="([^"]+)"/)[1],
-  tags: card.match(/data-tags="([^"]+)"/)[1].split(/\s+/),
-  image: card.match(/src="([^"]+)"/)[1],
-  alt: card.match(/alt="([^"]+)"/)[1],
-}));
-assert.deepEqual(cards.map(({id, title, href}) => [id, title, href]), expected,
-  "Project order, display names, and GitHub destinations must match the approved collection.");
-assert.equal(new Set(cards.map(card => card.id)).size, expected.length);
-assert.equal(new Set(cards.map(card => card.image)).size, expected.length, "Covers must not be reused across projects.");
-for (const card of cards) {
-  assert.ok(statSync(resolve(root, card.image)).size > 0, `Missing image: ${card.image}`);
-  assert.ok(card.alt.length > 20, `Missing descriptive alt text: ${card.id}`);
+const read = (file) => readFileSync(resolve(root, file), "utf8").replaceAll("\r\n", "\n");
+
+/* The capstone is the only project shown in full; anything built with AI
+   help or for a course has to say so next to its name. */
+const projects = [...html.matchAll(/id="(project-[^"]+)"[^>]*data-title="([^"]+)"[^>]*data-kind="([^"]+)"[^>]*data-href="([^"]+)"/g)]
+  .map(([, id, title, kind, href]) => [id, title, kind, href]);
+const hub = "https://github.com/cdexswzaq0110/";
+assert.deepEqual(projects, [
+  ["project-wisdom-vision", "Wisdom Vision", "Capstone", "wisdom-vision.html"],
+  ["project-indoor-positioning", "Indoor positioning rebuild", "AI-assisted", hub + "Indoor-Positioning-System"],
+  ["project-machine-learning-labs", "Machine Learning Labs", "Coursework", hub + "machine-learning-labs"],
+  ["project-deep-learning-labs", "Deep Learning Labs", "Coursework", hub + "deep-learning-labs"],
+  ["project-agora", "Agora", "AI-assisted", hub + "Agora"],
+]);
+for (const [id, , kind, href] of projects.slice(1)) {
+  const row = html.split(`id="${id}"`)[1].split("</li>")[0];
+  assert.ok(row.includes(`href="${href}"`), `${id} must link to its repository`);
+  assert.match(row, kind === "Coursework" ? /課程練習[\s\S]*Coursework/ : /AI 協作[\s\S]*AI-assisted/, `${id} must say what kind of work it is`);
 }
-assert.equal(Number(html.match(/data-project-total>(\d+)/)[1]), expected.length);
-assert.deepEqual([...html.matchAll(/class="project-index">(\d+)/g)].map(m => Number(m[1])), [1, 2, 3, 4, 5, 6]);
-assert.ok(!html.toLowerCase().includes("signalweave"));
-const filters = [...html.matchAll(/<button[^>]*data-filter="([^"]+)"[^>]*>[\s\S]*?<sup>(\d+)<\/sup>/g)];
-assert.equal(filters.length, 4);
-for (const [, filter, total] of filters) {
-  const count = cards.filter(card => filter === "all" || card.tags.includes(filter)).length;
-  assert.equal(Number(total), count, `Incorrect initial filter total: ${filter}`);
+const feature = html.split('id="project-wisdom-vision"')[1].split("</article>")[0];
+for (const [, src, alt] of feature.matchAll(/<img src="([^"]+)"[^>]*?alt="([^"]+)"/gs)) {
+  assert.ok(statSync(resolve(root, src)).size > 0, `Missing image: ${src}`);
+  assert.ok(alt.length > 20, `Missing descriptive alt text: ${src}`);
+}
+assert.ok(feature.includes("My part") && feature.includes("我負責"), "A team project must say which part is mine.");
+assert.ok(feature.includes('href="wisdom-vision.html"') && feature.includes("今天重做"), "Link the technical choices and say what would change today.");
+
+/* Retired work and claims must not come back on any public page. */
+for (const file of ["index.html", "resume.html", "links.html", "llms.txt", "script.js"]) {
+  assert.doesNotMatch(read(file), /House[- ]Prices|Kaggle|Titanic|VeloGuard|OrdoStack|Agent Kernel|前 ?1%|top 1%|LLM 應用工程師/i, file);
 }
 for (const [file, canonical] of [["index.html", ""], ["resume.html", "resume.html"], ["links.html", "links.html"]]) {
   assert.ok(readFileSync(resolve(root, file), "utf8").includes(`rel="canonical" href="https://cdexswzaq0110.github.io/${canonical}"`));
@@ -71,7 +44,7 @@ for (const [file, canonical] of [["index.html", ""], ["resume.html", "resume.htm
 const WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"];
 const ZH_WORDS = ["零", "一", "二", "三", "四", "五", "六", "七", "八"];
 const labCards = [...html.matchAll(/class="lab-card/g)].length;
-const labIntro = html.match(/<p data-split="words" data-zh="([^"]+)">([^<]+)<\/p>\s*<p class="section-count">No libraries/);
+const labIntro = html.match(/<p data-split="words" data-zh="([^"]+)">([^<]+)<\/p>\s*<p class="section-count"><span data-zh="AI 協作">AI-assisted</);
 assert.ok(labIntro, "Lab intro paragraph not found");
 assert.ok(labIntro[2].startsWith(`${WORDS[labCards]} ideas`),
   `Lab intro says "${labIntro[2].split(" ")[0]}" but there are ${labCards} cards`);
@@ -81,20 +54,32 @@ assert.ok(labIntro[1].startsWith(`${ZH_WORDS[labCards]}個`),
 assert.ok(statSync(resolve(root, "google02af818ae84c33ec.html")).size > 0);
 assert.ok(readFileSync(resolve(root, "robots.txt"), "utf8").includes("Sitemap: https://cdexswzaq0110.github.io/sitemap.xml"));
 
-const cases = [...html.matchAll(/<details class="engineering-case" id="([^"]+)"[^>]*>([\s\S]*?)<\/details>/g)];
-assert.deepEqual(cases.map(([, id]) => id), ["case-house-prices", "case-overfitting", "case-algorithms"]);
-for (const [, id, content] of cases) {
-  assert.ok(content.includes("<summary>"), `${id} must work without JavaScript.`);
-  assert.equal([...content.matchAll(/<dt /g)].length, 3, `${id} needs problem, decision, and boundary.`);
-  assert.ok(content.includes('href="https://github.com/'), `${id} needs a primary evidence link.`);
-  assert.ok(content.includes("data-zh="), `${id} needs the Chinese overlay.`);
-  assert.ok(readFileSync(resolve(root, "resume.html"), "utf8").includes(`index.html#${id}`));
+/* Course scores stay off the site. The résumé keeps one line with GPA and rank. */
+for (const file of ["index.html", "links.html", "llms.txt", "script.js", "wisdom-vision.html"]) {
+  assert.doesNotMatch(read(file), /GPA|系排|3 ?\/ ?206|3rd of 206|99 分/, `${file} must not lead with grades`);
 }
-assert.ok(html.includes("90 / 4,023") && html.includes("3 August 2026") && html.includes("scored worse on Kaggle"));
-assert.ok(html.includes("MAE divided by the mean price") && html.includes("without a fixed seed"));
-assert.ok(!/MAPE/.test(html + readFileSync(resolve(root, "resume.html"), "utf8")), "The house-price metric is MAE over mean price, not MAPE.");
+assert.equal(read("resume.html").match(/3\/206/g).length, 1);
+
+/* These are the tools a machine learning role asks for; keep the two lists complete. */
+for (const file of ["index.html", "resume.html"]) {
+  const skills = read(file).split(file === "index.html" ? 'class="skill-grid"' : 'id="skills-title"')[1].split("</section>")[0];
+  for (const skill of ["scikit-learn", "XGBoost", "PyTorch", "TensorFlow/Keras", "YOLOv8", "OpenCV", "pandas", "NumPy", "MLflow", "Python", "C++", "SQL", "MySQL", "FastAPI", "Flask", "Docker", "Linux", "Git"]) {
+    assert.ok(skills.includes(skill), `${file} is missing ${skill}`);
+  }
+}
+
+/* The page behind the capstone: its figures, its sources and its translation. */
+const choices = read("wisdom-vision.html");
+assert.equal(choices.match(/data-zh/g).length > 200, true, "Every sentence needs a Chinese version.");
+for (const [, src] of choices.matchAll(/<img src="(assets\/[^"]+)"/g)) assert.ok(statSync(resolve(root, src)).size > 0, src);
+for (const id of ["system", "obstacle", "positioning", "results", "today", "limits", "sources"]) {
+  assert.ok(choices.includes(`id="${id}"`), `Missing section: ${id}`);
+}
+for (const [, id] of choices.matchAll(/href="#([^"]+)"/g)) assert.ok(choices.includes(`id="${id}"`), `Broken anchor: ${id}`);
+for (const credit of ["graph_detection", "CC BY 4.0", "youtube.com/watch?v=Ky7if3Iho5M"]) assert.ok(choices.includes(credit), `Missing credit: ${credit}`);
 assert.match(html, /href="assets\/Huang_Hua_Yu_Resume\.pdf"\s+download\b/);
-assert.equal(html.match(/href="notes\.html"/g)?.length, 2);
+assert.doesNotMatch(html, /href="notes/, "Notes are linked from links.html, not from the home page.");
+assert.match(read("links.html"), /href="notes\.html"/);
 const notes = readFileSync(resolve(root, "notes.html"), "utf8");
 for (const target of ["articles", "daily"]) assert.ok(notes.includes('id="' + target + '"'));
 assert.ok(!notes.includes("127.0.0.1"));
@@ -118,6 +103,13 @@ const profile = graph.find(item => item["@type"] === "ProfilePage");
 assert.equal(profile.mainEntity["@id"], person["@id"]);
 assert.equal(person.jobTitle, "Machine Learning Engineer");
 const hero = html.split('id="top"')[1].split("</section>")[0];
+assert.match(hero, /data-zh="黃樺裕">TerryH Huang</);
+assert.match(hero, /data-zh="機器學習工程師">Machine Learning Engineer</);
+assert.ok(hero.includes("computer vision") && hero.includes("電腦視覺") && hero.includes("韌體"),
+  "The first screen must state the role and what the work is.");
+for (const file of ["index.html", "resume.html", "links.html", "wisdom-vision.html", "llms.txt", "script.js"]) {
+  assert.doesNotMatch(read(file), /求職|找工作|想找|正在找|open to work|looking for a (job|role|position)/i, `${file}: state the role, not the job hunt`);
+}
 const about = html.split('id="about"')[1].split("</section>")[0];
 const portrait = about.match(/<img class="about-photo"[^>]+>/)[0];
 const portraitPath = portrait.match(/src="([^"]+)"/)[1];
@@ -139,26 +131,23 @@ assert.ok(html.includes('rel="preload" as="image" href="assets/cappuccino.webp"'
 for (const tag of ["og:image", "twitter:image"]) {
   assert.ok(html.includes('"' + tag + '" content="' + person.image + '"'), tag);
 }
-const faq = graph.find(item => item["@type"] === "FAQPage");
-const visibleFAQ = html.split('id="faq"')[1].split("</section>")[0];
-for (const question of faq.mainEntity) {
-  assert.ok(visibleFAQ.includes(question.name));
-  assert.ok(visibleFAQ.includes(question.acceptedAnswer.text), question.name);
-}
-assert.ok(readFileSync(resolve(root, "llms.txt"), "utf8").includes(person.jobTitle));
+assert.ok(!graph.some(item => item["@type"] === "FAQPage"));
+assert.equal(person.alumniOf.name, "Tamkang University");
+assert.ok(read("llms.txt").toLowerCase().includes(person.jobTitle.toLowerCase()));
+const report = checkMetadata(choices, "wisdom-vision.html");
+assert.equal(report.author["@id"], person["@id"]);
+assert.equal(report.author.name, person.name);
 for (const file of ["links.html", "resume.html"]) {
   const page = checkMetadata(readFileSync(resolve(root, file), "utf8"), file);
   assert.equal(page.about["@id"], person["@id"]);
   assert.equal(page.about.jobTitle, person.jobTitle);
   assert.equal(page.about.image, person.image);
 }
-for (const [_, id, content] of cases) assert.ok(content.includes(`href="#${id}"`));
 const journal = checkMetadata(notes, "notes.html");
 assert.equal(journal["@type"], "CollectionPage");
 assert.equal(journal.author["@id"], person["@id"]);
 assert.deepEqual(journal.hasPart.map(post => post.url),
   [...notes.matchAll(/<h3><a href="([^"]+)"/g)].map(match => base + match[1]));
-for (const anchor of ["articles", "daily"]) assert.ok(html.includes('href="notes.html#' + anchor + '"'));
 for (const [, href] of notes.matchAll(/href="(notes\/[^"]+\.html)"/g)) {
   const page = readFileSync(resolve(root, href), "utf8");
   const post = checkMetadata(page, href);
@@ -175,12 +164,11 @@ for (const [, href] of notes.matchAll(/href="(notes\/[^"]+\.html)"/g)) {
   assert.ok(page.includes('href="../notes.html#' + href.slice(6, -5) + '"'));
   assert.ok(sitemap.includes('https://cdexswzaq0110.github.io/' + href));
 }
-assert.ok(html.includes(notes.match(/<h3><a href="notes\/[^"]+\.html"/)[0]));
-assert.ok(html.includes(notes.match(/<a class="source" href="[^"]+"/)[0]));
 assert.ok(statSync(resolve(root, "assets/Huang_Hua_Yu_Resume.pdf")).size > 0);
 for (const file of ["index.html", "resume.html", "links.html", "script.js"]) {
-  const content = readFileSync(resolve(root, file), "utf8");
-  assert.ok(content.includes("https://www.linkedin.com/in/huayu-huang/"));
-  assert.ok(!content.includes("%E6%A8%BA%E8%A3%95-%E9%BB%83-terryh") && !content.includes("linkedin.com/in/樺裕"));
+  assert.ok(read(file).includes("https://www.linkedin.com/in/%E6%A8%BA%E8%A3%95-%E9%BB%83-terryh/"), file);
 }
-console.log("PASS: five projects and an archive link, unique covers, filters, lab count, portrait metadata, FAQ, SEO, three sourced bilingual cases, résumé access, and consistent LinkedIn.");
+for (const file of ["index.html", "resume.html", "links.html", "wisdom-vision.html", "llms.txt", "script.js", "README.md"]) {
+  assert.doesNotMatch(read(file), /linkedin\.com\/in\/huayu-huang/, file);
+}
+console.log("PASS: first screen, capstone and four labelled projects, technical choices page, full skill lists, no grades or job hunting, no retired work, lab count, portrait metadata, SEO, résumé access, and one LinkedIn address.");

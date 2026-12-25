@@ -1,3 +1,7 @@
+# Portfolio covers
+
+The homepage stopped showing these covers on 25 December 2026. The Agora cover is still the hover preview on `links.html`. The files stay in `assets/`.
+
 # Portfolio covers · December 2026
 
 The six homepage covers are 1448 × 1086 WebP images. Agora is the new cover, generated with the built-in ImageGen tool and encoded with cwebp at quality 90. The other five retain their existing artwork.

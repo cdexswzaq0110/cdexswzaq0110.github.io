@@ -63,51 +63,6 @@ const scrollState = { y: window.scrollY, velocity: 0, direction: 1, progress: 0 
 
 const hero = document.querySelector(".hero");
 const heroVisual = document.querySelector(".hero-visual");
-const workSection = document.querySelector("#work");
-const projectGrid = document.querySelector("[data-project-grid]");
-const projectCards = [...document.querySelectorAll(".project-card")];
-const projectVisuals = [...document.querySelectorAll(".project-visual")];
-const projectCounter = document.querySelector("[data-project-count]");
-const projectTotal = document.querySelector("[data-project-total]");
-const projectJumps = [...document.querySelectorAll("[data-project-jump]")];
-
-let activeProjects = "";
-
-function visibleCards() {
-  return projectCards.filter((card) => !card.classList.contains("is-filtered"));
-}
-
-function updateActiveProjects(cards) {
-  const shown = visibleCards();
-  const label = cards
-    .map((card) => String(shown.indexOf(card) + 1).padStart(2, "0"))
-    .join("–");
-
-  if (!label || label === activeProjects) return;
-
-  activeProjects = label;
-  projectCards.forEach((card) => card.classList.toggle("is-active", cards.includes(card)));
-  projectJumps.forEach((link) => {
-    if (cards.some((card) => card.id === `project-${link.dataset.projectJump}`)) {
-      link.setAttribute("aria-current", "location");
-    } else {
-      link.removeAttribute("aria-current");
-    }
-  });
-
-  if (!projectCounter) return;
-
-  projectCounter.textContent = label;
-  if (!motion) return;
-
-  projectCounter.animate?.(
-    [
-      { opacity: 0, transform: "translateY(35%)" },
-      { opacity: 1, transform: "translateY(0)" },
-    ],
-    { duration: 320, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
-  );
-}
 
 function updateScrollProgress() {
   const scrollRange = root.scrollHeight - window.innerHeight;
@@ -128,32 +83,6 @@ function updateMotionEffects() {
   root.style.setProperty("--hero-copy-y", `${heroProgress * -heroTravel}px`);
   root.style.setProperty("--hero-image-y", `${heroProgress * 24}px`);
   root.style.setProperty("--hero-opacity", 1 - heroProgress * 0.38);
-
-  const viewportCenter = window.innerHeight / 2;
-  const cards = visibleCards();
-  const cardMetrics = cards.map((card) => {
-    const bounds = card.getBoundingClientRect();
-    return Math.abs(bounds.top + bounds.height / 2 - viewportCenter);
-  });
-
-  projectVisuals.forEach((visual) => {
-    const bounds = visual.getBoundingClientRect();
-
-    if (bounds.bottom < 0 || bounds.top > window.innerHeight) return;
-
-    const distanceFromCenter = (bounds.top + bounds.height / 2 - viewportCenter) / window.innerHeight;
-    visual.style.setProperty("--scroll-media-y", `${clamp(distanceFromCenter, -1, 1) * -22}px`);
-  });
-
-  const work = workSection?.getBoundingClientRect();
-
-  if (
-    cardMetrics.length && work && !workSection.classList.contains("is-map") &&
-    work.top < window.innerHeight * 0.75 && work.bottom > window.innerHeight * 0.25
-  ) {
-    const closestDistance = Math.min(...cardMetrics);
-    updateActiveProjects(cards.filter((_, index) => cardMetrics[index] - closestDistance < 12));
-  }
 }
 
 function updatePageState() {
@@ -178,7 +107,7 @@ window.addEventListener("resize", updatePageState);
 
 updatePageState();
 
-/* Velocity + direction feed the marquee, the grid skew and the header. */
+/* Velocity + direction feed the marquee and the header. */
 if (motion) {
   let smoothedVelocity = 0;
   let headerHidden = false;
@@ -192,10 +121,6 @@ if (motion) {
     scrollState.velocity = smoothedVelocity;
 
     if (Math.abs(raw) > 0.4) scrollState.direction = raw > 0 ? 1 : -1;
-
-    if (projectGrid && !coarsePointer) {
-      root.style.setProperty("--skew", `${clamp(smoothedVelocity * 0.025, -1.6, 1.6)}deg`);
-    }
 
     const shouldHide = y > 420 && raw > 1.2;
     const shouldShow = raw < -1.2 || y < 120;
@@ -323,16 +248,10 @@ function goToAnchor(hash) {
 
   if (!anchor) return false;
 
-  if (anchor.matches(".engineering-case")) anchor.open = true;
-
-  const toolbar = document.querySelector(".work-toolbar");
-  const offset = anchor.matches(".project-card") && toolbar
-    ? parseFloat(getComputedStyle(toolbar).top) + toolbar.offsetHeight + 24
-    : headerOffset();
   // Use layout coordinates: an in-flight reveal transform must not shift the destination.
   let top = 0;
   for (let node = anchor; node; node = node.offsetParent) top += node.offsetTop;
-  top -= anchor === hero ? 0 : offset;
+  top -= anchor === hero ? 0 : headerOffset();
 
   if (smoothScroll) smoothScroll.scrollTo(top);
   else window.scrollTo({ top, behavior: motion ? "smooth" : "auto" });
@@ -360,14 +279,6 @@ document.addEventListener("click", (event) => {
   event.preventDefault();
   window.history.pushState(null, "", destination.hash);
 });
-
-function openLinkedCase() {
-  const entry = document.getElementById(window.location.hash.slice(1));
-  if (entry?.matches(".engineering-case")) entry.open = true;
-}
-
-openLinkedCase();
-window.addEventListener("hashchange", openLinkedCase);
 
 /* ---------------------------------------------------------------
    4. Intro curtain
@@ -525,7 +436,6 @@ function applySplit(element) {
    --------------------------------------------------------------- */
 
 const heroDelays = new Map([
-  [".hero .eyebrow", 60],
   [".hero-lead", 420],
   [".hero-actions", 510],
   [".status-pill", 590],
@@ -545,8 +455,8 @@ function initReveals() {
   });
 
   const revealItems = document.querySelectorAll(
-    ".section-heading, .section-intro, .filter-bar, .project-card, .about-copy, " +
-      ".skill-column, #faq article, .principles-grid article, .resume-block, " +
+    ".section-heading, .section-intro, .feature-media, .feature-body, .work-more, .about-copy, " +
+      ".skill-column, .principles-grid article, .resume-block, " +
       ".publication-list > a, .link-groups > section, .lab-card, .lab-controls, .page-hero .eyebrow, " +
       ".page-hero h1, .page-lead, .contact-grid > *, .footer-inner",
   );
@@ -787,115 +697,7 @@ function initMarquee() {
 }
 
 /* ---------------------------------------------------------------
-   9. Project filter with FLIP transitions
-   --------------------------------------------------------------- */
-
-function initFilter() {
-  const chips = [...document.querySelectorAll("[data-filter]")];
-  const status = document.querySelector("[data-filter-status]");
-
-  if (!projectGrid || !chips.length) return;
-
-  chips.forEach((chip) => {
-    const count = projectCards.filter((card) => chip.dataset.filter === "all" ||
-      (card.dataset.tags || "").split(/\s+/).includes(chip.dataset.filter)).length;
-    chip.querySelector("sup").textContent = String(count).padStart(2, "0");
-  });
-
-  function apply(filter) {
-    const before = new Map(projectCards.map((card) => [card, card.getBoundingClientRect()]));
-
-    projectCards.forEach((card) => {
-      const tags = (card.dataset.tags || "").split(/\s+/);
-      const visible = filter === "all" || tags.includes(filter);
-
-      card.classList.toggle("is-filtered", !visible);
-    });
-
-    chips.forEach((chip) => {
-      const active = chip.dataset.filter === filter;
-
-      chip.classList.toggle("is-active", active);
-      chip.setAttribute("aria-pressed", String(active));
-    });
-
-    const shown = visibleCards();
-
-    projectJumps.forEach((link) => {
-      link.closest("li").hidden = !shown.some((card) => card.id === `project-${link.dataset.projectJump}`);
-    });
-    if (status) {
-      const selected = chips.find((chip) => chip.dataset.filter === filter);
-      status.textContent = `${shown.length} projects · ${selected.firstChild.textContent.trim()}`;
-    }
-
-    if (projectTotal) projectTotal.textContent = String(shown.length).padStart(2, "0");
-    activeProjects = "";
-    updateActiveProjects(shown.slice(0, 1));
-
-    if (!motion || typeof projectGrid.animate !== "function") {
-      updatePageState();
-      return;
-    }
-
-    shown.forEach((card, index) => {
-      const previous = before.get(card);
-      const next = card.getBoundingClientRect();
-
-      card.classList.add("is-visible");
-
-      if (!previous || previous.width === 0) {
-        card.animate(
-          [
-            { opacity: 0, transform: "translate3d(0, 1.6rem, 0) scale(0.97)" },
-            { opacity: 1, transform: "none" },
-          ],
-          { duration: 560, delay: index * 45, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" },
-        );
-        return;
-      }
-
-      const dx = previous.left - next.left;
-      const dy = previous.top - next.top;
-
-      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
-
-      card.animate(
-        [{ transform: `translate3d(${dx}px, ${dy}px, 0)` }, { transform: "none" }],
-        { duration: 640, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
-      );
-    });
-
-    updatePageState();
-  }
-
-  chips.forEach((chip) => chip.addEventListener("click", () => apply(chip.dataset.filter)));
-}
-
-function initProjectDirectory() {
-  const directory = document.querySelector("[data-work-directory]");
-  if (!directory) return;
-
-  const wide = window.matchMedia("(min-width: 1100px)");
-  const syncDirectory = () => { directory.open = wide.matches; };
-  const syncToolbar = () => {
-    root.style.setProperty("--work-toolbar-top", `${document.querySelector(".site-header").offsetHeight}px`);
-  };
-  syncDirectory();
-  syncToolbar();
-  wide.addEventListener("change", syncDirectory);
-  window.addEventListener("resize", syncToolbar);
-
-  projectJumps.forEach((link) => link.addEventListener("click", (event) => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (!wide.matches) directory.open = false;
-    const card = document.getElementById(`project-${link.dataset.projectJump}`);
-    card?.focus({ preventScroll: true });
-  }));
-}
-
-/* ---------------------------------------------------------------
-   10. Pointer flourishes — cursor, magnets, tilt, scramble
+   10. Pointer flourishes — cursor, magnets, scramble
    --------------------------------------------------------------- */
 
 function initCursor() {
@@ -990,30 +792,6 @@ function initHeroParallax() {
     ["--portrait-x", "--portrait-y", "--frame-x", "--frame-y"].forEach((name) =>
       heroVisual.style.removeProperty(name),
     );
-  });
-}
-
-function initTilt() {
-  document.querySelectorAll("[data-tilt]").forEach((element) => {
-    const surface = element.closest("a") || element;
-
-    surface.addEventListener("pointermove", (event) => {
-      const bounds = element.getBoundingClientRect();
-      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-
-      element.style.setProperty("--tilt-x", `${clamp(-y * 9, -6, 6)}deg`);
-      element.style.setProperty("--tilt-y", `${clamp(x * 9, -6, 6)}deg`);
-      element.style.setProperty("--media-x", `${x * -10}px`);
-      element.style.setProperty("--media-y", `${y * -10}px`);
-    });
-
-    surface.addEventListener("pointerleave", () => {
-      element.style.removeProperty("--tilt-x");
-      element.style.removeProperty("--tilt-y");
-      element.style.removeProperty("--media-x");
-      element.style.removeProperty("--media-y");
-    });
   });
 }
 
@@ -1326,14 +1104,6 @@ function initNavSheet() {
     dragging = true;
     committed = false;
     activePointer = event.pointerId;
-
-    /* Capture keeps the drag alive once the finger leaves the panel bounds.
-       It throws if the pointer is already gone, which must not kill the drag. */
-    try {
-      panel.setPointerCapture(activePointer);
-    } catch (error) {
-      /* tracking still works without capture */
-    }
     cancelSpring?.();
     cancelSpring = null;
     measure();
@@ -1352,6 +1122,15 @@ function initNavSheet() {
       if (Math.abs(travel) < 8) return;
 
       committed = true;
+
+      /* Capture keeps the drag alive once the pointer leaves the panel. Take it
+         only now: on pointerdown it would retarget a mouse click from the link
+         to the panel. It throws if the pointer is already gone. */
+      try {
+        panel.setPointerCapture(activePointer);
+      } catch (error) {
+        /* tracking still works without capture */
+      }
     }
 
     const next = startPosition + travel;
@@ -1396,8 +1175,9 @@ function initNavSheet() {
     else settle(0, velocity);
   }
 
-  panel.addEventListener("pointerup", endDrag);
-  panel.addEventListener("pointercancel", endDrag);
+  /* On the window, because an uncommitted press can end outside the panel. */
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
 
   panel.addEventListener(
     "click",
@@ -2071,7 +1851,8 @@ function initDescentLab() {
    --------------------------------------------------------------- */
 
 /* English stays in the markup so a crawler sees exactly what it saw before;
-   the Chinese lives in data-zh and is swapped in on request. */
+   the Chinese lives in data-zh and is swapped in for Chinese browsers or on
+   request. */
 function initLanguage() {
   const toggle = document.querySelector("[data-lang-toggle]");
   /* Never rewrite executable or structured content — a stray data-zh on a
@@ -2117,12 +1898,15 @@ function initLanguage() {
   try {
     stored = window.localStorage.getItem("th-lang");
   } catch (error) {
-    /* storage blocked — the page simply stays in English */
+    /* storage blocked — fall through to the browser's language */
   }
 
-  /* Apply on load either way: the About block's Chinese paragraph is the
-     markup's default, so English mode has to be asked for explicitly too. */
-  apply(stored === "zh" ? "zh" : "en");
+  /* A visitor's own choice wins. Without one, follow the browser: Chinese
+     readers get Chinese, everyone else (crawlers included) gets the English
+     markup. Applying either way also covers nodes that carry data-en. */
+  const preferred = window.navigator.languages?.[0] || window.navigator.language || "en";
+
+  apply(stored || (/^zh\b/i.test(preferred) ? "zh" : "en"));
 
   toggle.addEventListener("click", () => {
     const next = root.classList.contains("lang-zh") ? "en" : "zh";
@@ -2235,78 +2019,6 @@ function initLocalTime() {
   window.setInterval(tick, 20000);
 }
 
-/* The dark About section hides a field of weights. A soft light follows the
-   pointer and uncovers it, as if the section were the inside of a model. */
-function initSpotlight() {
-  const layer = document.querySelector("[data-spotlight]");
-  const section = layer?.closest("section");
-
-  if (!layer || !section || !motion || !finePointer.matches) return;
-
-  const weights = [];
-
-  for (let i = 0; i < 4200; i += 1) {
-    const value = Math.random() * 2 - 1;
-
-    weights.push((value < 0 ? "−" : "+") + Math.abs(value).toFixed(3));
-  }
-
-  layer.textContent = weights.join(" ");
-
-  const target = { x: 0, y: 0 };
-  const light = { x: 0, y: 0 };
-  const client = { x: 0, y: 0 };
-  let inside = false;
-  let stop = null;
-
-  const aim = () => {
-    const bounds = section.getBoundingClientRect();
-
-    target.x = client.x - bounds.left;
-    target.y = client.y - bounds.top;
-  };
-
-  const frame = (delta) => {
-    const ease = clamp(0.16 * delta, 0, 1);
-
-    light.x = lerp(light.x, target.x, ease);
-    light.y = lerp(light.y, target.y, ease);
-    layer.style.setProperty("--spot-x", `${light.x.toFixed(1)}px`);
-    layer.style.setProperty("--spot-y", `${light.y.toFixed(1)}px`);
-
-    if (!inside && Math.abs(light.x - target.x) < 0.5 && Math.abs(light.y - target.y) < 0.5) {
-      stop?.();
-      stop = null;
-    }
-  };
-
-  section.addEventListener("pointerenter", (event) => {
-    client.x = event.clientX;
-    client.y = event.clientY;
-    aim();
-    light.x = target.x;
-    light.y = target.y;
-    inside = true;
-    section.classList.add("is-lit");
-
-    if (!stop) stop = addFrameTask(frame);
-  });
-
-  section.addEventListener("pointermove", (event) => {
-    client.x = event.clientX;
-    client.y = event.clientY;
-    aim();
-  });
-
-  /* Scrolling moves the section under a still pointer. */
-  window.addEventListener("scroll", () => inside && aim(), { passive: true });
-
-  section.addEventListener("pointerleave", () => {
-    inside = false;
-    section.classList.remove("is-lit");
-  });
-}
-
 /* Outline type drifts behind How I Work, against the marquee's direction,
    and picks up speed while the page is scrolling. */
 function initGhostType() {
@@ -2377,11 +2089,25 @@ function initGhostType() {
    Command menu — ⌘K / Ctrl K / "/" from anywhere on the site
    --------------------------------------------------------------- */
 
+/* The home page marks each project with data-project; the command menu and
+   the terminal both read that list, so the page stays the only source. */
+function readProjects() {
+  return [...document.querySelectorAll("[data-project]")].map((element, index) => ({
+    n: index + 1,
+    element,
+    title: element.dataset.title,
+    titleZh: element.dataset.titleZh || element.dataset.title,
+    kind: element.dataset.kind || "",
+    kindZh: element.dataset.kindZh || element.dataset.kind || "",
+    href: element.dataset.href || "",
+  }));
+}
+
 /* Keyboard-first, so it opens and closes instantly: an entrance animation
    on something you summon dozens of times only reads as lag. */
 function initCommandMenu() {
   const headerEnd = document.querySelector(".header-end");
-  const onHome = Boolean(document.querySelector("[data-project-grid]"));
+  const onHome = Boolean(document.querySelector("[data-hero-canvas]"));
   const mac = /Mac|iPhone|iPad/.test(window.navigator.platform || window.navigator.userAgent);
   const zh = () => root.classList.contains("lang-zh");
   const t = (en, zhText) => (zh() ? zhText : en);
@@ -2430,12 +2156,9 @@ function initCommandMenu() {
 
     [
       ["", "Top", "頁首", "top start home"],
-      ["#engineering", "Engineering cases", "工程案例", "evidence decisions experiments 案例 證據"],
       ["#work", "Work", "作品", "projects portfolio"],
-      ["#notes", "AI Notes", "AI 筆記", "articles daily digest 技術文章 每日情報"],
+      ["#about", "About", "關於我", "bio profile skills education 技能 學歷"],
       ["#lab", "In the Model", "模型內部", "lab interactive demos"],
-      ["#about", "About", "關於我", "bio profile"],
-      ["#faq", "FAQ", "常見問題", "questions"],
       ["#contact", "Contact", "聯絡", "email hire"],
     ].forEach(([hash, en, zhText, keys]) => {
       add("navigate", en, zhText, () => go(hash), { keys, icon: "#" });
@@ -2445,10 +2168,10 @@ function initCommandMenu() {
 
     [
       ["index.html", "Home", "首頁"],
-      ["notes.html#daily", "Daily intelligence", "每日情報"],
-      ["notes.html#articles", "AI articles", "AI 技術文章"],
+      ["wisdom-vision.html", "Wisdom Vision: technical choices", "智慧視界：技術選型"],
       ["resume.html", "Resume", "履歷"],
       ["links.html", "Links", "連結"],
+      ["notes.html", "Notes", "筆記"],
     ].forEach(([href, en, zhText]) => {
       add("pages", en, zhText, () => { window.location.href = href; }, {
         icon: "→",
@@ -2456,28 +2179,11 @@ function initCommandMenu() {
       });
     });
 
-    document.querySelectorAll(".project-card").forEach((card) => {
-      const title = card.querySelector("h3")?.textContent.trim();
-      const index = card.querySelector(".project-index");
-      const kind = (index?.textContent || "").split("/").pop().trim();
-      const tags = [...card.querySelectorAll(".tag-list li")].map((tag) => tag.textContent).join(" ");
-
-      if (!title) return;
-
-      add("projects", title, title, () => {
-        document.querySelector('.view-chip[data-view="grid"]:not(.is-active)')?.click();
-
-        /* A filtered-out card has nowhere to scroll to — show everything first. */
-        if (card.classList.contains("is-filtered")) {
-          document.querySelector('.filter-chip[data-filter="all"]')?.click();
-        }
-
-        go(`#${card.id}`);
-        card.focus({ preventScroll: true });
-        card.classList.remove("is-pinged");
-        void card.offsetWidth;
-        card.classList.add("is-pinged");
-      }, { keys: `${tags} ${card.dataset.tags || ""}`, icon: "◆", hint: kind ? [kind, kind] : null });
+    readProjects().forEach(({ element, title, titleZh, kind, kindZh }) => {
+      add("projects", title, titleZh, () => {
+        go(`#${element.id}`);
+        element.focus({ preventScroll: true });
+      }, { icon: "◆", hint: [kind, kindZh] });
     });
 
     labs.forEach((lab) => {
@@ -2513,7 +2219,7 @@ function initCommandMenu() {
       keys: "code repositories", icon: "↗", hint: ["cdexswzaq0110", "cdexswzaq0110"],
     });
 
-    add("elsewhere", "LinkedIn", "LinkedIn", () => openUrl("https://www.linkedin.com/in/huayu-huang/"), {
+    add("elsewhere", "LinkedIn", "LinkedIn", () => openUrl("https://www.linkedin.com/in/%E6%A8%BA%E8%A3%95-%E9%BB%83-terryh/"), {
       keys: "profile network", icon: "↗",
     });
 
@@ -2802,37 +2508,33 @@ function initTerminal() {
   const zh = () => root.classList.contains("lang-zh");
   const t = (en, zhText) => (zh() ? zhText : en);
   const email = "cdexswzaq0110@gmail.com";
-  const linkedin = "https://www.linkedin.com/in/huayu-huang/";
+  const linkedin = "https://www.linkedin.com/in/%E6%A8%BA%E8%A3%95-%E9%BB%83-terryh/";
 
-  const projects = [...document.querySelectorAll(".project-card")].map((card, index) => ({
-    n: index + 1,
-    title: card.querySelector("h3")?.textContent.trim() || "",
-    kind: (card.querySelector(".project-index")?.textContent || "").split("/").pop().trim(),
-    repo: card.querySelector(".project-source span")?.textContent.trim() || "",
-    href: card.querySelector("a")?.href || "",
-    tags: (card.dataset.tags || "").split(/\s+/),
-  }));
+  const projects = readProjects();
 
-  const sections = {
-    top: "", work: "#work", notes: "#notes", lab: "#lab", about: "#about",
-    faq: "#faq", contact: "#contact",
-  };
+  const sections = { top: "", work: "#work", about: "#about", lab: "#lab", contact: "#contact" };
+
+  const capstone = [
+    ["Obstacles", "避障", "HC-SR04 → ESP8266 → HTTP → Android"],
+    ["Position", "定位", "29 markers → YOLOv8n → coordinates"],
+    ["Today", "今天重做", "AprilTag + FastAPI + WebSocket"],
+  ];
 
   const skills = [
-    ["Machine Learning", "機器學習", ["Data preprocessing", "Feature engineering", "Model validation", "Ensemble methods"],
-      ["資料前處理", "特徵工程", "模型驗證", "集成方法"]],
-    ["Computer Science", "資訊科學", ["Data structures", "Algorithms", "Operating systems", "Problem solving"],
-      ["資料結構", "演算法", "作業系統", "解題能力"]],
-    ["Engineering", "工程實務", ["Python & C++", "Git & Linux", "Docker basics", "MLflow & REST APIs"],
-      ["Python 與 C++", "Git 與 Linux", "Docker 基礎", "MLflow 與 REST API"]],
+    ["Languages", "程式語言", "Python · C++ · SQL"],
+    ["Models", "模型", "scikit-learn · XGBoost · PyTorch · TensorFlow/Keras · YOLOv8 · OpenCV"],
+    ["Data", "資料", "pandas · NumPy · MySQL"],
+    ["Services", "服務", "FastAPI · Flask · Docker · Linux · MLflow · Git"],
+    ["Hardware", "硬體", "Arduino · ESP8266 · HC-SR04"],
   ];
 
   const help = [
     ["help", "list commands", "列出所有指令"],
     ["whoami", "who is behind this site", "這個網站的主人"],
     ["about", "the short version", "簡短的自我介紹"],
-    ["projects [ml|algorithms|pipelines]", "list projects, optionally filtered", "列出專案，可加分類篩選"],
-    ["open <name|number>", "open a project on GitHub", "在 GitHub 開啟專案"],
+    ["capstone", "what the capstone is built with", "畢業專題用了什麼技術"],
+    ["projects", "list projects", "列出作品"],
+    ["open <name|number>", "open a project", "開啟作品"],
     ["skills", "what I work with", "技能與工具"],
     ["train", "train a tiny model, live", "現場訓練一個小模型"],
     ["contact", "ways to reach me", "聯絡方式"],
@@ -2843,7 +2545,7 @@ function initTerminal() {
     ["clear", "clear the screen", "清除畫面"],
   ];
 
-  const names = ["help", "whoami", "about", "projects", "open", "skills", "train", "contact", "copy",
+  const names = ["help", "whoami", "about", "capstone", "projects", "open", "skills", "train", "contact", "copy",
     "cd", "goto", "ls", "lang", "time", "date", "clear", "echo", "history", "sudo"];
 
   /* Build the shell. */
@@ -2893,7 +2595,9 @@ function initTerminal() {
   }
 
   const blank = () => print(" ");
-  const pad = (text, width) => text + " ".repeat(Math.max(width - [...text].length, 1));
+  /* CJK glyphs take two cells, so count them twice when lining up columns. */
+  const cells = (text) => [...text].reduce((sum, char) => sum + (/[\u2e80-\uffe6]/.test(char) ? 2 : 1), 0);
+  const pad = (text, width) => text + " ".repeat(Math.max(width - cells(text), 1));
 
   function relabel() {
     label.textContent = t("Or explore from the command line", "或者，用終端機逛逛");
@@ -2905,8 +2609,8 @@ function initTerminal() {
   function greet() {
     print(["TerryH Huang — portfolio shell", "strong"]);
     print(t(
-      "Try help, projects ml, open house or train.",
-      "試試 help、projects ml、open house 或 train。",
+      "Try help, capstone, projects or train.",
+      "試試 help、capstone、projects 或 train。",
     ));
     blank();
   }
@@ -2922,31 +2626,16 @@ function initTerminal() {
 
     if (String(number) === q) return projects.filter((project) => project.n === number);
 
-    const exact = projects.filter((project) =>
-      project.title.toLowerCase() === q || project.repo.toLowerCase() === q);
-
-    if (exact.length) return exact;
-
     return projects.filter((project) =>
-      project.title.toLowerCase().includes(q) || project.repo.toLowerCase().includes(q));
+      [project.title, project.titleZh, project.href].some((text) => text.toLowerCase().includes(q)));
   }
 
-  function listProjects(filter) {
-    const chosen = filter ? projects.filter((project) => project.tags.includes(filter)) : projects;
-
-    if (filter && !["ml", "algorithms", "pipelines"].includes(filter)) {
-      print([t(`unknown filter: ${filter}`, `沒有這個分類：${filter}`), "err"]);
-      print(["  ml · algorithms · pipelines", "dim"]);
-      return;
-    }
-
-    chosen.forEach((project) => {
-      print([`${String(project.n).padStart(2, "0")}  `, "dim"], [pad(project.title, 26), "strong"], [project.kind, "dim"]);
+  function listProjects() {
+    projects.forEach((project) => {
+      print([`${String(project.n).padStart(2, "0")}  `, "dim"], [pad(t(project.title, project.titleZh), 18), "strong"],
+        [t(project.kind, project.kindZh), "dim"]);
     });
-    print([t(
-      `${chosen.length} entries · open <number> to view one`,
-      `共 ${chosen.length} 個項目 · 輸入 open <編號> 開啟`,
-    ), "accent"]);
+    print([t("open <number> to view one", "輸入 open <編號> 開啟"), "accent"]);
   }
 
   /* A real, if small, training run: logistic regression by full-batch
@@ -3055,27 +2744,29 @@ function initTerminal() {
       case "whoami":
         print(t(
           "TerryH Huang (黃樺裕) — Machine Learning Engineer, Taipei.",
-          "黃樺裕（TerryH Huang）——在台北的機器學習／演算法工程師。",
+          "黃樺裕（TerryH Huang），在台北的機器學習工程師。",
         ));
         break;
 
       case "about":
         print(t(
-          "Trains and validates models in Python, practises algorithms in C++,",
-          "用 Python 訓練和驗證模型，用 C++ 練演算法，",
+          "Trains computer vision models in Python and writes sensor firmware in C++.",
+          "用 Python 訓練電腦視覺模型，用 C++ 寫感測器韌體。",
         ));
         print(t(
-          "with scikit-learn, XGBoost, TensorFlow/Keras and Git.",
-          "常用 scikit-learn、XGBoost、TensorFlow／Keras 和 Git。",
+          "Made the obstacle sensor and indoor positioning for a capstone on indoor guidance.",
+          "畢業專題做避障裝置和室內定位，幫視障者在室內走動。",
         ));
-        print([t(
-          "Right now: strengthening statistics and deep learning.",
-          "最近在補機率統計和深度學習的基礎。",
-        ), "dim"]);
+        print([t("Studied Information Management at Tamkang University.", "淡江大學資訊管理學系畢業。"), "dim"]);
+        break;
+
+      case "capstone":
+        capstone.forEach(([en, zhText, list]) => print([pad(t(en, zhText), 12), "strong"], [list, "dim"]));
+        print([t("full story: open 1", "完整說明：open 1"), "accent"]);
         break;
 
       case "projects":
-        listProjects(arg.toLowerCase());
+        listProjects();
         break;
 
       case "open": {
@@ -3093,20 +2784,18 @@ function initTerminal() {
           print(t(`${found.length} matches — be more specific:`, `找到 ${found.length} 個，再具體一點：`));
           found.forEach((project) => print([`  ${String(project.n).padStart(2, "0")}  `, "dim"], project.title));
         } else {
-          print([t(`no project matches “${arg}”`, `沒有符合「${arg}」的專案`), "err"]);
+          print([t(`no project matches “${arg}”`, `沒有符合「${arg}」的作品`), "err"]);
         }
         break;
       }
 
       case "skills":
-        skills.forEach(([en, zhText, listEn, listZh]) => {
-          print([pad(t(en, zhText), zh() ? 14 : 20), "strong"], [(zh() ? listZh : listEn).join(" · "), "dim"]);
-        });
+        skills.forEach(([en, zhText, list]) => print([pad(t(en, zhText), 12), "strong"], [list, "dim"]));
         break;
 
       case "contact":
         print([pad("email", 10), "dim"], email);
-        print([pad("linkedin", 10), "dim"], "linkedin.com/in/huayu-huang/");
+        print([pad("linkedin", 10), "dim"], "linkedin.com/in/樺裕-黃-terryh");
         print([pad("github", 10), "dim"], "github.com/cdexswzaq0110");
         print([t("tip: copy email", "小提示：copy email"), "accent"]);
         break;
@@ -3128,7 +2817,7 @@ function initTerminal() {
         } else if (where in sections) {
           goTo(sections[where]);
           print([`→ ${where}`, "dim"]);
-        } else if (where === "resume" || where === "links") {
+        } else if (["resume", "links", "wisdom-vision"].includes(where)) {
           window.location.href = `${where}.html`;
         } else {
           print([t(`no such section: ${arg}`, `沒有這個區塊：${arg}`), "err"]);
@@ -3139,7 +2828,7 @@ function initTerminal() {
 
       case "ls":
         print(...Object.keys(sections).filter((key) => key !== "top").map((key) => [`${key}/  `, "accent"]),
-          ["resume  links", "strong"]);
+          ["resume  links  wisdom-vision", "strong"]);
         break;
 
       case "lang": {
@@ -3199,8 +2888,6 @@ function initTerminal() {
       pool = names;
     } else if (/^(cd|goto)$/i.test(parts[0])) {
       pool = [...Object.keys(sections), "resume", "links"];
-    } else if (/^projects$/i.test(parts[0])) {
-      pool = ["ml", "algorithms", "pipelines"];
     } else if (/^lang$/i.test(parts[0])) {
       pool = ["en", "zh"];
     } else if (/^copy$/i.test(parts[0])) {
@@ -3256,604 +2943,6 @@ function initTerminal() {
   document.addEventListener("langchange", relabel);
   relabel();
   greet();
-}
-
-/* ---------------------------------------------------------------
-   Project map — the work, laid out by what it is about
-   --------------------------------------------------------------- */
-
-/* Each project becomes a TF-IDF vector over its description and tags.
-   Classical MDS gives a first 2D layout of the cosine distances; t-SNE then
-   refines it so neighbourhoods open up instead of lining up along one axis.
-   Nothing is placed by hand, and with a fixed start the result is stable. */
-function projectEmbedding(projects) {
-  const stop = new Set(("a an and are as at be by for from in into is it its of on or that the this to " +
-    "with without using used use through over across each per one two three five more most than then " +
-    "their them they which while who will can built build builds building").split(" "));
-
-  const docs = projects.map((project) => {
-    const counts = new Map();
-    const bump = (token, weight) => counts.set(token, (counts.get(token) || 0) + weight);
-
-    `${project.title} ${project.text}`
-      .toLowerCase()
-      .replace(/c\+\+/g, "cpp")
-      .split(/[^a-z0-9]+/)
-      .filter((token) => token.length > 2 && !stop.has(token))
-      .forEach((token) => bump(token.replace(/(ing|es|s)$/, ""), 1));
-
-    project.tech.forEach((tag) => bump(`tech:${tag.toLowerCase()}`, 2));
-    project.tags.forEach((tag) => bump(`area:${tag}`, 2.5));
-
-    return counts;
-  });
-
-  const df = new Map();
-  docs.forEach((doc) => doc.forEach((_, token) => df.set(token, (df.get(token) || 0) + 1)));
-
-  const vectors = docs.map((doc) => {
-    const vector = new Map();
-    let norm = 0;
-
-    doc.forEach((tf, token) => {
-      const weight = tf * (Math.log((docs.length + 1) / (df.get(token) + 1)) + 1);
-
-      vector.set(token, weight);
-      norm += weight * weight;
-    });
-
-    norm = Math.sqrt(norm) || 1;
-    vector.forEach((weight, token) => vector.set(token, weight / norm));
-    return vector;
-  });
-
-  const n = vectors.length;
-  const similarity = vectors.map((a) => vectors.map((b) => {
-    let dot = 0;
-
-    a.forEach((weight, token) => {
-      dot += weight * (b.get(token) || 0);
-    });
-
-    return dot;
-  }));
-
-  /* Double-centre the squared distances: B = -½ J D² J. */
-  const squared = similarity.map((row) => row.map((value) => (1 - value) ** 2));
-  const rowMean = squared.map((row) => row.reduce((sum, value) => sum + value, 0) / n);
-  const allMean = rowMean.reduce((sum, value) => sum + value, 0) / n;
-  const centred = squared.map((row, i) => row.map((value, j) => -0.5 * (value - rowMean[i] - rowMean[j] + allMean)));
-
-  /* Top two eigenvectors by power iteration with deflation. */
-  const axes = [];
-
-  for (let axis = 0; axis < 2; axis += 1) {
-    let vector = Array.from({ length: n }, (_, i) => Math.sin(i * 1.7 + axis + 1));
-    let value = 0;
-
-    for (let step = 0; step < 300; step += 1) {
-      const next = centred.map((row) => row.reduce((sum, entry, j) => sum + entry * vector[j], 0));
-
-      axes.forEach(({ vector: done, value: doneValue }) => {
-        const overlap = done.reduce((sum, entry, j) => sum + entry * vector[j], 0);
-
-        next.forEach((_, i) => { next[i] -= doneValue * overlap * done[i]; });
-      });
-
-      const length = Math.hypot(...next) || 1;
-
-      value = length;
-      vector = next.map((entry) => entry / length);
-    }
-
-    axes.push({ vector, value });
-  }
-
-  const start = Array.from({ length: n }, (_, i) =>
-    axes.map(({ vector, value }) => vector[i] * Math.sqrt(Math.max(value, 0))));
-  const points = tsne(similarity.map((row) => row.map((value) => Math.max(1 - value, 0))), start);
-
-  /* Fill the frame: each axis to [-1, 1]. */
-  [0, 1].forEach((k) => {
-    const values = points.map((point) => point[k]);
-    const min = Math.min(...values);
-    const span = Math.max(...values) - min || 1;
-
-    points.forEach((point) => { point[k] = ((point[k] - min) / span) * 2 - 1; });
-  });
-
-  return { points, similarity };
-}
-
-/* Exact t-SNE — fine at this size: a dozen points, a few hundred steps. */
-function tsne(distance, start, perplexity = 5, iterations = 700, rate = 30) {
-  const n = distance.length;
-  const target = Math.log(perplexity);
-
-  /* Find each point's bandwidth so its neighbourhood has the set perplexity. */
-  const conditional = distance.map((row, i) => {
-    let beta = 1;
-    let low = 0;
-    let high = Infinity;
-    let probabilities = row;
-
-    for (let step = 0; step < 100; step += 1) {
-      const weights = row.map((d, j) => (j === i ? 0 : Math.exp(-d * d * beta)));
-      const sum = weights.reduce((total, w) => total + w, 0) || 1e-12;
-      const spread = weights.reduce((total, w, j) => total + w * row[j] * row[j], 0) / sum;
-      const entropy = Math.log(sum) + beta * spread;
-
-      probabilities = weights.map((w) => w / sum);
-      if (Math.abs(entropy - target) < 1e-6) break;
-
-      if (entropy > target) {
-        low = beta;
-        beta = high === Infinity ? beta * 2 : (beta + high) / 2;
-      } else {
-        high = beta;
-        beta = (beta + low) / 2;
-      }
-    }
-
-    return probabilities;
-  });
-
-  const p = conditional.map((row, i) => row.map((value, j) => Math.max((value + conditional[j][i]) / (2 * n), 1e-12)));
-  const scale = Math.sqrt(start.reduce((total, [x, y]) => total + x * x + y * y, 0) / (2 * n)) || 1;
-  const y = start.map(([a, b]) => [(a / scale) * 1e-2, (b / scale) * 1e-2]);
-  const velocity = y.map(() => [0, 0]);
-  const gains = y.map(() => [1, 1]);
-
-  for (let iteration = 0; iteration < iterations; iteration += 1) {
-    const exaggeration = iteration < 100 ? 4 : 1;
-    const momentum = iteration < 120 ? 0.5 : 0.8;
-    const q = y.map((a, i) => y.map((b, j) => (i === j ? 0 : 1 / (1 + (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2))));
-    const z = q.reduce((total, row) => total + row.reduce((sum, value) => sum + value, 0), 0);
-
-    y.forEach((a, i) => {
-      const gradient = [0, 0];
-
-      y.forEach((b, j) => {
-        if (i === j) return;
-
-        const force = (exaggeration * p[i][j] - q[i][j] / z) * q[i][j];
-
-        gradient[0] += 4 * force * (a[0] - b[0]);
-        gradient[1] += 4 * force * (a[1] - b[1]);
-      });
-
-      for (let k = 0; k < 2; k += 1) {
-        gains[i][k] = Math.sign(gradient[k]) !== Math.sign(velocity[i][k])
-          ? gains[i][k] + 0.2
-          : Math.max(gains[i][k] * 0.8, 0.01);
-        velocity[i][k] = momentum * velocity[i][k] - rate * gains[i][k] * gradient[k];
-      }
-    });
-
-    y.forEach((a, i) => {
-      a[0] += velocity[i][0];
-      a[1] += velocity[i][1];
-    });
-  }
-
-  return y;
-}
-
-function initProjectMap() {
-  const section = workSection;
-  const grid = projectGrid;
-  const filterBar = section?.querySelector(".filter-bar");
-
-  if (!section || !grid || !filterBar) return;
-
-  const cards = projectCards.filter((card) => !(card.dataset.tags || "").includes("archive"));
-  const projects = cards.map((card) => ({
-    card,
-    title: card.querySelector("h3")?.textContent.trim() || "",
-    kind: (card.querySelector(".project-index")?.textContent || "").split("/").pop().trim(),
-    text: card.querySelector(".project-description")?.textContent || "",
-    tech: [...card.querySelectorAll(".tag-list li")].map((tag) => tag.textContent.trim()),
-    tags: (card.dataset.tags || "").split(/\s+/).filter(Boolean),
-    href: card.querySelector("a")?.href || "",
-  }));
-
-  if (projects.length < 3) return;
-
-  const { points, similarity } = projectEmbedding(projects);
-  const zh = () => root.classList.contains("lang-zh");
-
-  /* Each project's two nearest neighbours become its edges. */
-  const neighbours = projects.map((_, i) => similarity[i]
-    .map((value, j) => ({ j, value }))
-    .filter(({ j }) => j !== i)
-    .sort((a, b) => b.value - a.value));
-  const edges = new Map();
-
-  neighbours.forEach((list, i) => list.slice(0, 2).forEach(({ j, value }) => {
-    edges.set(i < j ? `${i}-${j}` : `${j}-${i}`, { a: Math.min(i, j), b: Math.max(i, j), value });
-  }));
-
-  /* Controls: the existing filters plus a Grid / Map switch. */
-  const controls = document.createElement("div");
-  controls.className = "work-controls";
-  filterBar.before(controls);
-  controls.append(filterBar);
-
-  const switcher = document.createElement("div");
-  switcher.className = "view-switch";
-  switcher.setAttribute("role", "group");
-  switcher.innerHTML = `
-    <button type="button" class="view-chip is-active" data-view="grid" aria-pressed="true"><span data-zh="網格">Grid</span></button>
-    <button type="button" class="view-chip" data-view="map" aria-pressed="false"><span data-zh="地圖">Map</span></button>`;
-  controls.append(switcher);
-
-  const map = document.createElement("div");
-  map.className = "project-map";
-  map.innerHTML = `
-    <canvas aria-hidden="true"></canvas>
-    <div class="map-tip" aria-hidden="true"><strong></strong><span></span><em></em></div>
-    <ul class="map-list visually-hidden"></ul>
-    <p class="map-legend">
-      <span class="map-key"><i class="is-ml"></i><span data-zh="機器學習">Machine learning</span></span>
-      <span class="map-key"><i></i><span data-zh="演算法">Algorithms</span></span>
-      <span class="map-note" data-zh="每個點是一個專案。位置由描述與標籤的 TF-IDF 算出，以古典 MDS 初始化，再用 t-SNE 降到二維——越近代表越相似。">Each dot is a project. Positions come from TF-IDF over its description and tags, started with classical MDS and embedded in 2D with t-SNE — closer means more alike.</span>
-    </p>`;
-  grid.after(map);
-
-  const canvas = map.querySelector("canvas");
-  const context = canvas.getContext("2d");
-  const tip = map.querySelector(".map-tip");
-  const list = map.querySelector(".map-list");
-
-  const nodes = projects.map((project, i) => ({
-    ...project,
-    home: points[i],
-    x: 0, y: 0, tx: 0, ty: 0, sx: 0, sy: 0,
-    glow: 0,
-    ml: project.tags.includes("ml"),
-  }));
-
-  /* Keyboard and screen reader path: real links, one per dot. */
-  nodes.forEach((node, i) => {
-    const item = document.createElement("li");
-    const link = document.createElement("a");
-
-    link.href = node.href;
-    link.target = "_blank";
-    link.rel = "noreferrer";
-    link.textContent = node.title;
-    link.addEventListener("focus", () => { focusIndex = i; wake(); });
-    link.addEventListener("blur", () => { focusIndex = -1; wake(); });
-    item.append(link);
-    list.append(item);
-  });
-
-  let width = 0;
-  let height = 0;
-  let hoverIndex = -1;
-  let focusIndex = -1;
-  let morphStart = 0;
-  let stop = null;
-  let inView = false;
-
-  function layout() {
-    const bounds = canvas.getBoundingClientRect();
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-
-    width = bounds.width;
-    height = bounds.height;
-
-    if (!width || !height) return;
-
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-    const padX = Math.min(150, width * 0.16);
-    const padY = 46;
-
-    nodes.forEach((node) => {
-      node.tx = width / 2 + node.home[0] * (width / 2 - padX);
-      node.ty = height / 2 + node.home[1] * (height / 2 - padY);
-    });
-
-    /* Each dot carries its label as a box; push overlapping boxes apart
-       along whichever axis they overlap least. */
-    context.font = labelFont();
-    nodes.forEach((node) => { node.label = context.measureText(node.title.toUpperCase()).width; });
-
-    const box = (node) => {
-      const right = labelsRight(node.tx);
-
-      return {
-        left: right ? node.tx - 9 : node.tx - node.label - 21,
-        right: right ? node.tx + node.label + 21 : node.tx + 9,
-        top: node.ty - 13,
-        bottom: node.ty + 13,
-      };
-    };
-
-    for (let step = 0; step < 240; step += 1) {
-      let moved = false;
-
-      for (let i = 0; i < nodes.length; i += 1) {
-        for (let j = i + 1; j < nodes.length; j += 1) {
-          const a = nodes[i];
-          const b = nodes[j];
-          const p = box(a);
-          const q = box(b);
-          const overlapX = Math.min(p.right, q.right) - Math.max(p.left, q.left);
-          const overlapY = Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top);
-
-          if (overlapX <= 0 || overlapY <= 0) continue;
-
-          moved = true;
-
-          if (overlapY < overlapX) {
-            const push = (overlapY / 2 + 0.5) * (a.ty <= b.ty ? 1 : -1);
-
-            a.ty -= push;
-            b.ty += push;
-          } else {
-            const push = (overlapX / 2 + 0.5) * (a.tx <= b.tx ? 1 : -1);
-
-            a.tx -= push;
-            b.tx += push;
-          }
-        }
-      }
-
-      nodes.forEach((node) => {
-        node.tx = clamp(node.tx, 18, width - 18);
-        node.ty = clamp(node.ty, 24, height - 24);
-      });
-
-      if (!moved) break;
-    }
-
-    /* The morph starts from the grid's own two-column order. */
-    const rows = Math.ceil(nodes.length / 2);
-
-    nodes.forEach((node, i) => {
-      node.sx = width * (i % 2 ? 0.66 : 0.34);
-      node.sy = height * (0.1 + (0.8 * Math.floor(i / 2)) / Math.max(rows - 1, 1));
-    });
-  }
-
-  const ease = (t) => 1 - (1 - t) ** 4;
-  const labelFont = () => `600 ${width < 600 ? 10 : 11}px "Avenir Next", "Segoe UI", Arial, sans-serif`;
-  const labelsRight = (x) => x < width - 170;
-
-  function active() {
-    return focusIndex >= 0 ? focusIndex : hoverIndex;
-  }
-
-  function draw(delta = 1) {
-    if (!width) return;
-
-    const now = performance.now();
-    const current = active();
-    const linked = new Set(current >= 0 ? neighbours[current].slice(0, 3).map(({ j }) => j) : []);
-
-    edges.forEach(({ a, b }) => {
-      if (a === current) linked.add(b);
-      if (b === current) linked.add(a);
-    });
-    let settled = true;
-
-    nodes.forEach((node, i) => {
-      const t = motion && morphStart ? clamp((now - morphStart - i * 35) / 1100, 0, 1) : 1;
-      const k = ease(t);
-
-      if (t < 1) settled = false;
-      node.x = node.sx + (node.tx - node.sx) * k;
-      node.y = node.sy + (node.ty - node.sy) * k;
-
-      const want = current < 0 ? 0.5 : i === current ? 1 : linked.has(i) ? 0.75 : 0.12;
-      const next = motion ? lerp(node.glow, want, clamp(0.2 * delta, 0, 1)) : want;
-
-      if (Math.abs(next - want) > 0.004) settled = false;
-      node.glow = next;
-    });
-
-    context.clearRect(0, 0, width, height);
-
-    /* Edges first, under the dots. */
-    edges.forEach(({ a, b, value }) => {
-      const from = nodes[a];
-      const to = nodes[b];
-      const lit = current >= 0 && (a === current || b === current);
-      const filtered = from.card.classList.contains("is-filtered") || to.card.classList.contains("is-filtered");
-      const alpha = filtered ? 0.04 : lit ? 0.55 : current >= 0 ? 0.05 : 0.08 + value * 0.18;
-
-      context.strokeStyle = `rgba(17, 17, 17, ${alpha})`;
-      context.lineWidth = lit ? 1.25 : 1;
-      context.beginPath();
-      context.moveTo(from.x, from.y);
-      context.lineTo(to.x, to.y);
-      context.stroke();
-    });
-
-    context.font = labelFont();
-    context.textBaseline = "middle";
-
-    nodes.forEach((node, i) => {
-      const filtered = node.card.classList.contains("is-filtered");
-      const strength = filtered ? 0.12 : 0.3 + node.glow * 0.7;
-      const radius = i === current ? 7.5 : 5.5;
-
-      context.globalAlpha = strength;
-      context.beginPath();
-      context.arc(node.x, node.y, radius, 0, Math.PI * 2);
-
-      if (node.ml) {
-        context.fillStyle = "#111111";
-        context.fill();
-      } else {
-        context.fillStyle = "#f5f5f5";
-        context.fill();
-        context.lineWidth = 1.5;
-        context.strokeStyle = "#111111";
-        context.stroke();
-      }
-
-      const right = labelsRight(node.tx);
-
-      context.textAlign = right ? "left" : "right";
-      context.fillStyle = i === current ? "#111111" : "#6f6964";
-      context.fillText(node.title.toUpperCase(), node.x + (right ? 12 : -12), node.y);
-      context.globalAlpha = 1;
-    });
-
-    updateTip(current);
-
-    return settled;
-  }
-
-  function updateTip(current) {
-    if (current < 0) {
-      tip.classList.remove("is-shown");
-      return;
-    }
-
-    const node = nodes[current];
-    const close = neighbours[current]
-      .slice(0, 2)
-      .map(({ j, value }) => `${nodes[j].title} ${Math.round(value * 100)}%`)
-      .join(" · ");
-
-    tip.querySelector("strong").textContent = node.title;
-    tip.querySelector("span").textContent = node.kind;
-    tip.querySelector("em").textContent = `${zh() ? "最相近：" : "Closest: "}${close}`;
-
-    const flip = node.x > width - 260;
-
-    tip.style.transform = `translate(${Math.round(flip ? node.x - 16 : node.x + 16)}px, ${Math.round(node.y + 14)}px)${flip ? " translateX(-100%)" : ""}`;
-    tip.classList.add("is-shown");
-  }
-
-  function frame(delta) {
-    if (draw(delta)) stopLoop();
-  }
-
-  function stopLoop() {
-    stop?.();
-    stop = null;
-  }
-
-  function wake() {
-    if (!section.classList.contains("is-map")) return;
-
-    if (!motion) {
-      draw();
-      return;
-    }
-
-    if (!stop && inView) stop = addFrameTask(frame);
-  }
-
-  function pick(event) {
-    const bounds = canvas.getBoundingClientRect();
-    const x = event.clientX - bounds.left;
-    const y = event.clientY - bounds.top;
-    let best = -1;
-    let bestDistance = 22;
-
-    nodes.forEach((node, i) => {
-      if (node.card.classList.contains("is-filtered")) return;
-
-      const distance = Math.hypot(node.x - x, node.y - y);
-
-      if (distance < bestDistance) {
-        best = i;
-        bestDistance = distance;
-      }
-    });
-
-    return best;
-  }
-
-  canvas.addEventListener("pointermove", (event) => {
-    const next = pick(event);
-
-    if (next === hoverIndex) return;
-
-    hoverIndex = next;
-    canvas.classList.toggle("is-pointing", next >= 0);
-    wake();
-  });
-
-  canvas.addEventListener("pointerleave", () => {
-    hoverIndex = -1;
-    canvas.classList.remove("is-pointing");
-    wake();
-  });
-
-  canvas.addEventListener("click", (event) => {
-    const index = pick(event);
-
-    if (index >= 0) window.open(nodes[index].href, "_blank", "noopener");
-  });
-
-  function setView(view) {
-    const showMap = view === "map";
-
-    if (showMap === section.classList.contains("is-map")) return;
-
-    section.classList.toggle("is-map", showMap);
-    switcher.querySelectorAll("[data-view]").forEach((button) => {
-      const on = button.dataset.view === view;
-
-      button.classList.toggle("is-active", on);
-      button.setAttribute("aria-pressed", String(on));
-    });
-
-    if (!showMap) {
-      stopLoop();
-      tip.classList.remove("is-shown");
-      updatePageState();
-      return;
-    }
-
-    layout();
-    morphStart = performance.now();
-    if (!motion) draw();
-    wake();
-  }
-
-  switcher.addEventListener("click", (event) => {
-    const button = event.target instanceof Element ? event.target.closest("[data-view]") : null;
-
-    if (button) setView(button.dataset.view);
-  });
-
-  /* The filters keep working in map view: they dim what they hide. */
-  filterBar.addEventListener("click", () => window.setTimeout(wake, 0));
-
-  if ("ResizeObserver" in window) {
-    new ResizeObserver(() => {
-      if (!section.classList.contains("is-map")) return;
-      layout();
-      wake();
-      if (!motion || !stop) draw();
-    }).observe(map);
-  }
-
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      if (inView) wake();
-      else stopLoop();
-    }).observe(map);
-  } else {
-    inView = true;
-  }
-
-  document.addEventListener("langchange", () => {
-    switcher.setAttribute("aria-label", zh() ? "專案檢視方式" : "Project view");
-    if (section.classList.contains("is-map")) draw();
-  });
-  switcher.setAttribute("aria-label", "Project view");
 }
 
 /* The résumé timeline draws itself down to wherever the reader has got to. */
@@ -3999,9 +3088,6 @@ function initPageTransition() {
    17. Boot
    --------------------------------------------------------------- */
 
-initFilter();
-initProjectDirectory();
-initProjectMap();
 initNavSheet();
 initHeroCanvas();
 initMotionToggle();
@@ -4032,10 +3118,8 @@ if (!motion) {
     initCursor();
     initMagnets();
     initHeroParallax();
-    initTilt();
     initScramble();
     initLinkPreview();
-    initSpotlight();
   }
 
   playIntro().then(() => {

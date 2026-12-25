@@ -7,11 +7,15 @@ const url = process.env.PORTFOLIO_URL || "http://127.0.0.1:8765/";
 (async () => {
   const browser = await chromium.launch({ channel: "chrome", headless: true });
   const errors = [];
-  const watch = (page) => page.on("pageerror", (error) => errors.push(error.message));
+  const watch = (page) => {
+    page.setDefaultTimeout(10000);
+    page.on("pageerror", (error) => errors.push(error.message));
+  };
   const ready = (page) => page.waitForFunction(() =>
     document.documentElement.classList.contains("motion-ready") &&
     document.querySelector(".hero").classList.contains("is-visible") &&
     !document.documentElement.classList.contains("is-loading"));
+  const fits = (page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
   async function checkPortrait(page) {
     const coffee = page.locator(".hero .portrait-media img");
@@ -68,7 +72,7 @@ const url = process.env.PORTFOLIO_URL || "http://127.0.0.1:8765/";
   }
 
   try {
-    const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: "no-preference" });
+    const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: "no-preference", locale: "en-US" });
     watch(page);
     await page.goto(url);
     await ready(page);
@@ -78,92 +82,76 @@ const url = process.env.PORTFOLIO_URL || "http://127.0.0.1:8765/";
     await page.waitForTimeout(200);
     assert.notEqual(await page.locator(".hero-canvas").evaluate(el => el.toDataURL()), canvasBefore, "Hero dot field must move.");
 
-    const visual = page.locator(".project-visual").first();
-    const image = visual.locator("img");
-    await visual.scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => document.querySelector(".project-card").classList.contains("is-visible"));
-    await page.waitForTimeout(1000);
-    const bounds = await visual.boundingBox();
-    await page.mouse.move(bounds.x + bounds.width * 0.2, bounds.y + bounds.height * 0.3);
-    await page.waitForTimeout(250);
-    const imageBefore = await image.evaluate(el => getComputedStyle(el).transform);
-    const tiltBefore = await visual.evaluate(el => getComputedStyle(el).transform);
-    await page.mouse.move(bounds.x + bounds.width * 0.8, bounds.y + bounds.height * 0.7);
-    await page.waitForTimeout(250);
-    assert.notEqual(await image.evaluate(el => getComputedStyle(el).transform), imageBefore, "Project image must follow the pointer.");
-    assert.notEqual(await visual.evaluate(el => getComputedStyle(el).transform), tiltBefore, "Project surface must tilt.");
-
     await page.evaluate(() => {
       window.motionFrames = [];
       function sample() {
-        window.motionFrames.push({
-          y: window.scrollY,
-          skew: new DOMMatrix(getComputedStyle(document.querySelector(".project-grid")).transform).b,
-          parallax: getComputedStyle(document.querySelector(".project-visual")).getPropertyValue("--scroll-media-y"),
-        });
+        window.motionFrames.push(window.scrollY);
         if (window.motionFrames.length < 60) requestAnimationFrame(sample);
       }
       requestAnimationFrame(sample);
     });
+    await page.mouse.move(700, 600);
     await page.mouse.wheel(0, 260);
     await page.waitForFunction(() => window.motionFrames.length === 60);
-    const frames = await page.evaluate(() => window.motionFrames);
-    assert.ok(new Set(frames.map(frame => frame.y)).size > 3, "Wheel scrolling must interpolate across frames.");
-    assert.ok(frames.some(frame => Math.abs(frame.skew) > 0.001), "Grid must skew while scrolling.");
-    assert.ok(new Set(frames.map(frame => frame.parallax)).size > 3, "Scroll parallax must update across frames.");
+    assert.ok(new Set(await page.evaluate(() => window.motionFrames)).size > 3, "Wheel scrolling must interpolate across frames.");
 
-    const filter = page.locator('[data-filter="ml"]');
-    await filter.scrollIntoViewIfNeeded();
-    await page.mouse.move(10, 10);
-    await page.waitForTimeout(500);
-    assert.notEqual(await filter.evaluate(el => getComputedStyle(el).backgroundImage), "none");
-    assert.equal(await filter.evaluate(el => getComputedStyle(el).backgroundSize), "100% 0%");
-    await filter.hover();
-    await page.waitForFunction(() => getComputedStyle(document.querySelector('[data-filter="ml"]')).backgroundSize === "100% 100%");
-    assert.ok((await filter.evaluate(el => getComputedStyle(el).transitionProperty)).includes("background-size"));
-    await filter.click();
-    assert.equal(await page.locator(".project-card:not(.is-filtered)").count(), 4);
-    assert.equal(await page.locator("[data-project-total]").textContent(), "04");
-    assert.ok(await page.locator(".project-grid").evaluate(el => el.getAnimations({ subtree: true }).length > 0), "Filtering must animate the cards.");
-    await page.waitForTimeout(1000);
-    const counterBefore = await page.locator("[data-project-count]").textContent();
-    await page.locator(".project-card:not(.is-filtered)").last().scrollIntoViewIfNeeded();
-    await page.waitForFunction(before => document.querySelector("[data-project-count]").textContent !== before, counterBefore);
-    const indices = (await page.locator("[data-project-count]").textContent()).split("–").map(Number);
-    assert.ok(indices.every(index => index >= 1 && index <= 4), "Counter must use filtered positions, not original card numbers.");
-    console.log("PASS: desktop dot field, grain, pointer tilt, image parallax, inertial scroll, grid skew, filter sweep, card transitions, and counter.");
+    const body = page.locator("#project-wisdom-vision .feature-body");
+    await body.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector(".feature-body").classList.contains("is-visible"));
+    await page.locator(".feature-media img").evaluate(el => el.decode());
+    assert.deepEqual(await page.locator(".feature-media img").evaluate(el => [el.naturalWidth, el.naturalHeight]), [768, 768]);
+    console.log("PASS: desktop dot field, grain, inertial scroll and work reveal.");
 
-    const summary = page.locator("#case-algorithms > summary");
-    await summary.scrollIntoViewIfNeeded();
-    await summary.focus();
-    await page.keyboard.press("Enter");
-    assert.equal(await page.locator("#case-algorithms").evaluate(el => el.open), true);
+    /* Language: an English browser starts in English, a Chinese one in
+       Chinese, and a visitor's own choice survives a reload. */
+    assert.equal(await page.locator("html").getAttribute("lang"), "en");
+    assert.deepEqual(await page.locator("#hero-title .hero-line").allTextContents(), ["TerryH Huang", "Machine Learning Engineer"]);
     await page.locator("[data-lang-toggle]").click();
     assert.equal(await page.locator("html").getAttribute("lang"), "zh-Hant");
-    assert.equal(await page.locator(".hero-copy .eyebrow").textContent(), "機器學習／演算法工程師");
-    assert.ok((await summary.textContent()).includes("相連區域"));
-    assert.ok((await page.locator("#case-algorithms .case-content").textContent()).includes("堆疊溢位"));
-    assert.equal(await page.locator("#case-algorithms").evaluate(el => el.open), true, "Language switching must preserve the open case.");
+    assert.deepEqual(await page.locator("#hero-title .hero-line").allTextContents(), ["黃樺裕", "機器學習工程師"]);
+    assert.match(await page.locator(".hero-lead").textContent(), /電腦視覺.*韌體.*視障者/);
+    assert.match(await body.textContent(), /我負責.*今天重做/s);
+    await page.reload();
+    await ready(page);
+    assert.equal(await page.locator("html").getAttribute("lang"), "zh-Hant", "The chosen language must persist.");
     await page.locator("[data-lang-toggle]").click();
-    await summary.focus();
-    await page.keyboard.press("Enter");
-    assert.equal(await page.locator("#case-algorithms").evaluate(el => el.open), false);
+    assert.match(await page.locator(".hero-lead").textContent(), /computer vision.*firmware/);
+    for (const [locale, lang] of [["zh-TW", "zh-Hant"], ["zh-CN", "zh-Hant"], ["ja-JP", "en"]]) {
+      const visitor = await browser.newContext({ locale });
+      const first = await visitor.newPage();
+      watch(first);
+      await first.goto(url);
+      assert.equal(await first.locator("html").getAttribute("lang"), lang, locale);
+      await visitor.close();
+    }
+    console.log("PASS: browser language, language switch and remembered choice.");
 
-    await page.locator('[data-filter="all"]').click();
-    await page.locator('[data-view="map"]').click();
-    assert.equal(await page.locator("#work").evaluate(el => el.classList.contains("is-map")), true);
-    assert.equal(await page.locator(".map-list a").count(), 5);
-    await page.locator('[data-view="grid"]').click();
-    assert.equal(await page.locator(".project-card:not(.is-filtered)").count(), 6);
     await page.keyboard.press("Control+k");
-    await page.locator(".cmdk input").fill("Model & algorithm cases");
+    await page.locator(".cmdk input").fill("Wisdom Vision");
     await page.keyboard.press("Enter");
-    await page.waitForURL("**/#engineering");
+    await page.waitForURL("**/wisdom-vision.html");
+    await page.goto(url);
+    await ready(page);
+    await page.keyboard.press("Control+k");
+    await page.locator(".cmdk input").fill("Agora");
+    await page.keyboard.press("Enter");
+    await page.waitForURL("**/#project-agora");
+    await page.waitForFunction(() => {
+      const top = document.querySelector("#project-agora").getBoundingClientRect().top;
+      return top > 0 && top < 200;
+    });
+    const line = page.locator(".term input");
+    const log = page.locator(".term-log");
+    for (const [command, expected] of [["capstone", /YOLOv8n[\s\S]*AprilTag/], ["projects", /Wisdom Vision[\s\S]*Coursework[\s\S]*Agora[\s\S]*AI-assisted/], ["whoami", /Machine Learning Engineer/], ["open nothing", /no project matches/]]) {
+      await line.fill(command);
+      await line.press("Enter");
+      assert.match(await log.textContent(), expected, command);
+    }
     assert.equal(await page.locator('.hero-actions a[download]').getAttribute("href"), "assets/Huang_Hua_Yu_Resume.pdf");
     const pdf = await page.request.get(new URL("assets/Huang_Hua_Yu_Resume.pdf", url).href);
     assert.equal(pdf.status(), 200);
     assert.equal((await pdf.body()).subarray(0, 5).toString(), "%PDF-");
-    console.log("PASS: keyboard-operated cases, Chinese/English round trip, existing Grid/Map, command menu, and real PDF download.");
+    console.log("PASS: command menu, terminal capstone and projects, and real PDF download.");
 
     const reduced = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce" });
     watch(reduced);
@@ -177,71 +165,92 @@ const url = process.env.PORTFOLIO_URL || "http://127.0.0.1:8765/";
     const stillCanvas = await reduced.locator(".hero-canvas").evaluate(el => el.toDataURL());
     await reduced.waitForTimeout(200);
     assert.equal(await reduced.locator(".hero-canvas").evaluate(el => el.toDataURL()), stillCanvas);
-    await reduced.locator('[data-filter="algorithms"]').click();
-    assert.equal(await reduced.locator(".project-card:not(.is-filtered)").count(), 2);
-    assert.equal(await reduced.locator("[data-project-count]").evaluate(el => el.getAnimations().length), 0);
+    assert.ok(await reduced.locator("#project-wisdom-vision .feature-body").isVisible());
     await Promise.all([reduced.waitForEvent("load"), reduced.locator("[data-motion-toggle]").click()]);
     await ready(reduced);
     assert.equal(await reduced.evaluate(() => localStorage.getItem("th-motion")), "on");
     assert.equal(await reduced.locator(".grain").evaluate(el => getComputedStyle(el).animationName), "grain-shift");
-    assert.ok((await reduced.locator('[data-filter="ml"]').evaluate(el => getComputedStyle(el).transitionProperty)).includes("background-size"), "Explicit Motion On must restore filter animation even when the OS requests reduced motion.");
     console.log("PASS: explicit Motion Off/On with OS reduced-motion enabled.");
 
-    const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "no-preference" });
+    const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "no-preference", locale: "en-US" });
     watch(mobile);
     await mobile.goto(url);
     await ready(mobile);
     await checkPortrait(mobile);
-    await mobile.locator("#case-overfitting > summary").click();
-    assert.equal(await mobile.locator("#case-overfitting").evaluate(el => el.open), true);
-    assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-    await mobile.locator(".project-visual").first().scrollIntoViewIfNeeded();
-    await mobile.waitForFunction(() => document.querySelector(".project-card").classList.contains("is-visible"));
-    assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-    await mobile.locator('[data-filter="pipelines"]').click();
-    assert.equal(await mobile.locator(".project-card:not(.is-filtered)").count(), 2);
+    assert.ok(await fits(mobile));
+    await mobile.locator("#project-wisdom-vision .feature-body").scrollIntoViewIfNeeded();
+    await mobile.waitForFunction(() => document.querySelector(".feature-body").classList.contains("is-visible"));
+    assert.ok(await fits(mobile));
     await checkBoundary(mobile, true);
-    await mobile.locator("#daily h2 a").click();
-    await mobile.waitForURL("**/notes.html#daily");
+    await mobile.locator(".nav-toggle").click();
+    await mobile.locator('.nav-sheet a[href="links.html"]').click();
+    await mobile.waitForURL("**/links.html");
+    assert.ok(await fits(mobile));
+    await mobile.locator('.link-list a[href="notes.html"]').click();
+    await mobile.waitForURL("**/notes.html");
     assert.ok(await mobile.locator("#daily .source").count());
-    assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    assert.ok(await fits(mobile));
     await mobile.locator('nav a[href$="#articles"]').click();
     const story = mobile.locator(".story h3 a").first();
     const headline = (await story.textContent()).replace("↗", "").trim();
     await story.click();
     assert.equal(await mobile.locator(".reader h1").textContent(), headline);
-    assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    assert.ok(await fits(mobile));
     const back = mobile.locator(".reader .back");
     const returnURL = new URL(await back.getAttribute("href"), mobile.url());
     await back.click();
     await mobile.waitForURL(returnURL.href);
     await mobile.locator(".story:target").waitFor({ state: "visible" });
     assert.equal((await mobile.locator(".story:target h3 a").textContent()).replace("↗", "").trim(), headline);
-    assert.ok(await mobile.locator(".story:target").isVisible());
-    console.log("PASS: mobile daily digest, article and return link.");
+    console.log("PASS: mobile menu, links page, notes, article and return link.");
+
     const noJS = await browser.newPage({ javaScriptEnabled: false });
     await noJS.goto(url);
     await checkPortrait(noJS);
-    assert.equal(await noJS.locator(".project-card:visible").count(), 6);
-    assert.equal(await noJS.locator(".journal .story a").count(), 1);
-    const dimensions = await noJS.locator(".project-visual img").evaluateAll(async images => {
-      await Promise.all(images.map(image => { image.loading = "eager"; return image.decode(); }));
-      return images.map(image => [image.naturalWidth, image.naturalHeight]);
-    });
-    for (const [width, height] of dimensions) assert.equal(width * 3, height * 4);
-    await noJS.locator("#case-algorithms > summary").click();
-    assert.equal(await noJS.locator("#case-algorithms .case-content").isVisible(), true);
-    await page.goto(new URL("index.html#case-algorithms", url).href);
-    assert.equal(await page.locator("#case-algorithms").evaluate(el => el.open), true, "A résumé deep link must open its case.");
+    assert.equal(await noJS.locator("[data-project]:visible").count(), 5);
+    assert.ok(await noJS.locator(".hero-lead").isVisible());
+
+    await page.goto(new URL("index.html#project-wisdom-vision", url).href);
+    await ready(page);
+    assert.ok(await page.locator("#project-wisdom-vision").evaluate(el => {
+      const top = el.getBoundingClientRect().top;
+      return top > 0 && top < innerHeight / 2;
+    }), "The résumé's deep link must land on the capstone.");
     await page.goto(url);
     await ready(page);
     await checkBoundary(page);
     for (const file of ["resume.html", "links.html"]) {
       await page.goto(new URL(file, url).href);
-      assert.ok(await page.locator('a[href="https://www.linkedin.com/in/huayu-huang/"]').count());
+      assert.ok(await page.locator('a[href="https://www.linkedin.com/in/%E6%A8%BA%E8%A3%95-%E9%BB%83-terryh/"]').count());
+      assert.ok(await fits(page));
     }
+
+    /* The technical choices page: reached from the home page, readable in both
+       languages, and its tables and diagram never scroll sideways. */
+    await page.goto(url);
+    await ready(page);
+    await page.locator('.feature-links a[href="wisdom-vision.html"]').click();
+    await page.waitForURL("**/wisdom-vision.html");
+    for (const view of [page, mobile]) {
+      await view.goto(new URL("wisdom-vision.html", url).href);
+      const pictures = view.locator("main img");
+      assert.ok(await pictures.count() >= 7);
+      assert.ok(await pictures.evaluateAll(images => Promise.all(images.map(async image => {
+        image.loading = "eager";
+        await image.decode();
+        return image.naturalWidth > 0;
+      })).then(loaded => loaded.every(Boolean))));
+      const toggle = view.locator("[data-lang-toggle]:visible").first();
+      for (let turn = 0; turn < 2; turn += 1) {
+        await toggle.click();
+        const chinese = await view.locator("html").getAttribute("lang") === "zh-Hant";
+        assert.match(await view.locator("#positioning").textContent(), chinese ? /室內定位.*換算座標/s : /Indoor positioning.*coordinates/s);
+        assert.ok(await fits(view), "The page must fit its viewport in both languages.");
+      }
+    }
+    console.log("PASS: technical choices page in two languages and two widths.");
     assert.deepEqual(errors, [], "No browser JavaScript errors.");
-    console.log("PASS: mobile cases/reveals/filtering, no overflow, no-JS content, deep links, and profile links on all pages.");
+    console.log("PASS: no overflow, no-JS content, deep link, and profile links on all pages.");
   } finally {
     await browser.close();
   }

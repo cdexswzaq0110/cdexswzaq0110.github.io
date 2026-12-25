@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="TerryH Huang (黃樺裕) is a machine learning engineer in Taipei. See how he validates regression models, measures overfitting and implements algorithms in C++."
+      content="TerryH Huang (黃樺裕) is a machine learning engineer in Taipei. Trains computer vision models, writes sensor firmware, and built an indoor guidance capstone for visually impaired people."
     />
     <meta name="author" content="黃樺裕 Huang Hua Yu (TerryH)" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -24,7 +24,7 @@
     />
     <meta
       property="og:description"
-      content="TerryH Huang (黃樺裕) is a machine learning engineer in Taipei. See how he validates regression models, measures overfitting and implements algorithms in C++."
+      content="TerryH Huang (黃樺裕) is a machine learning engineer in Taipei. Trains computer vision models, writes sensor firmware, and built an indoor guidance capstone for visually impaired people."
     />
     <meta property="og:image" content="https://cdexswzaq0110.github.io/assets/huang-hua-yu-terryh.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
@@ -38,15 +38,14 @@
     />
     <meta
       name="twitter:description"
-      content="TerryH Huang (黃樺裕) is a machine learning engineer in Taipei. See how he validates regression models, measures overfitting and implements algorithms in C++."
+      content="TerryH Huang (黃樺裕) is a machine learning engineer in Taipei. Trains computer vision models, writes sensor firmware, and built an indoor guidance capstone for visually impaired people."
     />
     <meta name="twitter:image" content="https://cdexswzaq0110.github.io/assets/huang-hua-yu-terryh.jpg" />
     <meta name="twitter:image:alt" content="Portrait of TerryH Huang (黃樺裕)" />
 
     <link rel="preload" as="image" href="assets/cappuccino.webp" fetchpriority="high" />
-    <link rel="stylesheet" href="styles.css?v=38" />
-    <link rel="stylesheet" href="notes/style.css?v=4" />
-    <script src="script.js?v=37" defer></script>
+    <link rel="stylesheet" href="styles.css?v=40" />
+    <script src="script.js?v=39" defer></script>
     <script>
       /* Set intro + capability flags before first paint to avoid a flash. */
       (function () {
@@ -76,23 +75,29 @@
             "email": "mailto:cdexswzaq0110@gmail.com",
             "jobTitle": "Machine Learning Engineer",
             "image": "https://cdexswzaq0110.github.io/assets/huang-hua-yu-terryh.jpg",
-            "description": "Taipei-based machine learning engineer working on model validation, regression, classification and algorithms.",
+            "description": "Machine learning engineer in Taipei who trains computer vision models and writes sensor firmware.",
             "knowsAbout": [
               "Machine Learning",
               "Deep Learning",
-              "Model Validation",
-              "Ensemble Learning",
-              "Algorithms",
-              "Data Structures",
-              "scikit-learn",
-              "TensorFlow",
+              "Computer Vision",
+              "Object Detection",
+              "Linear Algebra",
+              "Statistics",
+              "Embedded Systems",
               "Python",
-              "C++"
+              "C++",
+              "PyTorch",
+              "Docker"
             ],
             "sameAs": [
               "https://github.com/cdexswzaq0110",
-              "https://www.linkedin.com/in/huayu-huang/"
-            ]
+              "https://www.linkedin.com/in/%E6%A8%BA%E8%A3%95-%E9%BB%83-terryh/"
+            ],
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Tamkang University",
+              "alternateName": "淡江大學"
+            }
           },
           {
             "@type": "WebSite",
@@ -115,54 +120,6 @@
               "height": 900
             },
             "mainEntity": { "@id": "https://cdexswzaq0110.github.io/#person" }
-          },
-          {
-            "@type": "FAQPage",
-            "@id": "https://cdexswzaq0110.github.io/#faq",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Which project shows how you build models?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Start with House Prices. The README lists the cross-validation and Kaggle score of each run, and the methods I tried and dropped."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How do you tell whether a model is overfitting?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "I compare training and validation error. My baseline house-price network reached a training MAE of 0.123 but 0.211 on validation. With L2 the two were 0.160 and 0.182."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Which language do you use for algorithms?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "C++17. Sorting, trees, graphs, shortest paths, dynamic programming and string matching each have standalone files you can compile and run."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What kind of work are you looking for?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "I’m looking for a machine learning or algorithm engineering role in Taipei, working on training, validating and applying models."
-                }
-              }
-            ]
-          },
-          {
-            "@type": "SoftwareSourceCode",
-            "@id": "https://github.com/cdexswzaq0110/House-Prices-Advanced-Regression-Techniques#software",
-            "name": "House Prices",
-            "description": "Reproducible Kaggle House Prices regression pipeline with repeated cross-validation, out-of-fold ensembling and MLflow tracking.",
-            "codeRepository": "https://github.com/cdexswzaq0110/House-Prices-Advanced-Regression-Techniques",
-            "programmingLanguage": "Python",
-            "keywords": "machine learning, regression, cross-validation, ensemble learning, XGBoost, MLflow",
-            "author": { "@id": "https://cdexswzaq0110.github.io/#person" }
           }
         ]
       }
@@ -197,7 +154,6 @@
         <nav class="site-nav" aria-label="Primary navigation">
           <a href="#work" data-scramble data-zh="作品">Work</a>
           <a href="#about" data-scramble data-zh="關於我">About</a>
-          <a href="notes.html" data-scramble data-zh="AI 筆記">AI Notes</a>
           <a href="resume.html" data-scramble data-zh="履歷">Resume</a>
           <a href="links.html" data-scramble data-zh="連結">Links</a>
         </nav>
@@ -230,12 +186,11 @@
     </header>
 
     <nav class="section-rail" data-rail aria-label="Section shortcuts">
-      <a href="#top"><span class="rail-label">Intro</span><span class="rail-dot"></span></a>
-      <a href="#work"><span class="rail-label">Work</span><span class="rail-dot"></span></a>
-      <a href="#lab"><span class="rail-label">Model</span><span class="rail-dot"></span></a>
-      <a href="#notes"><span class="rail-label">AI Notes</span><span class="rail-dot"></span></a>
-      <a href="#about"><span class="rail-label">About</span><span class="rail-dot"></span></a>
-      <a href="#contact"><span class="rail-label">Contact</span><span class="rail-dot"></span></a>
+      <a href="#top"><span class="rail-label" data-zh="開頭">Intro</span><span class="rail-dot"></span></a>
+      <a href="#work"><span class="rail-label" data-zh="作品">Work</span><span class="rail-dot"></span></a>
+      <a href="#about"><span class="rail-label" data-zh="關於我">About</span><span class="rail-dot"></span></a>
+      <a href="#lab"><span class="rail-label" data-zh="模型">Model</span><span class="rail-dot"></span></a>
+      <a href="#contact"><span class="rail-label" data-zh="聯絡">Contact</span><span class="rail-dot"></span></a>
     </nav>
 
     <main id="main-content">
@@ -243,27 +198,27 @@
         <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
         <div class="container hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow" data-zh="機器學習／演算法工程師">Machine Learning Engineer</p>
             <h1 id="hero-title" data-split="lines">
               <span class="hero-line" data-zh="黃樺裕">TerryH Huang</span>
+              <span class="hero-line hero-role" data-zh="機器學習工程師">Machine Learning Engineer</span>
             </h1>
-            <p class="hero-lead" data-zh="我在台北，用 Python 做機器學習，用 C++ 寫演算法。做完一個模型，我會先確認分數是怎麼算出來的，再看它好不好。">
-              I work on machine learning in Python and algorithms in C++, based in Taipei. Before I trust a score, I check how it was computed.
+            <p class="hero-lead" data-zh="我訓練電腦視覺模型，也寫感測器的韌體。畢業專題做的是幫視障者在室內走動的系統。">
+              I train computer vision models and write sensor firmware. My capstone helps visually impaired people move around indoors.
             </p>
             <div class="hero-actions">
-              <a class="button" href="#engineering" data-magnetic data-zh="看模型案例">See the model cases</a>
               <a
-                class="button button-secondary"
+                class="button"
                 href="assets/Huang_Hua_Yu_Resume.pdf"
                 download
                 data-magnetic
-                data-zh="下載履歷 PDF ↓"
+                data-zh="履歷 PDF ↓"
               >
-                Download résumé PDF ↓
+                Résumé PDF ↓
               </a>
+              <a class="button button-secondary" href="https://github.com/cdexswzaq0110" target="_blank" rel="noreferrer" data-magnetic>GitHub ↗</a>
             </div>
-            <p class="status-pill" data-zh="&lt;i aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;目前在台北找工作">
-              <i aria-hidden="true"></i>Available for work in Taipei
+            <p class="status-pill" data-zh="&lt;i aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;台灣・台北">
+              <i aria-hidden="true"></i>Taipei, Taiwan
             </p>
           </div>
 
@@ -292,91 +247,11 @@
         <div class="marquee" data-marquee>
           <div class="marquee-track" data-marquee-track>
             <span>Machine Learning</span><b aria-hidden="true">✳</b>
+            <span>Computer Vision</span><b aria-hidden="true">✳</b>
+            <span>Linear Algebra</span><b aria-hidden="true">✳</b>
             <span>Deep Learning</span><b aria-hidden="true">✳</b>
-            <span>Algorithms</span><b aria-hidden="true">✳</b>
-            <span>Data Structures</span><b aria-hidden="true">✳</b>
             <span>Python</span><b aria-hidden="true">✳</b>
             <span>C++</span><b aria-hidden="true">✳</b>
-            <span>scikit-learn</span><b aria-hidden="true">✳</b>
-            <span>Model Validation</span><b aria-hidden="true">✳</b>
-          </div>
-        </div>
-      </section>
-
-      <section class="section engineering-section" id="engineering" aria-labelledby="engineering-title">
-        <div class="container">
-          <div class="section-heading">
-            <h2 id="engineering-title" data-zh="模型與演算法案例">Model &amp; algorithm cases</h2>
-            <span aria-hidden="true"></span>
-          </div>
-          <div class="engineering-layout">
-            <div class="engineering-intro">
-              <p class="engineering-lead" data-zh="驗證分數進步了，為什麼 Kaggle 分數反而變差？">Why did a better validation score lead to a worse Kaggle score?</p>
-            <p data-zh="我在 House Prices 遇過一次。OOF RMSE 從 0.1221 降到 0.1165，公開分數卻從 0.12072 變成 0.12153。後來我改成每筆資料驗證兩次，不再只看單一次切分。">It happened to me on House Prices. Out-of-fold RMSE fell from 0.1221 to 0.1165, yet the public score went from 0.12072 to 0.12153. I switched to validating every row twice instead of relying on a single split.</p>
-            <a class="text-link" href="https://github.com/cdexswzaq0110/House-Prices-Advanced-Regression-Techniques#readme" target="_blank" rel="noreferrer" data-zh="看每次執行的紀錄 ↗">See every run ↗</a>
-            <a class="text-link" href="#work" data-zh="瀏覽精選作品 ↓">Explore selected work ↓</a>
-            </div>
-            <div class="engineering-cases">
-              <details class="engineering-case" id="case-house-prices" open>
-                <summary>
-                  <span class="case-number" aria-hidden="true">01</span>
-                  <span class="case-heading"><strong>House Prices</strong><span data-zh="交叉驗證分數變好，就代表模型真的變好嗎？">Does a better cross-validation score mean a better model?</span></span>
-                  <span class="case-toggle" aria-hidden="true"></span>
-                </summary>
-                <div class="case-content">
-                  <p class="case-result"><strong>90 / 4,023</strong><span data-zh="2026 年 8 月 3 日的 Kaggle 排名，約前 2.24%，公開分數 0.11675。那次提交的 OOF RMSE 是 0.1058，只用交叉驗證選模型，沒有拿排行榜分數調權重。">Kaggle rank on 3 August 2026, about the top 2.24%, with a public score of 0.11675. That run had an out-of-fold RMSE of 0.1058. I chose models by cross-validation and never tuned weights on the leaderboard.</span></p>
-                  <dl>
-                    <div><dt data-zh="問題">Problem</dt><dd data-zh="只有 1,460 筆訓練資料。如果補缺失值或做轉換時用到驗證資料，分數會好看，但不能信。">There are only 1,460 training rows. If imputation or scaling touches validation data, the score looks good and means little.</dd></div>
-                    <div><dt data-zh="做法">Approach</dt><dd data-zh="所有前處理都在每一折的訓練資料裡計算，再用 5 折 × 2 次重複驗證。最後混合 Lasso、XGBoost 和 Huber GBR。Ridge stacking 和校準沒有比較好，所以沒有採用。">Preprocessing is fitted inside each training fold, and validation runs 5 folds twice. The final blend uses Lasso, XGBoost and Huber GBR. Ridge stacking and calibration did not beat it, so I left them out.</dd></div>
-                    <div><dt data-zh="限制">Limits</dt><dd data-zh="曾有一版 OOF 進步，Kaggle 分數反而退步。最後一版也針對一筆極端的測試資料做了特別處理，我沒有提交過未處理的版本，不知道它影響多少分數。">One earlier run improved out-of-fold but scored worse on Kaggle. The final run also adjusts one extreme test row, and I never submitted a version without it, so I can’t say how much that changed the score.</dd></div>
-                  </dl>
-                  <div class="case-links">
-                    <a href="#case-house-prices" data-zh="案例永久連結">Case permalink</a>
-                    <a href="https://github.com/cdexswzaq0110/House-Prices-Advanced-Regression-Techniques#readme" target="_blank" rel="noreferrer" data-zh="每次執行的分數 ↗">Scores for every run ↗</a>
-                    <a href="https://github.com/cdexswzaq0110/House-Prices-Advanced-Regression-Techniques/tree/main/src" target="_blank" rel="noreferrer" data-zh="訓練程式 ↗">Training code ↗</a>
-                  </div>
-                </div>
-              </details>
-              <details class="engineering-case" id="case-overfitting">
-                <summary>
-                  <span class="case-number" aria-hidden="true">02</span>
-                  <span class="case-heading"><strong>Overfitting, measured</strong><span data-zh="縮小模型、L2 和 Dropout，哪個比較能改善過擬合？">Smaller network, L2 or Dropout: which reduces overfitting?</span></span>
-                  <span class="case-toggle" aria-hidden="true"></span>
-                </summary>
-                <div class="case-content">
-                  <p class="case-result"><strong>13.17% → 12.69%</strong><span data-zh="測試誤差（MAE ÷ 平均房價）從基本版的 13.17% 降到 L2 版的 12.69%。訓練和驗證 MAE 的差距也從 0.088 縮小到 0.022。">Test error, measured as MAE divided by the mean price, fell from 13.17% for the baseline to 12.69% with L2. The gap between training and validation MAE shrank from 0.088 to 0.022.</span></p>
-                  <dl>
-                    <div><dt data-zh="問題">Problem</dt><dd data-zh="用 King County 的 21,613 筆房屋交易訓練神經網路時，訓練誤差一直下降，驗證誤差卻高出很多。">I trained neural networks on 21,613 King County house sales. Training error kept falling while validation error stayed much higher.</dd></div>
-                    <div><dt data-zh="做法">Approach</dt><dd data-zh="用同一份資料比較四種網路：64-64、16-16、64-64 加 L2、64-64 加 Dropout 0.3。訓練都用 Adam，並只保留驗證誤差最低的權重。">I compared four networks on the same split: 64-64, 16-16, 64-64 with L2, and 64-64 with 0.3 dropout. All used Adam, and I kept the weights with the lowest validation error.</dd></div>
-                    <div><dt data-zh="限制">Limits</dt><dd data-zh="四個模型差不到 1 個百分點，而且只跑一次、沒有固定亂數種子，不能說 L2 一定最好。這是課程練習，參考了 MMSLAB 的範例。">All four are within one percentage point. I ran each once without a fixed seed, so this does not show that L2 is always best. It is coursework based on the MMSLAB examples.</dd></div>
-                  </dl>
-                  <div class="case-links">
-                    <a href="#case-overfitting" data-zh="案例永久連結">Case permalink</a>
-                    <a href="https://github.com/cdexswzaq0110/deep-learning-labs" target="_blank" rel="noreferrer" data-zh="看 notebook ↗">Open the notebook ↗</a>
-                  </div>
-                </div>
-              </details>
-              <details class="engineering-case" id="case-algorithms">
-                <summary>
-                  <span class="case-number" aria-hidden="true">03</span>
-                  <span class="case-heading"><strong>Algorithms in C++</strong><span data-zh="怎麼在格子地圖裡找出最大的相連區域？">How do you find the largest connected region in a grid?</span></span>
-                  <span class="case-toggle" aria-hidden="true"></span>
-                </summary>
-                <div class="case-content">
-                  <p class="case-result"><strong>O(M × N)</strong><span data-zh="用深度優先搜尋，每一格只走一次，時間和空間都和格子數成正比。">Depth-first search visits each cell once, so time and memory both grow with the number of cells.</span></p>
-                  <dl>
-                    <div><dt data-zh="問題">Problem</dt><dd data-zh="城市切成格子，0 代表容易淹水的低窪地。要找出上下左右相連、面積最大的一塊。">A city is divided into cells, where 0 marks low ground that floods. The task is to find the largest area connected up, down, left and right.</dd></div>
-                    <div><dt data-zh="做法">Approach</dt><dd data-zh="從每個還沒走過的 0 出發，往四個方向擴散並累加面積。同一個 repo 也用一維陣列寫 0/1 背包，容量由大到小更新，避免同一件物品被選兩次。">I start from every unvisited 0, spread in four directions and add up the area. The same repository solves 0/1 knapsack with a one-dimensional table, updated from high capacity to low so no item is used twice.</dd></div>
-                    <div><dt data-zh="限制">Limits</dt><dd data-zh="這個版本用遞迴，格子很大時可能堆疊溢位。題目上限是 100 × 100；更大的地圖要改用 BFS 或自己維護 stack。">This version is recursive, so a very large grid could overflow the stack. The problem caps the grid at 100 × 100; beyond that I would use BFS or an explicit stack.</dd></div>
-                  </dl>
-                  <div class="case-links">
-                    <a href="#case-algorithms" data-zh="案例永久連結">Case permalink</a>
-                    <a href="https://github.com/cdexswzaq0110/Data-Structures-Algorithms/blob/main/Data%20structure%20Application%20Problems/00_Legacy_Practice/the_largest_connected_flood-prone_area.cpp" target="_blank" rel="noreferrer" data-zh="淹水區域程式碼 ↗">Flood-area code ↗</a>
-                    <a href="https://github.com/cdexswzaq0110/Data-Structures-Algorithms/blob/main/Advanced%20Programming%20Problems/02_Dynamic_Programming/Knapsack_Problem.cpp" target="_blank" rel="noreferrer" data-zh="0/1 背包程式碼 ↗">0/1 knapsack code ↗</a>
-                  </div>
-                </div>
-              </details>
-            </div>
           </div>
         </div>
       </section>
@@ -384,189 +259,138 @@
       <section class="section work-section" id="work" aria-labelledby="work-title">
         <div class="container">
           <div class="section-heading">
-            <h2 id="work-title" data-zh="精選作品">Selected Work</h2>
+            <h2 id="work-title" data-zh="作品">Work</h2>
             <span aria-hidden="true"></span>
           </div>
-          <div class="section-intro">
-            <p data-split="words" data-zh="機器學習、深度學習和演算法的實作與練習。">Machine learning, deep learning and algorithm work.</p>
-            <p class="section-count">
-              <span data-project-count>01</span> / <span data-project-total>06</span> entries
-            </p>
+
+          <article class="feature" id="project-wisdom-vision" tabindex="-1" data-project
+            data-title="Wisdom Vision" data-title-zh="智慧視界" data-kind="Capstone" data-kind-zh="畢業專題"
+            data-href="wisdom-vision.html">
+            <div class="feature-media">
+              <figure>
+                <img src="assets/capstone-prototype.webp" width="768" height="768" loading="lazy" decoding="async"
+                  alt="Breadboard prototype with an HC-SR04 ultrasonic sensor and an Arduino Uno. A phone beside it shows 3 cm and a ruler lies in the gap." />
+                <figcaption data-zh="第一版原型，2024 年 6 月。手機顯示 3 公分，旁邊放尺核對。">First prototype, June 2024. The phone reads 3 cm and the ruler checks it.</figcaption>
+              </figure>
+              <figure class="beep">
+                <ol>
+                  <li><span data-zh="80 公分內">Under 80 cm</span><i class="beep-on" aria-hidden="true"></i><b data-zh="一直響">Constant</b></li>
+                  <li><span data-zh="80–150 公分">80–150 cm</span><i class="beep-fast" aria-hidden="true"></i><b data-zh="急促">Fast</b></li>
+                  <li><span data-zh="150–180 公分">150–180 cm</span><i class="beep-slow" aria-hidden="true"></i><b data-zh="較慢">Slow</b></li>
+                  <li><span data-zh="更遠">Farther</span><i class="beep-off" aria-hidden="true"></i><b data-zh="不響">Silent</b></li>
+                </ol>
+                <figcaption data-zh="蜂鳴器的節奏。距離先做低通濾波，越近響得越密。">Buzzer rhythm. Readings pass a low-pass filter, and closer means denser.</figcaption>
+              </figure>
+            </div>
+            <div class="feature-body">
+              <p class="feature-kicker" data-zh="六人畢業專題，淡江資管系 2024 專題製作競賽第二名">Six-person capstone, 2nd place in the department’s 2024 project competition</p>
+              <h3 data-zh="智慧視界：視障者的室內導引">Wisdom Vision: indoor guidance for visually impaired people</h3>
+              <p class="feature-lead" data-zh="相機認出前面是什麼，超音波量出還有多遠，再用聲音告訴使用者。">A camera recognises what is ahead, ultrasound measures how far away it is, and sound tells the user.</p>
+              <dl>
+                <div>
+                  <dt data-zh="我負責">My part</dt>
+                  <dd data-zh="穿戴式避障裝置的電路和韌體，以及室內定位的標記、模型和座標換算。">The circuit and firmware of the wearable obstacle sensor, and the markers, model and coordinates behind indoor positioning.</dd>
+                </div>
+                <div>
+                  <dt data-zh="避障">Obstacles</dt>
+                  <dd data-zh="超音波直接量出距離，不用訓練模型。藍牙接不上隊友的 App，我換成內建 &lt;span class=&quot;nobr&quot;&gt;Wi-Fi&lt;/span&gt; 的 ESP8266，兩週後接通。">Ultrasound measures distance directly, with no model to train. Bluetooth would not work with my teammate’s app, so I moved to an ESP8266 with built-in <span class="nobr">Wi-Fi</span>. It worked two weeks later.</dd>
+                </div>
+                <div>
+                  <dt data-zh="定位">Position</dt>
+                  <dd data-zh="教室裡貼了 29 種標記。手機拍到後，YOLOv8n 認出是哪一種，再查表換成座標。標記形狀簡單，所以用最小的模型，權重只有 6 MB。">We placed 29 markers around a classroom. YOLOv8n reads the one in the photo and a table gives its coordinates. The shapes are simple, so I used the smallest model, at 6 MB.</dd>
+                </div>
+                <div>
+                  <dt data-zh="今天重做">Today</dt>
+                  <dd data-zh="重測後發現，標記轉 30 度，模型就只認得 29 種裡的 5 種。下一版換成 AprilTag，不用訓練，在模擬裡從任何方向都讀得到。">A retest showed that once markers turn by 30 degrees, the model reads only 5 of 29. The next version uses AprilTag, which needs no training and read from every direction in simulation.</dd>
+                </div>
+              </dl>
+              <div class="feature-links">
+                <a class="text-link" href="wisdom-vision.html" data-zh="看完整的技術選型 →">Why each part was chosen →</a>
+                <a class="text-link" href="https://github.com/cdexswzaq0110/Arduino_obstacle_avoidance" target="_blank" rel="noreferrer" data-zh="避障韌體 ↗">Firmware ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <div class="work-more">
+            <ul>
+              <li id="project-indoor-positioning" tabindex="-1" data-project data-title="Indoor positioning rebuild" data-title-zh="室內定位重做版" data-kind="AI-assisted" data-kind-zh="AI 協作" data-href="https://github.com/cdexswzaq0110/Indoor-Positioning-System">
+                <a href="https://github.com/cdexswzaq0110/Indoor-Positioning-System" target="_blank" rel="noreferrer" data-zh="室內定位重做版">Indoor positioning rebuild</a>
+                <span data-zh="用 FastAPI、YOLO11n 和 WebSocket 把位置即時送到地圖（2026，AI 協作）">FastAPI, YOLO11n and WebSocket send each position to a live map (2026, AI-assisted)</span>
+              </li>
+              <li id="project-machine-learning-labs" tabindex="-1" data-project data-title="Machine Learning Labs" data-title-zh="Machine Learning Labs" data-kind="Coursework" data-kind-zh="課程練習" data-href="https://github.com/cdexswzaq0110/machine-learning-labs">
+                <a href="https://github.com/cdexswzaq0110/machine-learning-labs" target="_blank" rel="noreferrer">Machine Learning Labs</a>
+                <span data-zh="課程練習：分類器比較、特徵選擇、PCA、LDA、AdaBoost、影評情感分析，用 scikit-learn">Coursework in scikit-learn: classifiers, feature selection, PCA, LDA, AdaBoost and movie-review sentiment</span>
+              </li>
+              <li id="project-deep-learning-labs" tabindex="-1" data-project data-title="Deep Learning Labs" data-title-zh="Deep Learning Labs" data-kind="Coursework" data-kind-zh="課程練習" data-href="https://github.com/cdexswzaq0110/deep-learning-labs">
+                <a href="https://github.com/cdexswzaq0110/deep-learning-labs" target="_blank" rel="noreferrer">Deep Learning Labs</a>
+                <span data-zh="課程練習：預測房價，比較模型大小、L2 和 dropout，用 Keras">Coursework in Keras: house price models comparing network size, L2 and dropout</span>
+              </li>
+              <li id="project-agora" tabindex="-1" data-project data-title="Agora" data-title-zh="Agora" data-kind="AI-assisted" data-kind-zh="AI 協作" data-href="https://github.com/cdexswzaq0110/Agora">
+                <a href="https://github.com/cdexswzaq0110/Agora" target="_blank" rel="noreferrer">Agora</a>
+                <span data-zh="給 AI 寫程式工具用的程式碼審查流程（AI 協作）">A code review workflow for AI coding tools (AI-assisted)</span>
+              </li>
+            </ul>
+            <a class="text-link" href="https://github.com/cdexswzaq0110?tab=repositories" target="_blank" rel="noreferrer" data-zh="全部 GitHub repo ↗">All repositories ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section about-section" id="about" aria-labelledby="about-title">
+        <div class="container">
+          <div class="section-heading section-heading-light">
+            <h2 id="about-title" data-zh="關於我">About me</h2>
+            <span aria-hidden="true"></span>
+          </div>
+          <div class="about-grid">
+            <div class="about-identity">
+              <img class="about-photo" src="assets/huang-hua-yu-terryh.jpg" width="720" height="900"
+                alt="Portrait of TerryH Huang (黃樺裕)" decoding="async" fetchpriority="low" />
+              <p class="about-statement">
+                <span class="about-line">TerryH Huang</span>
+                <span class="about-line" lang="zh-Hant">黃樺裕</span>
+                <span class="about-line" data-zh="台灣・台北">Taipei, Taiwan</span>
+              </p>
+            </div>
+            <div class="about-copy">
+              <p data-zh="我是黃樺裕（Terry），住在台北的機器學習工程師。">
+                I’m Terry Huang, a machine learning engineer based in Taipei.
+              </p>
+              <p data-zh="大學在淡江念資訊管理，2025 年畢業。畢業專題做了&lt;a href=&quot;wisdom-vision.html&quot;&gt;避障裝置和室內定位&lt;/a&gt;，幫視障者在室內走動。">
+                I studied Information Management at Tamkang University and graduated in 2025. For my capstone I built an <a href="wisdom-vision.html">obstacle sensor and indoor positioning</a> for visually impaired people.
+              </p>
+              <p data-zh="2026 年 3 月到 8 月，我上完資策會的 Python AI 應用工程師就業養成班，共 522 小時，學了機器學習、深度學習、OpenCV、MySQL、Flask、Docker 和 MLOps。">
+                From March to August 2026 I completed a 522-hour Python AI application engineer programme at the Institute for Information Industry (III), covering machine learning, deep learning, OpenCV, MySQL, Flask, Docker and MLOps.
+              </p>
+            </div>
           </div>
 
-          <div class="filter-bar" role="group" aria-label="Filter projects by focus">
-              <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">All work <sup>06</sup></button>
-              <button type="button" class="filter-chip" data-filter="ml" aria-pressed="false">Machine Learning <sup>04</sup></button>
-              <button type="button" class="filter-chip" data-filter="algorithms" aria-pressed="false">Algorithms <sup>02</sup></button>
-              <button type="button" class="filter-chip" data-filter="pipelines" aria-pressed="false">Pipelines <sup>02</sup></button>
+          <div class="skill-grid" role="group" aria-label="Skills">
+            <div class="skill-column">
+              <h3 data-zh="機器學習">Machine learning</h3>
+              <ul>
+                <li>scikit-learn, XGBoost</li>
+                <li>PyTorch, TensorFlow/Keras</li>
+                <li>YOLOv8, OpenCV</li>
+                <li>pandas, NumPy, MLflow</li>
+              </ul>
             </div>
-          <div class="project-grid" data-project-grid>
-            <article class="project-card" id="project-house-prices" tabindex="-1" data-tags="ml pipelines">
-              <a href="https://github.com/cdexswzaq0110/House-Prices-Advanced-Regression-Techniques" target="_blank" rel="noreferrer"
-                data-cursor-label="View" aria-label="Open House Prices on GitHub">
-                <div class="project-visual" data-tilt>
-                  <img src="assets/house-prices.webp" width="1448" height="1086" loading="lazy" decoding="async"
-                    alt="Architectural model houses representing a house price regression project" />
-                </div>
-                <div class="project-body">
-                  <div>
-                    <p class="project-index">01 / Regression</p>
-                    <h3>House Prices</h3>
-                  </div>
-                  <span class="project-arrow" aria-hidden="true">↗</span>
-                </div>
-                <p class="project-description" data-zh="用 79 個欄位預測房價。前處理在每一折內計算，以重複交叉驗證選模型，再混合 Lasso、XGBoost 和 Huber GBR。">
-                  House price regression from 79 variables, with fold-local preprocessing, repeated cross-validation and a Lasso, XGBoost and Huber GBR blend.
-                </p>
-                <ul class="tag-list" aria-label="Technologies">
-                  <li>Python</li>
-                  <li>XGBoost</li>
-                  <li>MLflow</li>
-                </ul>
-                <p class="project-source"><span>House-Prices-Advanced-Regression-Techniques</span><span>GitHub ↗</span></p>
-              </a>
-            </article>
-
-            <article class="project-card" id="project-machine-learning-labs" tabindex="-1" data-tags="ml algorithms">
-              <a href="https://github.com/cdexswzaq0110/machine-learning-labs" target="_blank" rel="noreferrer"
-                data-cursor-label="View" aria-label="Open Machine Learning Labs on GitHub">
-                <div class="project-visual" data-tilt>
-                  <img src="assets/covers/machine-learning-labs.webp" width="1448" height="1086" loading="lazy" decoding="async"
-                    alt="Decision regions of six classifiers trained on the same iris petal measurements" />
-                </div>
-                <div class="project-body">
-                  <div>
-                    <p class="project-index">02 / Classification</p>
-                    <h3>Machine Learning Labs</h3>
-                  </div>
-                  <span class="project-arrow" aria-hidden="true">↗</span>
-                </div>
-                <p class="project-description" data-zh="六個 scikit-learn 練習：分類器比較、特徵選擇、PCA 與 LDA、學習曲線、AdaBoost 調參，以及影評情感分類。">
-                  Six scikit-learn exercises on classifiers, feature selection, PCA and LDA, learning curves, AdaBoost tuning and movie-review sentiment.
-                </p>
-                <ul class="tag-list" aria-label="Technologies">
-                  <li>Python</li>
-                  <li>scikit-learn</li>
-                  <li>NumPy</li>
-                </ul>
-                <p class="project-source"><span>machine-learning-labs</span><span>GitHub ↗</span></p>
-              </a>
-            </article>
-
-            <article class="project-card" id="project-deep-learning-labs" tabindex="-1" data-tags="ml">
-              <a href="https://github.com/cdexswzaq0110/deep-learning-labs" target="_blank" rel="noreferrer"
-                data-cursor-label="View" aria-label="Open Deep Learning Labs on GitHub">
-                <div class="project-visual" data-tilt>
-                  <img src="assets/covers/deep-learning-labs.webp" width="1448" height="1086" loading="lazy" decoding="async"
-                    alt="Training and validation error of four house-price networks, showing the widest gap for the baseline" />
-                </div>
-                <div class="project-body">
-                  <div>
-                    <p class="project-index">03 / Deep learning</p>
-                    <h3>Deep Learning Labs</h3>
-                  </div>
-                  <span class="project-arrow" aria-hidden="true">↗</span>
-                </div>
-                <p class="project-description" data-zh="用 Keras 訓練四種網路預測房價，比較縮小模型、L2 和 Dropout 對過擬合的影響。">
-                  Four Keras networks for house prices, comparing how a smaller model, L2 and dropout affect overfitting.
-                </p>
-                <ul class="tag-list" aria-label="Technologies">
-                  <li>TensorFlow</li>
-                  <li>Keras</li>
-                  <li>Regularisation</li>
-                </ul>
-                <p class="project-source"><span>deep-learning-labs</span><span>GitHub ↗</span></p>
-              </a>
-            </article>
-
-            <article class="project-card" id="project-algorithms" tabindex="-1" data-tags="algorithms">
-              <a href="https://github.com/cdexswzaq0110/Data-Structures-Algorithms" target="_blank" rel="noreferrer"
-                data-cursor-label="View" aria-label="Open Data Structures &amp; Algorithms on GitHub">
-                <div class="project-visual" data-tilt>
-                  <img src="assets/algorithms.webp" width="1448" height="1086" loading="lazy" decoding="async"
-                    alt="Tactile geometric structure representing data structures and algorithms" />
-                </div>
-                <div class="project-body">
-                  <div>
-                    <p class="project-index">04 / Computer science</p>
-                    <h3>Data Structures &amp; Algorithms</h3>
-                  </div>
-                  <span class="project-arrow" aria-hidden="true">↗</span>
-                </div>
-                <p class="project-description" data-zh="用 C++17 實作排序、樹、圖、最短路徑、動態規劃和字串比對，每個主題都能單獨編譯。">
-                  C++17 implementations of sorting, trees, graphs, shortest paths, dynamic programming and string matching.
-                </p>
-                <ul class="tag-list" aria-label="Technologies">
-                  <li>C++17</li>
-                  <li>Algorithms</li>
-                  <li>Problem Solving</li>
-                </ul>
-                <p class="project-source"><span>Data-Structures-Algorithms</span><span>GitHub ↗</span></p>
-              </a>
-            </article>
-
-            <article class="project-card" id="project-titanic" tabindex="-1" data-tags="ml pipelines">
-              <a href="https://github.com/cdexswzaq0110/Titanic-ML-Control-Tower" target="_blank" rel="noreferrer"
-                data-cursor-label="View" aria-label="Open Titanic ML Control Tower on GitHub">
-                <div class="project-visual" data-tilt>
-                  <img src="assets/titanic-control-tower.webp" width="1448" height="1086" loading="lazy" decoding="async"
-                    alt="Ship model and control panels representing the Titanic classification project" />
-                </div>
-                <div class="project-body">
-                  <div>
-                    <p class="project-index">05 / Model serving</p>
-                    <h3>Titanic ML Control Tower</h3>
-                  </div>
-                  <span class="project-arrow" aria-hidden="true">↗</span>
-                </div>
-                <p class="project-description" data-zh="在網頁上訓練並比較五種分類器，用 GridSearchCV 調參，管理模型版本，再透過 API 預測。">
-                  Train and compare five classifiers in the browser, tune them with GridSearchCV, manage versions and predict through an API.
-                </p>
-                <ul class="tag-list" aria-label="Technologies">
-                  <li>Flask</li>
-                  <li>scikit-learn</li>
-                  <li>REST API</li>
-                </ul>
-                <p class="project-source"><span>Titanic-ML-Control-Tower</span><span>GitHub ↗</span></p>
-              </a>
-            </article>
-
-            <article class="project-card" id="project-more-projects" tabindex="-1" data-tags="archive">
-              <a
-                href="https://github.com/cdexswzaq0110?tab=repositories"
-                target="_blank"
-                rel="noreferrer"
-                data-cursor-label="Browse"
-                aria-label="Browse all repositories on GitHub"
-              >
-                <div class="project-visual visual-archive" data-tilt>
-                  <img
-                    src="assets/project-archive.webp"
-                    width="1448"
-                    height="1086"
-                    loading="lazy"
-                    alt="Curated collection of modular objects representing an engineering project archive"
-                  />
-                </div>
-                <div class="project-body">
-                  <div>
-                    <p class="project-index">06 / Repository archive</p>
-                    <h3>More Projects</h3>
-                  </div>
-                  <span class="project-arrow" aria-hidden="true">↗</span>
-                </div>
-                <p class="project-description" data-zh="前往 GitHub 瀏覽課程筆記、電腦視覺、資料分析、開發工具和其他專案。">
-                  Browse the complete repository archive, including course notes, computer vision,
-                  data analysis, developer tools and other projects.
-                </p>
-                <ul class="tag-list" aria-label="Categories">
-                  <li>Repositories</li>
-                  <li>Learning</li>
-                  <li>Experiments</li>
-                </ul>
-                <p class="project-source"><span>All repositories</span><span>GitHub ↗</span></p>
-              </a>
-            </article>
+            <div class="skill-column">
+              <h3 data-zh="數學與統計">Mathematics</h3>
+              <ul>
+                <li data-zh="線性代數">Linear algebra</li>
+                <li data-zh="統計學">Statistics</li>
+                <li data-zh="微積分">Calculus</li>
+              </ul>
+            </div>
+            <div class="skill-column">
+              <h3 data-zh="程式與部署">Code and deployment</h3>
+              <ul>
+                <li>Python, C++, SQL</li>
+                <li>FastAPI, Flask, MySQL</li>
+                <li>Docker, Linux, Git</li>
+                <li>Arduino, ESP8266</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -579,7 +403,7 @@
           </div>
           <div class="section-intro">
             <p data-split="words" data-zh="五個互動實驗。試著加一個資料點，或改變學習率。">Five ideas to explore by adding a data point or changing the learning rate.</p>
-            <p class="section-count">No libraries · <span data-lab-fps>60</span> fps</p>
+            <p class="section-count"><span data-zh="AI 協作">AI-assisted</span> · <span data-lab-fps>60</span> fps</p>
           </div>
 
           <div class="lab-grid">
@@ -722,132 +546,6 @@
         </div>
       </section>
 
-      <!-- notes:begin -->
-      <section class="section journal" id="notes" aria-labelledby="notes-title">
-        <div class="container">
-          <div class="section-heading">
-            <h2 id="notes-title" data-zh="AI 工程筆記">AI engineering notes</h2>
-            <span aria-hidden="true"></span>
-          </div>
-          <div class="journal-grid">
-          <section id="articles">
-          <h2><a href="notes.html#articles" data-zh="AI 技術文章 →">AI articles →</a></h2>
-          <article class="story" lang="zh-Hant" id="2026-12-20-software-winter">
-          <time datetime="2026-12-20">2026-12-20</time>
-          <h3><a href="notes/2026-12-20-software-winter.html">硬體狂熱、軟體寒冬：AI 時代還會有下一波軟體爆發潮嗎？ <span aria-hidden="true">↗</span></a></h3>
-          <p>今年看著雲端大廠一座接一座蓋資料中心，我一直在想，等這些算力真的用起來，軟體業會不會也迎來下一波爆發？</p>
-          </article>
-          </section>
-          <section id="daily">
-          <h2><a href="notes.html#daily" data-zh="每日情報 →">Daily intelligence →</a></h2>
-          <section class="digest" lang="zh-Hant"><time datetime="2026-12-12">2026-12-12</time>
-          <a class="source" href="https://github.com/NVIDIA/SkillSpector" rel="noreferrer"><span>NVIDIA SkillSpector · 檢查 AI Skill 的工具權限與風險</span><span aria-hidden="true">↗</span></a>
-          <a class="source" href="https://github.com/tigerless-labs/agent-memory" rel="noreferrer"><span>Agent Memory · 用 Markdown 保存跨代理的專案記憶</span><span aria-hidden="true">↗</span></a></section>
-          </section>
-          </div>
-        </div>
-      </section>
-      <!-- notes:end -->
-
-      <section class="section about-section" id="about" aria-labelledby="about-title">
-        <div class="about-spotlight" data-spotlight aria-hidden="true"></div>
-        <div class="container">
-          <div class="section-heading section-heading-light">
-            <h2 id="about-title" data-zh="關於我">About me</h2>
-            <span aria-hidden="true"></span>
-          </div>
-          <div class="about-grid">
-            <div class="about-identity">
-              <img class="about-photo" src="assets/huang-hua-yu-terryh.jpg" width="720" height="900"
-                alt="Portrait of TerryH Huang (黃樺裕)" decoding="async" fetchpriority="low" />
-              <p class="about-statement">
-                <span class="about-line">TerryH Huang</span>
-                <span class="about-line" lang="zh-Hant">黃樺裕</span>
-                <span class="about-line" data-zh="台灣・台北">Taipei, Taiwan</span>
-              </p>
-            </div>
-            <div class="about-copy">
-              <p data-zh="我是黃樺裕（Terry），住在台北，正在找機器學習或演算法工程師的工作。我用 Python 訓練和驗證模型，用 C++ 練演算法。">
-                I’m Terry Huang, based in Taipei and looking for a machine learning or algorithm engineering role. I train and validate models in Python and practise algorithms in C++.
-              </p>
-              <p data-zh="我在淡江大學念資訊管理，GPA 3.95，排名前 1%。畢業專題是給視障者用的穿戴式導航輔具，用 YOLO 辨識影像，再搭配超音波測距，拿到系上專題競賽第二名。">
-                I studied Information Management at Tamkang University, graduating with a 3.95 GPA in the top 1%. Our capstone was a wearable navigation aid for people with visual impairments, combining YOLO with ultrasonic ranging. It placed second in the department’s project competition.
-              </p>
-              <p data-zh="學機器學習時，我用 scikit-learn 比較過六種分類器，也用 Keras 比較不同方法對過擬合的影響。後來做 Kaggle 的 House Prices，才真正體會到交叉驗證分數變好，不代表排行榜分數會跟著變好。">
-                While learning machine learning I compared six classifiers in scikit-learn and tested ways to reduce overfitting in Keras. Kaggle’s House Prices then showed me that a better cross-validation score does not always carry over to the leaderboard.
-              </p>
-              <p data-zh="接下來我想把機率統計和深度學習的基礎補得更扎實，並在工作上參與真實資料的模型。">
-                Next, I want to strengthen my statistics and deep learning, and work on models that use real-world data.
-              </p>
-            </div>
-          </div>
-
-          <div class="skill-grid" aria-label="Areas of focus">
-            <div class="skill-column">
-              <p class="skill-number">01</p>
-              <h3>Machine Learning</h3>
-              <ul>
-                <li>Data preprocessing</li>
-                <li>Feature engineering</li>
-                <li>Model validation</li>
-                <li>Ensemble methods</li>
-              </ul>
-            </div>
-            <div class="skill-column">
-              <p class="skill-number">02</p>
-              <h3>Computer Science</h3>
-              <ul>
-                <li>Data structures</li>
-                <li>Algorithms</li>
-                <li>Operating systems</li>
-                <li>Problem solving</li>
-              </ul>
-            </div>
-            <div class="skill-column">
-              <p class="skill-number">03</p>
-              <h3>Engineering</h3>
-              <ul>
-                <li>Python &amp; C++</li>
-                <li>Git &amp; Linux</li>
-                <li>Docker basics</li>
-                <li>MLflow &amp; REST APIs</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="faq" aria-labelledby="faq-title">
-        <div class="container">
-          <div class="section-heading">
-            <h2 id="faq-title" data-zh="關於作品與求職">Questions about my work</h2>
-            <span aria-hidden="true"></span>
-          </div>
-          <div class="about-grid">
-            <article>
-              <h3 data-zh="哪個專案最能看出你怎麼做模型？">Which project shows how you build models?</h3>
-              <p class="project-description" data-zh="先看 House Prices。README 列出每一次執行的交叉驗證分數和 Kaggle 分數，也寫了哪些方法試過之後沒有採用。">Start with House Prices. The README lists the cross-validation and Kaggle score of each run, and the methods I tried and dropped.</p>
-              <a class="text-link" href="https://github.com/cdexswzaq0110/House-Prices-Advanced-Regression-Techniques" data-zh="看專案 ↗">Open the project ↗</a>
-            </article>
-            <article>
-              <h3 data-zh="你怎麼判斷模型有沒有過擬合？">How do you tell whether a model is overfitting?</h3>
-              <p class="project-description" data-zh="我會一起看訓練誤差和驗證誤差。我的基本版房價網路，訓練 MAE 是 0.123，驗證卻是 0.211。加上 L2 之後，差距縮小到 0.160 和 0.182。">I compare training and validation error. My baseline house-price network reached a training MAE of 0.123 but 0.211 on validation. With L2 the two were 0.160 and 0.182.</p>
-              <a class="text-link" href="#case-overfitting" data-zh="看這個案例 ↑">See the case ↑</a>
-            </article>
-            <article>
-              <h3 data-zh="你用什麼語言練演算法？">Which language do you use for algorithms?</h3>
-              <p class="project-description" data-zh="C++17。排序、樹、圖、最短路徑、動態規劃和字串比對，每個主題都有獨立的檔案，可以單獨編譯執行。">C++17. Sorting, trees, graphs, shortest paths, dynamic programming and string matching each have standalone files you can compile and run.</p>
-              <a class="text-link" href="https://github.com/cdexswzaq0110/Data-Structures-Algorithms" data-zh="查看原始碼 ↗">See the source ↗</a>
-            </article>
-            <article>
-              <h3 data-zh="目前想找什麼樣的工作？">What kind of work are you looking for?</h3>
-              <p class="project-description" data-zh="我在找台北的機器學習工程師或演算法工程師職缺，希望參與模型訓練、驗證和實際應用。">I’m looking for a machine learning or algorithm engineering role in Taipei, working on training, validating and applying models.</p>
-              <a class="text-link" href="resume.html" data-zh="查看履歷 ↗">View my résumé ↗</a>
-            </article>
-          </div>
-        </div>
-      </section>
-
       <section class="contact-section" id="contact" aria-labelledby="contact-title">
         <div class="container contact-grid">
           <div>
@@ -857,8 +555,6 @@
               <i aria-hidden="true"></i>
               <span data-zh="台北">Taipei</span>
               <time data-taipei-time>--:--</time>
-              <span aria-hidden="true">·</span>
-              <span data-zh="目前在練 C++ 演算法和深度學習">Practising C++ algorithms and deep learning</span>
             </p>
           </div>
           <div class="contact-actions">
@@ -874,7 +570,7 @@
             <p class="visually-hidden" role="status" data-copy-status></p>
             <a
               class="text-link"
-              href="https://www.linkedin.com/in/huayu-huang/"
+              href="https://www.linkedin.com/in/%E6%A8%BA%E8%A3%95-%E9%BB%83-terryh/"
               target="_blank"
               rel="noreferrer"
               data-scramble
@@ -890,7 +586,7 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <p>TerryH Huang</p>
-        <p data-zh="機器學習／演算法工程師">Machine Learning Engineer</p>
+        <p data-zh="機器學習工程師">Machine Learning Engineer</p>
         <a href="#top" class="to-top" data-magnetic>
           <span data-zh="回到頂端 ↑">Back to top ↑</span>
           <svg class="to-top-ring" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
@@ -915,11 +611,10 @@
       >
         <div class="nav-sheet-handle" aria-hidden="true"></div>
         <nav class="nav-sheet-links" aria-label="Site navigation">
-          <a href="#work">Work<b aria-hidden="true">01</b></a>
-          <a href="resume.html">Resume<b aria-hidden="true">02</b></a>
-          <a href="links.html">Links<b aria-hidden="true">03</b></a>
-          <a href="notes.html">AI Notes<b aria-hidden="true">04</b></a>
-          <a href="#about"><span data-zh="關於我">About</span><b aria-hidden="true">05</b></a>
+          <a href="#work"><span data-zh="作品">Work</span><b aria-hidden="true">01</b></a>
+          <a href="#about"><span data-zh="關於我">About</span><b aria-hidden="true">02</b></a>
+          <a href="resume.html"><span data-zh="履歷">Resume</span><b aria-hidden="true">03</b></a>
+          <a href="links.html"><span data-zh="連結">Links</span><b aria-hidden="true">04</b></a>
           <a href="https://github.com/cdexswzaq0110" target="_blank" rel="noreferrer">GitHub<b aria-hidden="true">↗</b></a>
           <a href="mailto:cdexswzaq0110@gmail.com">Email<b aria-hidden="true">→</b></a>
         </nav>

@@ -117,17 +117,15 @@ function preview({ id, date, title, href, summary, lang }) {
 </article>`;
 }
 
-function columns(home) {
-  const articleHeading = home ? '<a href="notes.html#articles" data-zh="AI 技術文章 →">AI articles →</a>' : 'AI articles';
-  const dailyHeading = home ? '<a href="notes.html#daily" data-zh="每日情報 →">Daily intelligence →</a>' : 'Daily intelligence';
+function columns() {
   return `<div class="journal-grid">
 <section id="articles">
-<h2>${articleHeading}</h2>
-${(home ? articles.slice(0, 1) : articles).map(preview).join("\n")}
+<h2>AI articles</h2>
+${articles.map(preview).join("\n")}
 </section>
 <section id="daily">
-<h2>${dailyHeading}</h2>
-${(home ? daily.slice(0, 1) : daily).join("\n")}
+<h2>Daily intelligence</h2>
+${daily.join("\n")}
 </section>
 </div>`;
 }
@@ -166,7 +164,7 @@ function page(article) {
 ${article.body}
 </article>` : `<h1>AI engineering notes<span>.</span></h1>
 <p>${byline} writes about LLM agents, testing and the software industry, with daily intelligence picked with Agora. Some articles and the daily digest are in Traditional Chinese.</p>
-${columns(false)}`;
+${columns()}`;
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -199,22 +197,12 @@ function insert(file, body) {
   const source = read(file);
   const region = /<!-- notes:begin -->[\s\S]*?<!-- notes:end -->/g;
   if (source.match(region)?.length !== 1) throw Error("Check notes markers in " + file);
-  return source.replace(region, () => "<!-- notes:begin -->\n" + body + "\n" + (file.endsWith(".xml") ? "  " : "      ") + "<!-- notes:end -->");
+  return source.replace(region, () => "<!-- notes:begin -->\n" + body + "\n  <!-- notes:end -->");
 }
 
-const home = `      <section class="section journal" id="notes" aria-labelledby="notes-title">
-        <div class="container">
-          <div class="section-heading">
-            <h2 id="notes-title" data-zh="AI 工程筆記">AI engineering notes</h2>
-            <span aria-hidden="true"></span>
-          </div>
-${columns(true).replace(/^/gm, "          ")}
-        </div>
-      </section>`;
 const urls = [{ href: "notes.html", date: articles[0]?.date }, ...articles].map(({ href, date }) =>
   `  <url><loc>${base}${href}</loc>${date ? `<lastmod>${date}</lastmod>` : ""}</url>`).join("\n");
 const outputs = new Map([
-  ["../index.html", insert("../index.html", home)],
   ["../sitemap.xml", insert("../sitemap.xml", urls)],
   ["../notes.html", page()],
   ...articles.map(article => [article.id + ".html", page(article)]),

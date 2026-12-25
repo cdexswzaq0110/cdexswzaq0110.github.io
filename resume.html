@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="TerryH Huang (黃樺裕) shares his résumé, machine learning projects, validation results and technical skills. Read the model cases or download the PDF." />
+    <meta name="description" content="Résumé of TerryH Huang (黃樺裕), machine learning engineer in Taipei. Capstone with technical choices, skills, experience and PDF." />
     <meta name="author" content="黃樺裕 Huang Hua Yu (TerryH)" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#111111" />
@@ -16,13 +16,13 @@
     <meta property="og:title" content="Machine Learning Engineer Résumé | 黃樺裕 (TerryH Huang)" />
     <meta
       property="og:description"
-      content="TerryH Huang (黃樺裕) shares his résumé, machine learning projects, validation results and technical skills. Read the model cases or download the PDF."
+      content="Résumé of TerryH Huang (黃樺裕), machine learning engineer in Taipei. Capstone with technical choices, skills, experience and PDF."
     />
-    <meta property="og:image" content="https://cdexswzaq0110.github.io/assets/house-prices.webp" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content="https://cdexswzaq0110.github.io/assets/huang-hua-yu-terryh.jpg" />
+    <meta name="twitter:card" content="summary" />
 
-    <link rel="stylesheet" href="styles.css?v=38" />
-    <script src="script.js?v=37" defer></script>
+    <link rel="stylesheet" href="styles.css?v=40" />
+    <script src="script.js?v=39" defer></script>
     <script>
       /* Apply the remembered motion choice before first paint. */
       (function () {
@@ -53,7 +53,7 @@
           "url": "https://cdexswzaq0110.github.io/",
           "sameAs": [
             "https://github.com/cdexswzaq0110",
-            "https://www.linkedin.com/in/huayu-huang/"
+            "https://www.linkedin.com/in/%E6%A8%BA%E8%A3%95-%E9%BB%83-terryh/"
           ]
         }
       }
@@ -103,12 +103,11 @@
       <section class="page-hero">
         <div class="container page-hero-grid">
           <div>
-            <p class="eyebrow" data-zh="專業簡介">Professional profile</p>
+            <p class="eyebrow" data-zh="機器學習工程師">Machine Learning Engineer</p>
             <h1 data-split="words" data-zh="履歷">Resume</h1>
           </div>
-          <p class="page-lead" data-zh="黃樺裕（TerryH Huang）正在尋找機器學習或演算法工程師職缺。專案涵蓋迴歸、分類、模型驗證和 C++ 演算法。">
-            I’m TerryH Huang (黃樺裕), seeking machine learning and algorithm engineering roles. My projects cover regression,
-            classification, model validation and algorithms in C++.
+          <p class="page-lead" data-zh="黃樺裕，機器學習工程師。用 Python 訓練電腦視覺模型，用 C++ 寫感測器韌體。">
+            TerryH Huang (黃樺裕), machine learning engineer. Trains computer vision models in Python and writes sensor firmware in C++.
           </p>
         </div>
       </section>
@@ -119,10 +118,10 @@
             <h2 id="resume-pdf-title" data-zh="完整履歷">Full résumé</h2>
             <div class="resume-pdf-actions">
               <a class="button" href="assets/Huang_Hua_Yu_Resume.pdf" target="_blank" rel="noreferrer" data-magnetic>
-                Open fullscreen <span aria-hidden="true">↗</span>
+                <span data-zh="全螢幕開啟">Open fullscreen</span>&nbsp;<span aria-hidden="true">↗</span>
               </a>
               <a class="button button-secondary" href="assets/Huang_Hua_Yu_Resume.pdf" download data-magnetic>
-                Download PDF <span aria-hidden="true">↓</span>
+                <span data-zh="下載 PDF">Download PDF</span>&nbsp;<span aria-hidden="true">↓</span>
               </a>
             </div>
           </div>
@@ -150,23 +149,37 @@
         <div class="container document-grid">
           <aside class="document-meta">
             <p>TerryH Huang</p>
-            <a href="notes.html" data-zh="AI 技術文章與每日情報">AI articles and daily intelligence</a>
             <a href="mailto:cdexswzaq0110@gmail.com">cdexswzaq0110@gmail.com</a>
             <a href="https://github.com/cdexswzaq0110" target="_blank" rel="noreferrer">GitHub ↗</a>
-            <a href="https://www.linkedin.com/in/huayu-huang/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a href="https://www.linkedin.com/in/%E6%A8%BA%E8%A3%95-%E9%BB%83-terryh/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
           </aside>
 
           <div class="document-content">
             <section class="resume-block" aria-labelledby="profile-title">
               <h2 id="profile-title" data-zh="簡介">Profile</h2>
+              <p data-zh="我是在台北的機器學習工程師，主要做電腦視覺。用 Python 訓練和測試模型，用 C++ 寫感測器韌體，再把讀數用 Wi-Fi 傳到手機 App。已役畢。">I’m a machine learning engineer in Taipei, working mainly on computer vision. I train and test models in Python and write sensor firmware in C++ that sends its readings to a phone app over Wi-Fi. My military service is complete.</p>
+            </section>
+
+            <section class="resume-block" aria-labelledby="capstone-title">
+              <h2 id="capstone-title" data-zh="畢業專題">Capstone</h2>
               <div>
-                <p data-zh="我用 Python 訓練和驗證模型，用 C++ 練演算法。我習慣先確認分數怎麼算出來，再判斷模型好不好。以下案例都寫了做法、結果和限制。">I train and validate models in Python and practise algorithms in C++. I check how a score was computed before deciding whether a model is good. Each case below covers the approach, the result and its limits.</p>
-                <div class="case-links">
-                  <a href="index.html#case-house-prices" data-zh="House Prices：交叉驗證與排行榜 →">House Prices: cross-validation and the leaderboard →</a>
-                  <a href="index.html#case-overfitting" data-zh="過擬合：四種網路的比較 →">Overfitting: four networks compared →</a>
-                  <a href="index.html#case-algorithms" data-zh="C++ 演算法：最大相連區域 →">C++ algorithms: largest connected region →</a>
-                </div>
+                <h3 data-zh="智慧視界：視障者的室內導引">Wisdom Vision: indoor guidance for visually impaired people</h3>
+                <p data-zh="六人專題，2024 年。我做避障裝置和室內定位。">A six-person project in 2024. I made the obstacle sensor and the indoor positioning.</p>
+                <ul class="case-list">
+                  <li data-zh="避障：HC-SR04 超音波量距離，蜂鳴器依遠近改變節奏。藍牙接不上隊友的 App，換成 ESP8266 用 Wi-Fi 傳送，兩週後接通。">Obstacles: an HC-SR04 measures distance and a buzzer changes rhythm. Bluetooth would not work with my teammate’s app, so I moved to an ESP8266 over Wi-Fi, which worked two weeks later.</li>
+                  <li data-zh="定位：教室貼 29 種標記，用 825 張影像微調 YOLOv8n 來辨識，再查表換成座標。">Position: 29 markers around a classroom, read by YOLOv8n fine-tuned on 825 images, then matched to coordinates in a table.</li>
+                  <li data-zh="重測：2026 年和 AI 協作重測，發現標記轉 30 度後只認得 5 種，下一版改用 AprilTag。">Retest: in 2026, working with AI, I found the model reads only 5 of 29 markers once they turn by 30 degrees. The next version uses AprilTag.</li>
+                </ul>
+                <a class="text-link" href="wisdom-vision.html" data-zh="看完整的技術選型 →">Why each part was chosen →</a>
               </div>
+            </section>
+
+            <section class="resume-block" aria-labelledby="labs-title">
+              <h2 id="labs-title" data-zh="課程練習">Coursework</h2>
+              <ul class="case-list">
+                <li data-zh="&lt;a href=&quot;https://github.com/cdexswzaq0110/machine-learning-labs&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Machine Learning Labs&lt;/a&gt;：用 scikit-learn 比較分類器，做特徵選擇、PCA、LDA、AdaBoost 和影評情感分析"><a href="https://github.com/cdexswzaq0110/machine-learning-labs" target="_blank" rel="noreferrer">Machine Learning Labs</a>: classifiers, feature selection, PCA, LDA, AdaBoost and movie-review sentiment in scikit-learn</li>
+                <li data-zh="&lt;a href=&quot;https://github.com/cdexswzaq0110/deep-learning-labs&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Deep Learning Labs&lt;/a&gt;：用 Keras 預測房價，比較模型大小、L2 和 dropout"><a href="https://github.com/cdexswzaq0110/deep-learning-labs" target="_blank" rel="noreferrer">Deep Learning Labs</a>: house price models in Keras, comparing network size, L2 and dropout</li>
+              </ul>
             </section>
 
             <section class="resume-block" aria-labelledby="timeline-title">
@@ -180,98 +193,62 @@
                     </li>
                     <li>
                       <time datetime="2023">2023</time>
-                      <h3 data-zh="金盾資訊安全競賽">Golden Shield Cybersecurity Contest</h3>
+                      <h3 data-zh="參加金盾資訊安全競賽">Took part in the Golden Shield Cybersecurity Contest</h3>
                       <p data-zh="同年參加 CYBERSEC 2023 臺灣資安大會。">Also attended CYBERSEC 2023, Taiwan’s cybersecurity conference.</p>
                     </li>
                     <li>
                       <time datetime="2023-06">2023.06</time>
                       <h3 data-zh="富邦銀行徵審助理">Credit review assistant, Fubon Bank</h3>
-                      <p data-zh="2023 年 6 月至 8 月。">June to August 2023.</p>
+                      <p data-zh="2023 年 6 月至 8 月。審查文件、輸入資料，協助審核團隊。">June to August 2023. Reviewed documents, entered data and supported the credit review team.</p>
                     </li>
                     <li>
                       <time datetime="2024">2024</time>
-                      <h3 data-zh="資訊應用服務創新競賽">Information Application Service Innovation Contest</h3>
+                      <h3 data-zh="參加資訊應用服務創新競賽">Took part in the Information Application Service Innovation Contest</h3>
                     </li>
                     <li>
-                      <time datetime="2024-07">2024.07</time>
-                      <h3 data-zh="穿戴式導航裝置：系專題競賽第二名">Wearable navigation device: second place, department capstone competition</h3>
-                      <p data-zh="YOLOv8 影像辨識，結合超音波測距與 ESP8266。">YOLOv8 vision combined with ultrasonic sensing on an ESP8266.</p>
-                    </li>
-                    <li>
-                      <time datetime="2025-02">2025.02</time>
-                      <h3 data-zh="機器學習與深度學習實作">Machine learning and deep learning labs</h3>
-                      <p data-zh="在公開資料集上比較六種分類器；用 TensorFlow／Keras 建 DNN 預測 King County 房價，平均絕對誤差約為平均房價的 13%。">Six classifiers compared on public datasets; a TensorFlow/Keras DNN for King County house prices, with a mean absolute error of about 13% of the average price.</p>
+                      <time datetime="2024-09">2024.09</time>
+                      <h3 data-zh="資管系專題製作競賽第二名">Second place, department project competition</h3>
+                      <p data-zh="六人專題「智慧視界」。我做避障裝置和室內定位。">Wisdom Vision, a six-person capstone. I made the obstacle sensor and the indoor positioning.</p>
                     </li>
                     <li>
                       <time datetime="2025">2025</time>
-                      <h3 data-zh="全國程式設計競賽">National Programming Contest</h3>
+                      <h3 data-zh="參加全國程式設計競賽">Took part in the National Programming Contest</h3>
                     </li>
                     <li>
                       <time datetime="2025-06">2025.06</time>
                       <h3 data-zh="大學畢業">Graduated</h3>
-                      <p data-zh="GPA 3.95／4.00，排名前 1%。">GPA 3.95 / 4.00, top 1%.</p>
-                    </li>
-                    <li>
-                      <time datetime="2026-07">2026.07</time>
-                      <h3>Titanic ML Control Tower</h3>
-                      <p data-zh="比較五種分類器：SVM 準確率最高（81.6%），Extra Trees 的 ROC-AUC 最高（0.849）。">Five classifiers compared: SVM had the best accuracy (81.6%), Extra Trees the best ROC-AUC (0.849).</p>
+                      <p data-zh="GPA 3.95／4.00，系排 3/206。">GPA 3.95 / 4.00, ranked 3rd of 206 in the department.</p>
                     </li>
                     <li>
                       <time datetime="2026-08">2026.08</time>
-                      <h3>House Prices</h3>
-                      <p data-zh="2026 年 8 月 3 日 Kaggle 第 90 名，共 4,023 隊（前 2.24%）；OOF RMSE 0.1058。">Kaggle rank 90 of 4,023 (top 2.24%) on 3 August 2026; out-of-fold RMSE 0.1058.</p>
+                      <h3 data-zh="資策會 Python AI 應用工程師就業養成班結業">Completed the Python AI application engineer programme at III</h3>
+                      <p data-zh="2026 年 3 月至 8 月，共 522 小時：機器學習、深度學習、NLP、OpenCV、MySQL、Flask、Docker、Linux、MLOps。">March to August 2026, 522 hours: machine learning, deep learning, NLP, OpenCV, MySQL, Flask, Docker, Linux and MLOps.</p>
                     </li>
                   </ol>
                 </div>
-                <p class="timeline-note" data-zh="專案日期為該 GitHub 儲存庫建立的月份。">Project dates mark when each repository was created on GitHub.</p>
               </div>
             </section>
 
             <section class="resume-block" aria-labelledby="skills-title">
-              <h2 id="skills-title" data-zh="核心技能">Core skills</h2>
+              <h2 id="skills-title" data-zh="技能">Skills</h2>
               <div class="resume-columns">
                 <div>
-                  <h3>Machine Learning</h3>
-                  <p>Scikit-learn, XGBoost, TensorFlow/Keras, Pandas, NumPy, cross-validation, ensemble methods</p>
+                  <h3 data-zh="機器學習">Machine learning</h3>
+                  <p>scikit-learn, XGBoost, PyTorch, TensorFlow/Keras, YOLOv8, OpenCV, MLflow</p>
                 </div>
                 <div>
-                  <h3>Programming</h3>
-                  <p>Python, C++, data structures, algorithms, problem solving</p>
+                  <h3 data-zh="建模方法">Methods</h3>
+                  <p data-zh="特徵選擇、交叉驗證、GridSearchCV、PCA、LDA、AdaBoost、TF-IDF、L2、Dropout">Feature selection, cross-validation, GridSearchCV, PCA, LDA, AdaBoost, TF-IDF, L2, dropout</p>
                 </div>
                 <div>
-                  <h3>Engineering</h3>
-                  <p>Git, SQL, MLflow, FastAPI, Flask, Docker and Linux basics</p>
+                  <h3 data-zh="程式與資料">Code and data</h3>
+                  <p>Python, C++, SQL, MySQL, pandas, NumPy</p>
+                </div>
+                <div>
+                  <h3 data-zh="部署與硬體">Deployment and hardware</h3>
+                  <p>FastAPI, Flask, Docker, Linux, Git, Arduino / ESP8266</p>
                 </div>
               </div>
-            </section>
-
-            <section class="resume-block" aria-labelledby="projects-title">
-              <h2 id="projects-title" data-zh="精選專案">Selected projects</h2>
-              <div class="resume-projects">
-                <article>
-                  <p>Regression · Ensemble</p>
-                  <h3>House Prices</h3>
-                  <span>Fold-local preprocessing, repeated cross-validation and a three-model blend, tracked with MLflow.</span>
-                </article>
-                <article>
-                  <p>Deep Learning · Keras</p>
-                  <h3>House Price Networks</h3>
-                  <span>Four networks on 21,613 sales, comparing a smaller model, L2 and dropout against overfitting.</span>
-                </article>
-                <article>
-                  <p>Computer Science · C++</p>
-                  <h3>Data Structures &amp; Algorithms</h3>
-                  <span>Sorting, trees, graphs, shortest paths, dynamic programming and string matching.</span>
-                </article>
-              </div>
-            </section>
-
-            <section class="resume-block" aria-labelledby="focus-title">
-              <h2 id="focus-title" data-zh="目前精進的方向">Current development</h2>
-              <p>
-                Statistics, deep learning, model validation, error analysis
-                and C++ algorithms.
-              </p>
             </section>
           </div>
         </div>
@@ -281,7 +258,7 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <p>TerryH Huang</p>
-        <p data-zh="機器學習／演算法工程師">Machine Learning Engineer</p>
+        <p data-zh="機器學習工程師">Machine Learning Engineer</p>
         <a href="index.html" data-magnetic>Home</a>
         <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false">
           <i aria-hidden="true"></i>Motion <span data-motion-state>Off</span>

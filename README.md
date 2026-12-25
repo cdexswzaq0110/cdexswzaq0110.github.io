@@ -2,13 +2,19 @@
 
 Personal portfolio published with GitHub Pages.
 
-## 機器學習／演算法工程師作品集
+## 機器學習工程師個人網站
 
-首頁依序展示 House Prices、Machine Learning Labs、Deep Learning Labs、Data Structures & Algorithms、Titanic ML Control Tower，最後的 More Projects 連到 GitHub 儲存庫清單。地圖只列出前五個專案。封面來源見 [封面紀錄](docs/project-covers.md)。
+首頁依序是職稱、畢業專題「智慧視界」、其他作品與課程練習、關於我與技能、五個互動圖。用 AI 協作的作品和互動圖都有標明。作品的名稱、類別和連結寫在 `index.html` 的 `data-project` 元素，指令選單和終端機都讀同一份。
+
+[智慧視界技術選型](wisdom-vision.html) 說明每個零件和模型為什麼這樣選、2026 年 12 月的重測結果，以及今天會怎麼重做。頁上的分數和角度結果要重跑測試才能改。標記影像來自公開資料集 graph_detection（CC BY 4.0），出處寫在頁尾。
+
+網站不列各科成績，只在履歷的學歷寫 GPA 和系排。技能以首頁和 `resume.html` 為準，改一處就兩處一起改。LinkedIn 只用一個網址，`node tests/portfolio.mjs` 會核對。
+
+第一次來的人依瀏覽器語言顯示中文或英文，按過語言鈕之後記住選擇。HTML 內文是英文，中文放在 `data-zh`。
 
 ## AI 技術文章與每日情報
 
-首頁顯示最新一篇文章和最新一期情報。[AI 工程筆記](notes.html) 依日期倒序收錄歷史文章與情報。每篇文章有獨立網址。網站使用靜態 HTML，無需登入或執行後端。
+[AI 工程筆記](notes.html) 依日期倒序收錄文章與情報，入口在 [連結頁](links.html)，首頁不顯示。每篇文章有獨立網址。網站使用靜態 HTML，無需登入或執行後端。
 
 ### 寫文章
 
@@ -38,15 +44,15 @@ node tests/portfolio.mjs
 python -m http.server 8765 --bind 127.0.0.1
 ```
 
-使用 Node.js 24 驗證。建置會產生 `notes.html`、`notes/*.html`，並更新 `index.html` 和 `sitemap.xml` 的 `notes:begin` 至 `notes:end` 區段。只編輯來源檔，發布時一併納入生成頁。若 `--check` 報告內容過期，重新建置後檢查差異。文章改名或停用時需另行檢查舊網址與頁面，產生器不刪檔。
+使用 Node.js 24 驗證。建置會產生 `notes.html`、`notes/*.html`，並更新 `sitemap.xml` 的 `notes:begin` 至 `notes:end` 區段。只編輯來源檔，發布時一併納入生成頁。若 `--check` 報告內容過期，重新建置後檢查差異。文章改名或停用時需另行檢查舊網址與頁面，產生器不刪檔。
 
-開啟 [本機首頁](http://127.0.0.1:8765/) 核對最新內容。在另一個終端機執行 `node tests/motion.cjs`，需讓 Node 能載入 Playwright 且本機已安裝 Chrome。測試使用現有文章與情報，檢查六張封面、地圖、篩選、動效、手機導覽與文章往返。成功時輸出 `PASS`。連線錯誤時先檢查本機伺服器和 `PORTFOLIO_URL`。測試不會發布網站，也不會驗證外站內容。
+開啟 [本機首頁](http://127.0.0.1:8765/) 核對內容。在另一個終端機執行 `node tests/motion.cjs`，需讓 Node 能載入 Playwright 且本機已安裝 Chrome。測試檢查第一屏、瀏覽器語言、作品區、技術選型頁、指令選單、終端機、動效、手機導覽與文章往返。成功時輸出 `PASS`。連線錯誤時先檢查本機伺服器和 `PORTFOLIO_URL`。測試不會發布網站，也不會驗證外站內容。
 
 ## 搜尋曝光與 AI 引用
 
 首屏沿用並預載咖啡照片 `assets/cappuccino.webp`。「關於我」的小幅個人照片使用 LinkedIn 無框原圖 `assets/huang-hua-yu-terryh.jpg`（720 × 900）。更新時保留原始比例，確認照片可公開且不含位置資訊。同步更新「關於我」圖片、分享預覽、ProfilePage.primaryImageOfPage 及首頁、履歷和連結頁的 Person.image。只使用網站上的固定網址。
 
-主要職稱為 Machine Learning Engineer。修改定位時同步檢查 `llms.txt`、中英文簡介、終端機自介與結構化資料。首頁 FAQ 應與可見英文問答相符。執行 `node tests/portfolio.mjs`，再查看桌機和手機的照片裁切。
+主要職稱為 Machine Learning Engineer（機器學習工程師）。修改定位時同步檢查 `llms.txt`、中英文簡介、終端機自介與結構化資料。執行 `node tests/portfolio.mjs`，再查看桌機和手機的照片裁切。
 
 - **SEO**　首頁、履歷、連結頁與文章共用 `https://cdexswzaq0110.github.io/#person`。首頁的 `ProfilePage.mainEntity` 指向作者。網站地圖只收錄各頁主要網址。用 [Google 個人資料頁指南](https://developers.google.com/search/docs/appearance/structured-data/profile-page) 核對人物標記。
 - **GEO**　案例保留可追查的專案連結、實驗條件與限制。更新數據時同步修改中英文和引用來源。搜尋爬蟲沿用公開讀取設定，參考 [Google 的 AI 搜尋指南](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) 與 [OpenAI 爬蟲說明](https://developers.openai.com/api/docs/bots)。
@@ -90,8 +96,8 @@ Each separates the problem, decision, evidence, and limitation, with direct
 repository sources. The results are project records, not production claims;
 the Agent Kernel default is explicitly a mock-backed demonstration.
 The hero links directly to the cases and the existing résumé PDF. LinkedIn
-uses `https://www.linkedin.com/in/huayu-huang/` across all three pages,
-structured data, the command menu, and the terminal.
+uses one address across all pages, structured data, the command menu, and the
+terminal.
 
 The browser check also covers keyboard expansion, language switching, case
 deep links, Grid/Map, command navigation, and the PDF response.

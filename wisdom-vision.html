@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="How the obstacle sensor and indoor positioning of Wisdom Vision were chosen, tested and would be rebuilt today. A capstone for visually impaired people by 黃樺裕 (TerryH Huang) and five teammates." />
+    <meta name="author" content="黃樺裕 Huang Hua Yu (TerryH)" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#111111" />
+    <title>Wisdom Vision 智慧視界: technical choices | 黃樺裕 (TerryH Huang)</title>
+    <link rel="canonical" href="https://cdexswzaq0110.github.io/wisdom-vision.html" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="TerryH Huang" />
+    <meta property="og:url" content="https://cdexswzaq0110.github.io/wisdom-vision.html" />
+    <meta property="og:title" content="Wisdom Vision 智慧視界: technical choices | 黃樺裕 (TerryH Huang)" />
+    <meta property="og:description" content="How the obstacle sensor and indoor positioning of Wisdom Vision were chosen, tested and would be rebuilt today. A capstone for visually impaired people by 黃樺裕 (TerryH Huang) and five teammates." />
+    <meta property="og:image" content="https://cdexswzaq0110.github.io/assets/capstone-prototype.webp" />
+    <meta property="og:image:alt" content="Breadboard prototype of the obstacle sensor beside a phone showing 3 cm" />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="stylesheet" href="styles.css?v=40" />
+    <script src="script.js?v=39" defer></script>
+    <script>
+      /* Apply the remembered motion choice before first paint. */
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        try {
+          if (window.localStorage.getItem("th-motion") !== "off") root.classList.add("motion-on");
+        } catch (error) {
+          root.classList.add("motion-on");
+        }
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "url": "https://cdexswzaq0110.github.io/wisdom-vision.html",
+        "mainEntityOfPage": "https://cdexswzaq0110.github.io/wisdom-vision.html",
+        "headline": "Wisdom Vision: technical choices",
+        "alternativeHeadline": "智慧視界：技術選型",
+        "description": "How the obstacle sensor and indoor positioning of Wisdom Vision were chosen, tested and would be rebuilt today. A capstone for visually impaired people by 黃樺裕 (TerryH Huang) and five teammates.",
+        "datePublished": "2026-12-25",
+        "image": "https://cdexswzaq0110.github.io/assets/capstone-prototype.webp",
+        "inLanguage": ["en", "zh-Hant"],
+        "isPartOf": { "@id": "https://cdexswzaq0110.github.io/#website" },
+        "author": {
+          "@type": "Person",
+          "@id": "https://cdexswzaq0110.github.io/#person",
+          "name": "黃樺裕",
+          "url": "https://cdexswzaq0110.github.io/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="cursor" data-cursor aria-hidden="true">
+      <span class="cursor-dot"></span>
+      <span class="cursor-ring"><span class="cursor-text"></span></span>
+    </div>
+
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" data-scramble aria-label="TerryH Huang, home">Terry H.</a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html#work" data-scramble data-zh="作品">Work</a>
+          <a href="resume.html" data-scramble data-zh="履歷">Resume</a>
+          <a href="links.html" data-scramble data-zh="連結">Links</a>
+        </nav>
+        <div class="header-end">
+          <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch language / 切換語言">
+            <span class="lang-en">EN</span><i aria-hidden="true"></i><span class="lang-zh">中</span>
+          </button>
+          <a class="header-link" href="https://github.com/cdexswzaq0110" target="_blank" rel="noreferrer" data-magnetic>
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+          <button
+            class="nav-toggle"
+            type="button"
+            data-nav-toggle
+            aria-expanded="false"
+            aria-controls="site-menu"
+          >
+            <span class="nav-toggle-lines" aria-hidden="true"><i></i><i></i></span>
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="page-main">
+      <section class="page-hero">
+        <div class="container page-hero-grid">
+          <div>
+            <p class="eyebrow" data-zh="畢業專題，2024">Capstone, 2024</p>
+            <h1 data-split="words" data-zh="智慧視界">Wisdom Vision</h1>
+          </div>
+          <div>
+            <p class="page-lead" data-zh="幫視障者在室內走動的系統，六人合作。我做避障裝置和室內定位。這頁寫每個技術為什麼這樣選，以及今天會怎麼重做。">A system that helps visually impaired people move around indoors, built by a team of six. I made the obstacle sensor and the indoor positioning. This page covers why each part was chosen and how I would rebuild it today.</p>
+            <nav class="case-nav" aria-label="On this page">
+              <a href="#obstacle" data-zh="避障裝置">Obstacle sensor</a>
+              <a href="#positioning" data-zh="室內定位">Indoor positioning</a>
+              <a href="#results" data-zh="測試結果">Test results</a>
+              <a href="#today" data-zh="今天重做">Today</a>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      <div class="page-section">
+        <div class="container case">
+          <section id="system" aria-labelledby="system-title">
+            <h2 id="system-title" data-zh="系統怎麼運作">How the system works</h2>
+            <p data-zh="使用者帶著手機和避障裝置。手機把照片和語音傳到伺服器，伺服器認出標記、物品和人，再把答案唸給使用者聽。">The user carries a phone and an obstacle sensor. The phone sends photos and speech to a server, which recognises markers, objects and people. The answer is read back aloud.</p>
+            <figure class="flow">
+              <ol>
+                <li class="flow-stage">
+                  <p data-zh="使用者身上">On the user</p>
+                  <div class="flow-node is-mine">
+                    <b data-zh="避障裝置">Obstacle sensor</b>
+                    <span data-zh="超音波、ESP8266、蜂鳴器。距離用 Wi-Fi 傳給 App">Ultrasound, ESP8266 and a buzzer. Sends the distance to the app over Wi-Fi</span>
+                  </div>
+                  <div class="flow-node">
+                    <b data-zh="Android App">Android app</b>
+                    <span data-zh="拍照、收音，播放回答">Takes photos, records questions, plays answers</span>
+                  </div>
+                </li>
+                <li class="flow-link">
+                  <span><i aria-hidden="true">→</i> <span data-zh="照片、語音">photos, speech</span></span>
+                  <span><i aria-hidden="true">←</i> <span data-zh="回答">answers</span></span>
+                </li>
+                <li class="flow-stage">
+                  <p data-zh="伺服器">Server</p>
+                  <div class="flow-node is-mine">
+                    <b data-zh="室內定位">Indoor positioning</b>
+                    <span data-zh="YOLOv8n 認標記，查表換成座標">YOLOv8n reads a marker, a table gives its coordinates</span>
+                  </div>
+                  <div class="flow-node">
+                    <b data-zh="物品與人臉辨識">Objects and faces</b>
+                    <span data-zh="YOLOv8m、OpenCV">YOLOv8m and OpenCV</span>
+                  </div>
+                  <div class="flow-node">
+                    <b data-zh="語音問答">Voice questions</b>
+                    <span data-zh="Gemini">Gemini</span>
+                  </div>
+                </li>
+                <li class="flow-link">
+                  <span><i aria-hidden="true">→</i> <span data-zh="座標">coordinates</span></span>
+                </li>
+                <li class="flow-stage">
+                  <p data-zh="控制中心">Control centre</p>
+                  <div class="flow-node">
+                    <b data-zh="Unity 地圖">Unity map</b>
+                    <span data-zh="顯示使用者在哪裡，接收求助">Shows where the user is and receives calls for help</span>
+                  </div>
+                </li>
+              </ol>
+              <figcaption data-zh="深色是我做的，其他由五位隊友完成。">Dark boxes are my work. Five teammates built the rest.</figcaption>
+            </figure>
+          </section>
+
+          <section id="obstacle" aria-labelledby="obstacle-title">
+            <h2 id="obstacle-title" data-zh="避障裝置">Obstacle sensor</h2>
+            <p data-zh="穿戴在身上的感測器量出前方距離，蜂鳴器用節奏告訴使用者還有多遠。隊友的 App 也用 Wi-Fi 讀到同一個距離。">A sensor worn on the body measures the distance ahead, and a buzzer turns it into a rhythm. My teammate’s app reads the same distance over Wi-Fi.</p>
+            <div class="case-figures">
+              <figure>
+                <img src="assets/capstone-prototype.webp" width="768" height="768" loading="lazy" decoding="async"
+                  alt="Breadboard prototype with an HC-SR04 ultrasonic sensor and an Arduino Uno. A phone beside it shows 3 cm and a ruler lies in the gap." />
+                <figcaption data-zh="第一版原型，2024 年 6 月。手機顯示 3 公分，旁邊放尺核對。">First prototype, June 2024. The phone reads 3 cm and the ruler checks it.</figcaption>
+              </figure>
+              <figure class="beep">
+                <ol>
+                  <li><span data-zh="80 公分內">Under 80 cm</span><i class="beep-on" aria-hidden="true"></i><b data-zh="一直響">Constant</b></li>
+                  <li><span data-zh="80–150 公分">80–150 cm</span><i class="beep-fast" aria-hidden="true"></i><b data-zh="急促">Fast</b></li>
+                  <li><span data-zh="150–180 公分">150–180 cm</span><i class="beep-slow" aria-hidden="true"></i><b data-zh="較慢">Slow</b></li>
+                  <li><span data-zh="更遠">Farther</span><i class="beep-off" aria-hidden="true"></i><b data-zh="不響">Silent</b></li>
+                </ol>
+                <figcaption data-zh="最後版本的蜂鳴節奏，每一條是 3 秒。">Buzzer rhythm in the final version. Each bar is three seconds.</figcaption>
+              </figure>
+            </div>
+            <table class="case-table">
+              <caption class="visually-hidden" data-zh="避障裝置的技術選擇">Choices for the obstacle sensor</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-zh="決定">Decision</th>
+                  <th scope="col" data-zh="選了">Chosen</th>
+                  <th scope="col" data-zh="試過或考慮過">Tried or considered</th>
+                  <th scope="col" data-zh="為什麼">Why</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" data-zh="裝在哪裡">Where it sits</th>
+                  <td><b class="cell-label" data-zh="選了">Chosen</b><span data-zh="穿戴在身上">Worn on the body</span></td>
+                  <td><b class="cell-label" data-zh="試過或考慮過">Tried or considered</b><span data-zh="無人機、導盲杖">Drone, white cane</span></td>
+                  <td><b class="cell-label" data-zh="為什麼">Why</b><span data-zh="需要的無人機型號已經停售。導盲杖太低，相機拍不到人臉和桌上的物品。">The drone we needed was no longer sold. A cane sits too low for a camera to see faces or things on a table.</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="量距離">Measuring distance</th>
+                  <td><b class="cell-label" data-zh="選了">Chosen</b><span data-zh="HC-SR04 超音波">HC-SR04 ultrasonic sensor</span></td>
+                  <td><b class="cell-label" data-zh="試過或考慮過">Tried or considered</b><span data-zh="沒有比較其他感測器">No other sensor was compared</span></td>
+                  <td><b class="cell-label" data-zh="為什麼">Why</b><span data-zh="直接量出距離，不用準備資料，也不用訓練模型，暗處也能用。缺點是超過 1 公尺讀數就不穩。">It measures distance directly, needs no training data and works in the dark. The weakness is that readings get unstable beyond one metre.</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="傳到手機">Reaching the phone</th>
+                  <td><b class="cell-label" data-zh="選了">Chosen</b><span data-zh="Wi-Fi，App 用 HTTP 讀取">Wi-Fi, read by the app over HTTP</span></td>
+                  <td><b class="cell-label" data-zh="試過或考慮過">Tried or considered</b><span data-zh="HC-06 藍牙模組">HC-06 Bluetooth module</span></td>
+                  <td><b class="cell-label" data-zh="為什麼">Why</b><span data-zh="藍牙在我自己寫的測試 App 上收得到距離，但連線不穩，接到隊友的 Android App 也失敗。改用 Wi-Fi 後，兩週就接通。HTTP 網址用瀏覽器就能測，不必等 App 寫好。">Bluetooth reached a test app I wrote, but the link was unstable and failed with my teammate’s Android app. Wi-Fi worked within two weeks. An HTTP address can be tested in a browser before the app is ready.</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="開發板">Board</th>
+                  <td><b class="cell-label" data-zh="選了">Chosen</b><span data-zh="Wemos D1（ESP8266）">Wemos D1 (ESP8266)</span></td>
+                  <td><b class="cell-label" data-zh="試過或考慮過">Tried or considered</b><span data-zh="Arduino Uno 加 ESP-01S">Arduino Uno with an ESP-01S</span></td>
+                  <td><b class="cell-label" data-zh="為什麼">Why</b><span data-zh="ESP-01S 要焊接，還要另外接燒錄器，燒錄經常失敗，記憶體也不夠。Wemos D1 內建 Wi-Fi，接上 USB 就能燒錄。">The ESP-01S needed soldering and a separate programmer, often failed to flash and ran short of memory. The Wemos D1 has Wi-Fi built in and flashes over USB.</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="處理雜訊">Noise</th>
+                  <td><b class="cell-label" data-zh="選了">Chosen</b><span data-zh="丟掉不合理的讀數，再做一階低通濾波">Drop impossible readings, then a first-order low-pass filter</span></td>
+                  <td><b class="cell-label" data-zh="試過或考慮過">Tried or considered</b><span data-zh="沒有比較其他方法">No other method was compared</span></td>
+                  <td><b class="cell-label" data-zh="為什麼">Why</b><span data-zh="只要記住上一個值，小晶片也算得動。回頭檢查，係數設 0.1 會讓新讀數佔 91%，幾乎沒有平滑。今天會改取最近 5 次的中位數。">It stores a single previous value, so a small chip can run it. Looking back, a constant of 0.1 gives the new reading 91% of the weight and barely smooths. Today I would take the median of the last five readings.</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="怎麼提醒">Alert</th>
+                  <td><b class="cell-label" data-zh="選了">Chosen</b><span data-zh="三段蜂鳴節奏">Three buzzer rhythms</span></td>
+                  <td><b class="cell-label" data-zh="試過或考慮過">Tried or considered</b><span data-zh="只在 5–15 公分響（6 月的版本）">Sounding only at 5–15 cm (June version)</span></td>
+                  <td><b class="cell-label" data-zh="為什麼">Why</b><span data-zh="15 公分才響，來不及停下來。最後從 180 公分開始，越近越密，80 公分內一直響。">At 15 cm it is too late to stop. The final version starts at 180 cm, gets denser as you approach and is constant within 80 cm.</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="positioning" aria-labelledby="positioning-title">
+            <h2 id="positioning-title" data-zh="室內定位">Indoor positioning</h2>
+            <p data-zh="GPS 在室內不準，所以我們在教室裡貼標記。手機拍到標記，模型認出是哪一個，程式查表得到座標，再交給語音問答和地圖。">GPS is unreliable indoors, so we placed markers around a classroom. The phone photographs one, the model says which it is, and a table gives its coordinates to the voice assistant and the map.</p>
+            <figure class="marker-map">
+              <svg viewBox="0 0 736 460" role="img" aria-label="Map of 29 markers around a classroom. Marker E is highlighted at 46.5, 280.">
+                <path class="map-route" d="M76.5 30 L76.5 100 L76.5 170 L76.5 240 L76.5 310 L76.5 380 L76.5 430 L146.5 430 L216.5 430 L286.5 430 L356.5 430 L426.5 430 L496.5 430 L566.5 430 L636.5 430 L698.5 430 L698.5 380 L698.5 310 L698.5 240 L698.5 170 L706.5 85 L636.5 85 L566.5 85 L496.5 85 L426.5 85 L356.5 85 L286.5 85 L216.5 85 L146.5 85" />
+                <g transform="translate(76.5 30)"><title>A (46.5, 0)</title><circle r="21" /><text y="7.5">A</text></g>
+                <g transform="translate(76.5 100)"><title>B (46.5, 70)</title><circle r="21" /><text y="7.5">B</text></g>
+                <g transform="translate(76.5 170)"><title>C (46.5, 140)</title><circle r="21" /><text y="7.5">C</text></g>
+                <g transform="translate(76.5 240)"><title>D (46.5, 210)</title><circle r="21" /><text y="7.5">D</text></g>
+                <g class="is-example" transform="translate(76.5 310)"><title>E (46.5, 280)</title><circle r="21" /><text y="7.5">E</text></g>
+                <g transform="translate(76.5 380)"><title>F (46.5, 350)</title><circle r="21" /><text y="7.5">F</text></g>
+                <g transform="translate(76.5 430)"><title>L (46.5, 400)</title><circle r="21" /><text y="7.5">L</text></g>
+                <g transform="translate(146.5 430)"><title>Q (116.5, 400)</title><circle r="21" /><text y="7.5">Q</text></g>
+                <g transform="translate(216.5 430)"><title>P (186.5, 400)</title><circle r="21" /><text y="7.5">P</text></g>
+                <g transform="translate(286.5 430)"><title>K (256.5, 400)</title><circle r="21" /><text y="7.5">K</text></g>
+                <g transform="translate(356.5 430)"><title>U (326.5, 400)</title><circle r="21" /><text y="7.5">U</text></g>
+                <g transform="translate(426.5 430)"><title>V (396.5, 400)</title><circle r="21" /><text y="7.5">V</text></g>
+                <g transform="translate(496.5 430)"><title>W (466.5, 400)</title><circle r="21" /><text y="7.5">W</text></g>
+                <g transform="translate(566.5 430)"><title>X (536.5, 400)</title><circle r="21" /><text y="7.5">X</text></g>
+                <g transform="translate(636.5 430)"><title>Y (606.5, 400)</title><circle r="21" /><text y="7.5">Y</text></g>
+                <g transform="translate(698.5 430)"><title>Z (668.5, 400)</title><circle r="21" /><text y="7.5">Z</text></g>
+                <g transform="translate(698.5 380)"><title>e (668.5, 350)</title><circle r="21" /><text y="7.5">e</text></g>
+                <g transform="translate(698.5 310)"><title>h (668.5, 280)</title><circle r="21" /><text y="7.5">h</text></g>
+                <g transform="translate(698.5 240)"><title>m (668.5, 210)</title><circle r="21" /><text y="7.5">m</text></g>
+                <g transform="translate(698.5 170)"><title>n (668.5, 140)</title><circle r="21" /><text y="7.5">n</text></g>
+                <g transform="translate(706.5 85)"><title>g (676.5, 55)</title><circle r="21" /><text y="7.5">g</text></g>
+                <g transform="translate(636.5 85)"><title>t (606.5, 55)</title><circle r="21" /><text y="7.5">t</text></g>
+                <g transform="translate(566.5 85)"><title>y (536.5, 55)</title><circle r="21" /><text y="7.5">y</text></g>
+                <g transform="translate(496.5 85)"><title>hub (466.5, 55)</title><circle r="21" /><g class="map-icon"><path d="M0-11V11M-9.5-5.5 9.5 5.5M-9.5 5.5 9.5-5.5"/></g></g>
+                <g transform="translate(426.5 85)"><title>polyhedron (396.5, 55)</title><circle r="21" /><g class="map-icon"><path d="M0-11 10.5-3.4 6.5 9H-6.5L-10.5-3.4ZM0-5 4.8-1.5 3 4H-3L-4.8-1.5ZM0-11V-5M10.5-3.4 4.8-1.5M6.5 9 3 4M-6.5 9-3 4M-10.5-3.4-4.8-1.5"/></g></g>
+                <g transform="translate(356.5 85)"><title>r (326.5, 55)</title><circle r="21" /><text y="7.5">r</text></g>
+                <g transform="translate(286.5 85)"><title>cylinder (256.5, 55)</title><circle r="21" /><g class="map-icon"><path d="M-7-7V7C-7 11 7 11 7 7V-7M-7-7C-7-3 7-3 7-7S-7-11-7-7Z"/></g></g>
+                <g transform="translate(216.5 85)"><title>cone (186.5, 55)</title><circle r="21" /><g class="map-icon"><path d="M0-11-8 6C-8 11 8 11 8 6ZM-8 6C-8 1.5 8 1.5 8 6"/></g></g>
+                <g transform="translate(146.5 85)"><title>4 (116.5, 55)</title><circle r="21" /><text y="7.5">4</text></g>
+                <g class="map-callout" transform="translate(116 310)">
+                  <path d="M-16 0H6" />
+                  <text x="16" y="7" data-zh="拍到 E，回傳 (46.5, 280)">A photo of E returns (46.5, 280)</text>
+                </g>
+              </svg>
+              <figcaption data-zh="教室裡的 29 個標記，照 2024 年程式裡的座標畫出來：24 個字母、4 種立體形狀和數字 4。">The 29 classroom markers, drawn from the coordinates in the 2024 program: 24 letters, four solid shapes and the digit 4.</figcaption>
+            </figure>
+            <table class="case-table">
+              <caption class="visually-hidden" data-zh="室內定位的技術選擇">Choices for indoor positioning</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-zh="決定">Decision</th>
+                  <th scope="col" data-zh="選了">Chosen</th>
+                  <th scope="col" data-zh="試過或考慮過">Tried or considered</th>
+                  <th scope="col" data-zh="為什麼">Why</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" data-zh="定位方法">Method</th>
+                  <td><b class="cell-label" data-zh="選了">Chosen</b><span data-zh="貼標記，用手機相機認">Markers read by the phone camera</span></td>
+                  <td><b class="cell-label" data-zh="試過或考慮過">Tried or considered</b><span data-zh="藍牙信標、監視器">Bluetooth beacons, surveillance cameras</span></td>
+                  <td><b class="cell-label" data-zh="為什麼">Why</b><span data-zh="標記印出來就能用，使用者本來就帶著手機。信標要另外買硬體，監視器要有人盯著看。">Markers only need printing, and the user already carries a phone. Beacons mean extra hardware, and cameras need someone watching.</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="標記樣式">Marker design</th>
+                  <td><b class="cell-label" data-zh="選了">Chosen</b><span data-zh="字母、數字和立體形狀，共 29 種">Letters, a digit and solid shapes, 29 in all</span></td>
+                  <td><b class="cell-label" data-zh="試過或考慮過">Tried or considered</b><span data-zh="數字 1 到 29">The numbers 1 to 29</span></td>
+                  <td><b class="cell-label" data-zh="為什麼">Why</b><span data-zh="一個標記一個符號，模型一次只要認一個。像 12 這種兩位數，逐字辨識會拆成 1 和 2。">One symbol per marker means one thing to recognise. A detector that reads single digits would split 12 into 1 and 2.</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="訓練資料">Training data</th>
+                  <td><b class="cell-label" data-zh="選了">Chosen</b><span data-zh="公開資料集 graph_detection：825 張、45 類">Public dataset graph_detection: 825 images, 45 classes</span></td>
+                  <td><b class="cell-label" data-zh="試過或考慮過">Tried or considered</b><span data-zh="自己合併的兩版資料">Two datasets I merged myself</span></td>
+                  <td><b class="cell-label" data-zh="為什麼">Why</b><span data-zh="第一版把數字 0 和字母 A 放進同一類，模型不可能分得開。第二版只剩字母。最後改用類別名稱不重複的公開資料集。">The first version put the digit 0 and the letter A in one class, so no model could separate them. The second kept only letters. The public dataset has a distinct name for every class.</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="模型">Model</th>
+                  <td><b class="cell-label" data-zh="選了">Chosen</b><span data-zh="YOLOv8n，從 COCO 預訓練權重微調">YOLOv8n, fine-tuned from COCO weights</span></td>
+                  <td><b class="cell-label" data-zh="試過或考慮過">Tried or considered</b><span data-zh="YOLOv8m（隊友認物品用）">YOLOv8m, used by a teammate for objects</span></td>
+                  <td><b class="cell-label" data-zh="為什麼">Why</b><span data-zh="標記形狀簡單，先用最小的版本。權重 6 MB，在我的顯示卡上一張約 6 毫秒。">Marker shapes are simple, so I started with the smallest version. The weights are 6 MB and one image takes about 6 ms on my graphics card.</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="換算座標">Getting coordinates</th>
+                  <td><b class="cell-label" data-zh="選了">Chosen</b><span data-zh="查表">Lookup table</span></td>
+                  <td><b class="cell-label" data-zh="試過或考慮過">Tried or considered</b><span data-zh="沒有比較其他方法">No other method was compared</span></td>
+                  <td><b class="cell-label" data-zh="為什麼">Why</b><span data-zh="標記不會動，查表最簡單，每一點都能人工核對。代價是只知道靠近哪個標記，不知道差多遠、面向哪裡。">Markers do not move, so a table is simplest and every entry can be checked by hand. The cost is that it tells you which marker is near, not how far away it is or which way you face.</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="results" aria-labelledby="results-title">
+            <h2 id="results-title" data-zh="測試結果">Test results</h2>
+            <p data-zh="2026 年 12 月，我和 AI 協作，把 2024 年的模型重測一次。">In December 2026 I tested the 2024 model again, working with AI.</p>
+            <table class="case-table score-table">
+              <caption class="visually-hidden" data-zh="重測的三個結果">Three results from the retest</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-zh="測什麼">Test</th>
+                  <th scope="col" data-zh="張數">Images</th>
+                  <th scope="col" data-zh="結果">Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" data-zh="驗證集，2024 年訓練時用來挑模型">Validation split, used to pick the model in 2024</th>
+                  <td><b class="cell-label" data-zh="張數">Images</b><span data-zh="140">140</span></td>
+                  <td><b class="cell-label" data-zh="結果">Result</b><span data-zh="mAP50-95 0.951">mAP50-95 0.951</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="測試集，沒有參與訓練和挑選">Test split, never used for training or picking</th>
+                  <td><b class="cell-label" data-zh="張數">Images</b><span data-zh="70">70</span></td>
+                  <td><b class="cell-label" data-zh="結果">Result</b><span data-zh="mAP50-95 0.947">mAP50-95 0.947</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="教室用的標記圖，正著放">Classroom marker images, upright</th>
+                  <td><b class="cell-label" data-zh="張數">Images</b><span data-zh="29">29</span></td>
+                  <td><b class="cell-label" data-zh="結果">Result</b><span data-zh="全部認對">All correct</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="case-note" data-zh="mAP50-95 同時看框得準不準、類別對不對，滿分是 1。">mAP50-95 scores both the box and the label. A perfect score is 1.</p>
+            <h3 data-zh="標記轉了方向就認錯">Turned markers are misread</h3>
+            <p data-zh="驗證集和測試集都來自訓練用的那個資料集，標記幾乎都是正的。同一個 T，轉 15 度就被認成 7。">The validation and test splits come from the same dataset as the training images, where markers are nearly all upright. Turn the same T by 15 degrees and it is read as 7.</p>
+            <figure class="rotation">
+              <ol>
+                <li>
+                  <img src="assets/wisdom-vision/marker-t-0.webp" width="300" height="300" loading="lazy" decoding="async" alt="Green 3D letter T, upright" />
+                  <span>0°</span>
+                  <b data-zh="認成 T，正確">T, correct</b>
+                </li>
+                <li>
+                  <img src="assets/wisdom-vision/marker-t-15.webp" width="300" height="300" loading="lazy" decoding="async" alt="The same letter turned 15 degrees" />
+                  <span>15°</span>
+                  <b data-zh="認成 7">Read as 7</b>
+                </li>
+                <li>
+                  <img src="assets/wisdom-vision/marker-t-30.webp" width="300" height="300" loading="lazy" decoding="async" alt="The same letter turned 30 degrees" />
+                  <span>30°</span>
+                  <b data-zh="認成 X">Read as X</b>
+                </li>
+                <li>
+                  <img src="assets/wisdom-vision/marker-t-45.webp" width="300" height="300" loading="lazy" decoding="async" alt="The same letter turned 45 degrees" />
+                  <span>45°</span>
+                  <b data-zh="認成 K">Read as K</b>
+                </li>
+                <li>
+                  <img src="assets/wisdom-vision/marker-t-90.webp" width="300" height="300" loading="lazy" decoding="async" alt="The same letter turned 90 degrees" />
+                  <span>90°</span>
+                  <b data-zh="認不到">Not found</b>
+                </li>
+                <li>
+                  <img src="assets/wisdom-vision/marker-t-180.webp" width="300" height="300" loading="lazy" decoding="async" alt="The same letter upside down" />
+                  <span>180°</span>
+                  <b data-zh="認成 L">Read as L</b>
+                </li>
+              </ol>
+            </figure>
+            <table class="angle-table">
+              <caption data-zh="29 種標記轉不同角度，各認對幾種">How many of 29 markers are read at each angle</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-zh="轉幾度">Turned by</th>
+                  <th scope="col">0°</th><th scope="col">15°</th><th scope="col">30°</th><th scope="col">45°</th><th scope="col">90°</th><th scope="col">135°</th><th scope="col">180°</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" data-zh="2024 年的 YOLOv8n">YOLOv8n, 2024</th>
+                  <td>29</td><td>9</td><td>5</td><td>3</td><td>2</td><td>2</td><td>12</td>
+                </tr>
+                <tr>
+                  <th scope="row">AprilTag</th>
+                  <td>29</td><td>29</td><td>29</td><td>29</td><td>29</td><td>29</td><td>29</td>
+                </tr>
+              </tbody>
+            </table>
+            <p data-zh="訓練時沒有做旋轉增強（&lt;code&gt;degrees&lt;/code&gt; 設為 0），所以模型只學會認正的標記。使用者可能從任何方向走近，因此 0.95 不能代表現場的表現。">Training used no rotation augmentation (<code>degrees</code> was 0), so the model only learned upright markers. People approach from any direction, which means 0.95 does not describe real use.</p>
+            <p data-zh="接著用程式畫出 174 張手機往地上拍的照片，人從任何方向走近。2024 年的模型認對 5 張。AprilTag 全部讀到，還算出人的位置和面向，誤差中位數是 4.6 公分和 0.3 度。">The next test rendered 174 photos of a phone looking down at a marker from any direction. The 2024 model read 5 correctly. AprilTag read all of them and also gave the user’s position and heading, with median errors of 4.6 cm and 0.3 degrees.</p>
+          </section>
+
+          <section id="today" aria-labelledby="today-title">
+            <h2 id="today-title" data-zh="今天重做，有 AI 協作">Rebuilding it today with AI</h2>
+            <h3 data-zh="室內定位">Indoor positioning</h3>
+            <p data-zh="先寫下驗收標準，再挑工具：從任何方向走近都要認得，位置誤差在一步以內。AprilTag 在模擬裡兩項都達到，而且不用訓練模型。">Write the acceptance test first, then pick the tool. A marker must be readable from any direction, and the position must be right to within one step. In simulation AprilTag meets both, with no training.</p>
+            <figure class="tag-figure">
+              <svg viewBox="0 0 10 10" role="img" aria-label="An AprilTag, a square black and white code" shape-rendering="crispEdges"><path class="tag-paper" d="M0 0h10v10H0z" /><path d="M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM1 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM8 5h1v1h-1zM1 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM8 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM8 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1z" /></svg>
+              <figcaption data-zh="AprilTag 是印出來的黑白方塊碼。OpenCV 讀得出編號，也能從四個角算出距離和方向。">An AprilTag is a printed black and white code. OpenCV reads its number and works out distance and direction from its four corners.</figcaption>
+            </figure>
+            <table class="case-table plan-table">
+              <caption class="visually-hidden" data-zh="室內定位：2024 年和今天的做法">Indoor positioning in 2024 and today</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-zh="步驟">Step</th>
+                  <th scope="col" data-zh="2024 年">2024</th>
+                  <th scope="col" data-zh="今天">Today</th>
+                  <th scope="col" data-zh="進度">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" data-zh="認標記">Read the marker</th>
+                  <td><b class="cell-label" data-zh="2024 年">2024</b><span data-zh="用 825 張影像訓練 YOLOv8n">YOLOv8n trained on 825 images</span></td>
+                  <td><b class="cell-label" data-zh="今天">Today</b><span data-zh="印 AprilTag，用 OpenCV 讀">Print AprilTags and read them with OpenCV</span></td>
+                  <td><b class="cell-label" data-zh="進度">Status</b><span data-zh="模擬測過">Tested in simulation</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="算位置">Find the position</th>
+                  <td><b class="cell-label" data-zh="2024 年">2024</b><span data-zh="查表，只知道靠近哪個標記">A table that only says which marker is near</span></td>
+                  <td><b class="cell-label" data-zh="今天">Today</b><span data-zh="從標記的四個角算出距離和面向">Distance and heading from the tag’s four corners</span></td>
+                  <td><b class="cell-label" data-zh="進度">Status</b><span data-zh="模擬測過">Tested in simulation</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="送到地圖">Send it to the map</th>
+                  <td><b class="cell-label" data-zh="2024 年">2024</b><span data-zh="座標經伺服器轉給地圖">Coordinates passed on by the server</span></td>
+                  <td><b class="cell-label" data-zh="今天">Today</b><span data-zh="FastAPI 加 WebSocket，有新位置就推送">FastAPI and WebSocket push each new position</span></td>
+                  <td><b class="cell-label" data-zh="進度">Status</b><span data-zh="完成（2026 年 9 月）">Done (September 2026)</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="地圖資料">Map data</th>
+                  <td><b class="cell-label" data-zh="2024 年">2024</b><span data-zh="座標寫死在程式裡">Coordinates written into the code</span></td>
+                  <td><b class="cell-label" data-zh="今天">Today</b><span data-zh="存成獨立檔案，換場地不用改程式">Kept in a separate file, so a new site needs no code change</span></td>
+                  <td><b class="cell-label" data-zh="進度">Status</b><span data-zh="完成（示範場地）">Done (demo site)</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="兩個標記之間">Between markers</th>
+                  <td><b class="cell-label" data-zh="2024 年">2024</b><span data-zh="沒有位置">No position</span></td>
+                  <td><b class="cell-label" data-zh="今天">Today</b><span data-zh="用手機的慣性感測器推算，看到下一個標記再校正">Estimate with the phone’s motion sensors and correct at the next marker</span></td>
+                  <td><b class="cell-label" data-zh="進度">Status</b><span data-zh="構想">Idea</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="驗收">Acceptance test</th>
+                  <td><b class="cell-label" data-zh="2024 年">2024</b><span data-zh="看驗證集分數">The validation score</span></td>
+                  <td><b class="cell-label" data-zh="今天">Today</b><span data-zh="在真實走廊量每一點的誤差和漏讀率，再蒙眼走一遍，旁邊有人陪">Measure error and missed reads in a real corridor, then walk it blindfolded with a companion</span></td>
+                  <td><b class="cell-label" data-zh="進度">Status</b><span data-zh="還沒做">Not done yet</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p data-zh="2026 年 9 月的版本先試了用 YOLO11n 認數字。在 400 張合成的地面影像上，數字 1 只找到一半，所以下一版換成 AprilTag。">The September 2026 version tried YOLO11n on digits. On 400 synthetic floor images it found only half of the 1s, so the next version moves to AprilTag.</p>
+            <h3 data-zh="我和 AI 怎麼分工">Who does what</h3>
+            <dl class="case-roles">
+              <div>
+                <dt data-zh="AI 做">AI</dt>
+                <dd data-zh="寫轉檔、訓練和測試程式，畫模擬照片，寫 API 和自動測試。">Writes the conversion, training and test scripts, renders the simulated photos, and writes the API and automated tests.</dd>
+              </div>
+              <div>
+                <dt data-zh="我做">Me</dt>
+                <dd data-zh="決定用哪種標記、要準到什麼程度、哪些數字可信，並到場地量座標和實測。">Decide which marker to use, how accurate it must be and which numbers to trust, then measure and test on site.</dd>
+              </div>
+            </dl>
+            <h3 data-zh="其他部分">The other parts</h3>
+            <p data-zh="做法參考&lt;a href=&quot;https://www.youtube.com/watch?v=Ky7if3Iho5M&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;帆哥的 AI 眼鏡影片&lt;/a&gt;和他&lt;a href=&quot;https://github.com/AI-FanGe/OpenAIglasses_for_Navigation&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;公開的程式&lt;/a&gt;。">These ideas draw on <a href="https://www.youtube.com/watch?v=Ky7if3Iho5M" target="_blank" rel="noreferrer">AI-Fan’s AI glasses video</a> and <a href="https://github.com/AI-FanGe/OpenAIglasses_for_Navigation" target="_blank" rel="noreferrer">open-source code</a>.</p>
+            <table class="case-table">
+              <caption class="visually-hidden" data-zh="其他部分：2024 年和今天的做法">The other parts in 2024 and today</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-zh="部分">Part</th>
+                  <th scope="col" data-zh="2024 年">2024</th>
+                  <th scope="col" data-zh="今天">Today</th>
+                  <th scope="col" data-zh="為什麼">Why</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" data-zh="避障">Obstacles</th>
+                  <td><b class="cell-label" data-zh="2024 年">2024</b><span data-zh="超音波加蜂鳴器，Wi-Fi 斷線時會停下來重連">Ultrasound and a buzzer, which stop while Wi-Fi reconnects</span></td>
+                  <td><b class="cell-label" data-zh="今天">Today</b><span data-zh="量距離和響聲不等網路，再用相機標出可以走的地面">Measuring and sounding never wait for the network, and a camera model outlines walkable ground</span></td>
+                  <td><b class="cell-label" data-zh="為什麼">Why</b><span data-zh="斷線時也要能避障。超音波只知道多遠，不知道是什麼。">It has to work offline. Ultrasound knows how far, not what.</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="找東西">Finding things</th>
+                  <td><b class="cell-label" data-zh="2024 年">2024</b><span data-zh="隊友手工標 383 張照片">383 photos labelled by hand by a teammate</span></td>
+                  <td><b class="cell-label" data-zh="今天">Today</b><span data-zh="開放詞彙模型 YOLO-E，說出名稱就能找，再引導手伸過去">An open-vocabulary model (YOLO-E) finds what you name, then guides your hand to it</span></td>
+                  <td><b class="cell-label" data-zh="為什麼">Why</b><span data-zh="不必替每種物品準備資料">No need to collect data for every object</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="問答">Questions</th>
+                  <td><b class="cell-label" data-zh="2024 年">2024</b><span data-zh="Gemini 對同一題會給不同答案">Gemini gave different answers to the same question</span></td>
+                  <td><b class="cell-label" data-zh="今天">Today</b><span data-zh="語言模型只聽懂問題，距離和方向由程式算">The language model only interprets the question, and code computes distance and direction</span></td>
+                  <td><b class="cell-label" data-zh="為什麼">Why</b><span data-zh="同一個問題，數字每次都要一樣">The same question must always get the same number</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-zh="硬體">Hardware</th>
+                  <td><b class="cell-label" data-zh="2024 年">2024</b><span data-zh="手機加外接裝置">A phone and a separate device</span></td>
+                  <td><b class="cell-label" data-zh="今天">Today</b><span data-zh="眼鏡上只放相機、麥克風和喇叭，運算交給伺服器">Glasses with only a camera, microphone and speaker, with the computing on a server</span></td>
+                  <td><b class="cell-label" data-zh="為什麼">Why</b><span data-zh="戴在臉上的東西要輕">Anything worn on the face has to be light</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="limits" aria-labelledby="limits-title">
+            <h2 id="limits-title" data-zh="限制">Limits</h2>
+            <ul class="case-list">
+              <li data-zh="2024 年沒有留下現場辨識率的紀錄。">No on-site recognition rate was recorded in 2024.</li>
+              <li data-zh="AprilTag 的數字來自模擬照片，還沒有在真實走廊拍過。">The AprilTag numbers come from rendered photos, not a real corridor.</li>
+              <li data-zh="Wi-Fi 斷線時，韌體會停下來重連。這段時間不量距離，蜂鳴器停在斷線前的狀態。">When Wi-Fi drops, the firmware stops to reconnect. Until then it takes no readings, and the buzzer stays as it was.</li>
+              <li data-zh="收不到回波時，韌體沿用上一次的距離，蜂鳴器可能誤響。">When no echo comes back, the firmware keeps the last distance, so the buzzer may sound by mistake.</li>
+              <li data-zh="蜂鳴器響的時候程式會停下來等，最久約 1 秒才再量一次。">The program waits while the buzzer sounds, so the next reading can take about a second.</li>
+            </ul>
+          </section>
+
+          <section id="sources" aria-labelledby="sources-title">
+            <h2 id="sources-title" data-zh="程式與來源">Code and sources</h2>
+            <ul class="case-list">
+              <li data-zh="&lt;a href=&quot;https://github.com/cdexswzaq0110/Arduino_obstacle_avoidance&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;避障韌體&lt;/a&gt;，C++、ESP8266"><a href="https://github.com/cdexswzaq0110/Arduino_obstacle_avoidance" target="_blank" rel="noreferrer">Obstacle sensor firmware</a>, C++ for the ESP8266</li>
+              <li data-zh="&lt;a href=&quot;https://github.com/cdexswzaq0110/Indoor-Positioning-System&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;室內定位重做版&lt;/a&gt;，2026 年 9 月，AI 協作"><a href="https://github.com/cdexswzaq0110/Indoor-Positioning-System" target="_blank" rel="noreferrer">Indoor positioning rebuild</a>, September 2026, AI-assisted</li>
+              <li data-zh="訓練資料和頁面上的 T 圖片：&lt;a href=&quot;https://universe.roboflow.com/tiknetwork/graph_detection-d77qa/dataset/8&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;graph_detection v8&lt;/a&gt;，作者 tiknetwork，CC BY 4.0，圖片經過裁切和旋轉">Training data and the T images on this page: <a href="https://universe.roboflow.com/tiknetwork/graph_detection-d77qa/dataset/8" target="_blank" rel="noreferrer">graph_detection v8</a> by tiknetwork, CC BY 4.0, cropped and rotated</li>
+              <li data-zh="參考：AI-Fan 帆哥的&lt;a href=&quot;https://www.youtube.com/watch?v=Ky7if3Iho5M&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;影片&lt;/a&gt;和&lt;a href=&quot;https://github.com/AI-FanGe/OpenAIglasses_for_Navigation&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;OpenAIglasses_for_Navigation&lt;/a&gt;，MIT 授權">Reference: AI-Fan’s <a href="https://www.youtube.com/watch?v=Ky7if3Iho5M" target="_blank" rel="noreferrer">video</a> and <a href="https://github.com/AI-FanGe/OpenAIglasses_for_Navigation" target="_blank" rel="noreferrer">OpenAIglasses_for_Navigation</a>, MIT licence</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>TerryH Huang</p>
+        <p data-zh="機器學習工程師">Machine Learning Engineer</p>
+        <a href="index.html" data-magnetic>Home</a>
+        <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false">
+          <i aria-hidden="true"></i>Motion <span data-motion-state>Off</span>
+        </button>
+      </div>
+    </footer>
+    <div class="nav-sheet" id="site-menu" data-nav-sheet hidden>
+      <div class="nav-sheet-scrim" data-nav-scrim></div>
+      <div
+        class="nav-sheet-panel"
+        data-nav-panel
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site menu"
+        tabindex="-1"
+      >
+        <div class="nav-sheet-handle" aria-hidden="true"></div>
+        <nav class="nav-sheet-links" aria-label="Site navigation">
+          <a href="index.html#work">Work<b aria-hidden="true">01</b></a>
+          <a href="resume.html">Resume<b aria-hidden="true">02</b></a>
+          <a href="links.html">Links<b aria-hidden="true">03</b></a>
+          <a href="https://github.com/cdexswzaq0110" target="_blank" rel="noreferrer">GitHub<b aria-hidden="true">↗</b></a>
+          <a href="mailto:cdexswzaq0110@gmail.com">Email<b aria-hidden="true">→</b></a>
+        </nav>
+        <p class="nav-sheet-note">TerryH Huang — Machine Learning Engineer</p>
+      </div>
+    </div>
+  </body>
+</html>
