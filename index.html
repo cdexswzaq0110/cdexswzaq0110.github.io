@@ -44,9 +44,9 @@
     <meta name="twitter:image:alt" content="Portrait of TerryH Huang (黃樺裕)" />
 
     <link rel="preload" as="image" href="assets/cappuccino.webp" fetchpriority="high" />
-    <link rel="stylesheet" href="styles.css?v=42" />
+    <link rel="stylesheet" href="styles.css?v=43" />
     <link rel="stylesheet" href="notes/style.css?v=6" />
-    <script src="script.js?v=41" defer></script>
+    <script src="script.js?v=42" defer></script>
     <script src="system.js?v=1" defer></script>
     <script>
       /* Set intro + capability flags before first paint to avoid a flash. */
@@ -197,6 +197,7 @@
       <a href="#top"><span class="rail-label" data-zh="開頭">Intro</span><span class="rail-dot"></span></a>
       <a href="#skills"><span class="rail-label" data-zh="技術能力">Skills</span><span class="rail-dot"></span></a>
       <a href="#work"><span class="rail-label" data-zh="專案">Projects</span><span class="rail-dot"></span></a>
+      <a href="#system-design"><span class="rail-label" data-zh="系統設計">System Design</span><span class="rail-dot"></span></a>
       <a href="#lab"><span class="rail-label" data-zh="ML 系統">ML System</span><span class="rail-dot"></span></a>
       <a href="#notes"><span class="rail-label" data-zh="AI 筆記">AI Notes</span><span class="rail-dot"></span></a>
       <a href="#about"><span class="rail-label" data-zh="關於我">About</span><span class="rail-dot"></span></a>
@@ -441,6 +442,48 @@
               </li>
             </ul>
             <a class="text-link" href="https://github.com/cdexswzaq0110?tab=repositories" target="_blank" rel="noreferrer" data-zh="全部 GitHub repo ↗">All repositories ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section design-section" id="system-design" aria-labelledby="design-title">
+        <div class="container">
+          <div class="section-heading">
+            <h2 id="design-title" data-zh="系統設計">System design</h2>
+            <span aria-hidden="true"></span>
+          </div>
+          <div class="design-grid">
+            <div class="design-topics">
+              <h3 data-zh="學過的主題">What I have studied</h3>
+              <dl class="skill-table">
+                <div><dt data-zh="擴展">Scaling</dt><dd data-zh="負載平衡、快取、CDN、讀寫擴展、分片、複寫、一致性雜湊">Load balancing, caching, CDN, scaling reads and writes, sharding, replication, consistent hashing</dd></div>
+                <div><dt data-zh="資料">Data</dt><dd data-zh="SQL 與 NoSQL、索引（B-Tree、LSM Tree、倒排索引）、交易、CAP 定理">SQL and NoSQL, indexes (B-tree, LSM tree, inverted index), transactions, CAP theorem</dd></div>
+                <div><dt data-zh="API 與即時">APIs and real time</dt><dd data-zh="REST、GraphQL、RPC、API 安全、即時更新">REST, GraphQL, RPC, API security, <span class="nobr">real-time updates</span></dd></div>
+                <div><dt data-zh="非同步">Async work</dt><dd data-zh="訊息佇列、Kafka、長時間任務、資料管線">Message queues, Kafka, long-running tasks, data pipelines</dd></div>
+                <div><dt data-zh="可靠性">Reliability</dt><dd data-zh="資源競爭與分散式鎖、限流與過載保護、重試與冪等、可觀測性">Contention and distributed locks, rate limiting and overload protection, retries and idempotency, observability</dd></div>
+                <div><dt data-zh="AI 系統">AI systems</dt><dd data-zh="RAG、向量資料庫、LLM 推論服務">RAG, vector databases, LLM inference services</dd></div>
+                <div><dt data-zh="案例">Case studies</dt><dd data-zh="14 個完整案例，例如 Messenger、YouTube、Google Docs、ChatGPT Tasks 和 LLM 推論 API">14 full designs, such as Messenger, YouTube, Google Docs, ChatGPT Tasks and an LLM inference API</dd></div>
+              </dl>
+            </div>
+            <div class="design-choices">
+              <h3 data-zh="在三個原型裡的取捨">Choices in my three prototypes</h3>
+              <ul>
+                <li>
+                  <b data-zh="短網址的代碼">Short link codes</b> <span>QR Code Generator</span>
+                  <p data-zh="用隨機 8 碼。流水號簡單，但別人猜得到下一個。指向 localhost 和私有 IP 的網址會擋下，避免被拿來打內部服務（SSRF）。">Random 8-character codes. Sequential numbers are simpler, but anyone can guess the next one. Links to localhost and private IPs are blocked, so the service cannot be used to reach internal systems (SSRF).</p>
+                </li>
+                <li>
+                  <b data-zh="搜尋方式">Search method</b> <span>Knowledge Base Q&amp;A Bot</span>
+                  <p data-zh="同樣 32 題比三種搜尋。第一筆就找對的，向量 25 題、混合 24 題、關鍵字 17 題。混合搜尋沒有比較好，我把結果照實留在報告裡。">Three search methods on the same 32 questions. Vector search ranked the right passage first in 25, hybrid in 24 and keyword in 17. Hybrid was not better here, and the report says so.</p>
+                </li>
+                <li>
+                  <b data-zh="找出到期的任務">Finding due tasks</b> <span>Task Scheduler</span>
+                  <p data-zh="每個任務多存一個到期的分鐘，資料庫就能用索引找，不必掃過全部任務。找任務和叫醒排程是兩個分開的部分。">Each task also stores the minute it is due, so the database can use an index instead of scanning every task. Finding due tasks is kept separate from waking the scheduler.</p>
+                </li>
+              </ul>
+              <p class="design-note" data-zh="主題來自現代系統設計實戰營。三個原型和 AI 協作完成，都在本機跑。">The topics come from the Modern System Design Bootcamp. The prototypes were built with AI and run locally.</p>
+              <a class="text-link" href="https://github.com/cdexswzaq0110/build-moat-system-design-portfolio" target="_blank" rel="noreferrer" data-zh="程式碼和設計文件 ↗">Code and design notes ↗</a>
+            </div>
           </div>
         </div>
       </section>

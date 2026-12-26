@@ -16,6 +16,10 @@ The résumé PDF is my own final version: English headings, Chinese text, a head
 
 English is set in Consolas, which comes with Windows. Macs and phones use a similar fixed-width font of their own, and no font files are downloaded. Chinese keeps its own typefaces.
 
+## System design
+
+`#system-design` on the homepage lists the topics I studied and the choices made in the three prototypes of [build-moat-system-design-portfolio](https://github.com/cdexswzaq0110/build-moat-system-design-portfolio). The search figures (25, 24 and 17 of 32) come from its `eval/results/baseline/report.md`: Recall@1 of 0.781, 0.750 and 0.531.
+
 ## The machine learning system
 
 `#lab` on the homepage is a small version of the movie review project that really trains in the browser. Six stages run in a loop: data, features, training, evaluation, serving and monitoring. Visitors can start from seven situations, such as too little data or users who change how they type, or move the sliders. Everything after the stage that changed is worked out again, and every number on screen comes from that run. The interface was made with AI.
@@ -73,10 +77,6 @@ The main job title is Machine Learning Engineer. When it changes, also check `ll
 - **AEO**: an article's title asks a concrete question, its first paragraph answers it, and examples and ways to check follow. The first paragraph is also the preview and the search description, and the date in the file name is the publication date. The generator writes the author, title, date and main address into [BlogPosting](https://developers.google.com/search/docs/appearance/structured-data/article). Don't keep drafts or private conversations in the public folder.
 
 After publishing, use [Google Search Console](https://search.google.com/search-console) to check whether `sitemap.xml` and single pages are indexed. If there is earlier data, compare impressions, clicks and click-through rate for the same pages over the 28 days before and after, and look at name searches and technical questions separately. [AI Performance in Bing Webmaster Tools](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) shows which addresses were cited and how often. Without a baseline, record the first full period. Being live, indexed, seen and cited are four separate measures.
-
-## Checking the k-NN figure
-
-Open `#lab` on the homepage. Choose B and click once deep among the white points. The count goes from 22 to 23, and the boundary may not move. Then choose A, add three points close together in the same area, and watch how many cells change class. Reset returns to 22 points. The background follows the majority vote of the five nearest points, and the shade of each cell also depends on the margin of that vote. Leave-one-out validation sets the tested point aside first, so the rounded percentage doesn't always change with a click. The browser test covers mouse, touch, switching language and reset.
 
 ## Historical notes for v3 (superseded by the instructions above)
 

@@ -1039,6 +1039,64 @@ h3,
 }
 
 /* ---------------------------------------------------------------
+   System design — topics studied, and choices made in the prototypes
+   --------------------------------------------------------------- */
+
+.design-section {
+  padding-top: 0;
+}
+
+.design-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: clamp(3rem, 6vw, 5rem);
+  margin-top: 2.5rem;
+}
+
+.design-grid h3 {
+  font-size: 1.15rem;
+  font-weight: 400;
+}
+
+.design-choices ul {
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.design-choices li {
+  padding-block: 0.95rem;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.65;
+}
+
+.design-choices li b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.design-choices li span,
+.design-note {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.design-choices li p {
+  margin-top: 0.35rem;
+  text-wrap: pretty;
+}
+
+.design-note {
+  margin-top: 1.2rem;
+  line-height: 1.65;
+}
+
+.design-choices .text-link {
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+/* ---------------------------------------------------------------
    Projects — each one beside the figure that explains it
    --------------------------------------------------------------- */
 
@@ -1340,7 +1398,8 @@ h3,
 }
 
 @media (max-width: 900px) {
-  .skills-grid {
+  .skills-grid,
+  .design-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 

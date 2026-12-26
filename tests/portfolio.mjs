@@ -54,6 +54,9 @@ for (const [file, canonical] of [["index.html", ""], ["resume.html", "resume.htm
 }
 /* The machine learning system: six stages, real data, and an honest label. */
 const system = html.split('id="lab"')[1].split("</section>")[0];
+const design = html.split('id="system-design"')[1].split("</section>")[0];
+for (const topic of ["Load balancing", "sharding", "CAP theorem", "Message queues", "rate limiting", "observability", "RAG",
+  "in 25, hybrid in 24 and keyword in 17", "built with AI", "和 AI 協作完成"]) assert.ok(design.includes(topic), topic);
 assert.deepEqual([...system.matchAll(/data-stage="([^"]+)"/g)].map(([, stage]) => stage),
   ["data", "features", "train", "evaluate", "serve", "monitor"]);
 assert.ok(statSync(resolve(root, system.match(/data-system="([^"]+)"/)[1])).size > 0);

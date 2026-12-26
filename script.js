@@ -456,7 +456,7 @@ function initReveals() {
 
   const revealItems = document.querySelectorAll(
     ".section-heading, .section-intro, .skills-work ul, .skill-table, .feature-media, .feature-body > *, " +
-      ".work-more, .sys-bar, .sys-card, .sys-foot, .about-intro, .about-copy, .record-column, .principles-grid article, " +
+      ".work-more, .design-topics, .design-choices, .sys-bar, .sys-card, .sys-foot, .about-intro, .about-copy, .record-column, .principles-grid article, " +
       ".resume-block, .publication-list > a, .link-groups > section, .page-hero .eyebrow, " +
       ".page-hero h1, .page-lead, .contact-grid > *, .footer-inner",
   );
@@ -1541,6 +1541,7 @@ function initCommandMenu() {
       ["", "Top", "頁首", "top start home"],
       ["#skills", "Skills", "技術能力", "tools stack what i can work on 可參與的工作"],
       ["#work", "Projects", "專案", "work portfolio 作品"],
+      ["#system-design", "System design", "系統設計", "scaling cache queue sharding rag architecture 架構"],
       ["#lab", "Machine learning system", "機器學習系統", "interactive demo train model lab 互動"],
       ["#notes", "AI Notes", "AI 筆記", "articles daily digest 技術文章 每日情報"],
       ["#about", "About", "關於我", "bio profile education certificates contests 學歷 證書 競賽"],
@@ -1890,7 +1891,7 @@ function initTerminal() {
 
   const projects = readProjects();
 
-  const sections = { top: "", skills: "#skills", projects: "#work", system: "#lab", notes: "#notes", about: "#about", contact: "#contact" };
+  const sections = { top: "", skills: "#skills", projects: "#work", design: "#system-design", system: "#lab", notes: "#notes", about: "#about", contact: "#contact" };
 
   const capstone = [
     ["Positioning", "室內定位", "29 markers → YOLOv8n → coordinates"],
