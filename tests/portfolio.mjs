@@ -7,63 +7,75 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const html = readFileSync(resolve(root, "index.html"), "utf8");
 const read = (file) => readFileSync(resolve(root, file), "utf8").replaceAll("\r\n", "\n");
 
-/* The capstone is the only project shown in full; anything built with AI
-   help or for a course has to say so next to its name. */
+/* Three projects are shown in full and six as a list; anything built with AI
+   help has to say so next to its name. */
 const projects = [...html.matchAll(/id="(project-[^"]+)"[^>]*data-title="([^"]+)"[^>]*data-kind="([^"]+)"[^>]*data-href="([^"]+)"/g)]
   .map(([, id, title, kind, href]) => [id, title, kind, href]);
 const hub = "https://github.com/cdexswzaq0110/";
+const movieCode = hub + "machine-learning-labs/blob/main/Machine%20Learning%20with%20PyTorch%20and%20Scikit-Learn/ML_6.py";
+const houseCode = hub + "deep-learning-labs/blob/main/House%20price%20prediction%20model.ipynb";
 assert.deepEqual(projects, [
   ["project-wisdom-vision", "Wisdom Vision", "Capstone", "wisdom-vision.html"],
+  ["project-movie-reviews", "Movie review sentiment", "Machine learning", movieCode],
+  ["project-house-price", "House price prediction", "Deep learning", houseCode],
+  ["project-build-moat", "System design portfolio", "AI-assisted", hub + "build-moat-system-design-portfolio"],
+  ["project-machine-learning-labs", "Machine Learning Labs", "Machine learning", hub + "machine-learning-labs"],
+  ["project-deep-learning-labs", "Deep Learning Labs", "Deep learning", hub + "deep-learning-labs"],
+  ["project-data-structures", "Data Structures &amp; Algorithms", "C++", hub + "data-structures-algorithms"],
   ["project-indoor-positioning", "Indoor positioning rebuild", "AI-assisted", hub + "Indoor-Positioning-System"],
-  ["project-machine-learning-labs", "Machine Learning Labs", "Coursework", hub + "machine-learning-labs"],
-  ["project-deep-learning-labs", "Deep Learning Labs", "Coursework", hub + "deep-learning-labs"],
   ["project-agora", "Agora", "AI-assisted", hub + "Agora"],
 ]);
-for (const [id, , kind, href] of projects.slice(1)) {
-  const row = html.split(`id="${id}"`)[1].split("</li>")[0];
-  assert.ok(row.includes(`href="${href}"`), `${id} must link to its repository`);
-  assert.match(row, kind === "Coursework" ? /課程練習[\s\S]*Coursework/ : /AI 協作[\s\S]*AI-assisted/, `${id} must say what kind of work it is`);
+for (const [id, , kind, href] of projects) {
+  const [before, after] = html.split(`id="${id}"`);
+  const row = after.split(/<li [^<]*$/.test(before) ? "</li>" : "</article>")[0];
+  assert.ok(row.includes(`href="${href}"`), `${id} must link to its work`);
+  if (kind === "AI-assisted") assert.match(row, /AI 協作）[\s\S]*AI-assisted/, `${id} must say what kind of work it is`);
 }
+/* The first three follow the résumé, in its order and with its numbers. */
 const feature = html.split('id="project-wisdom-vision"')[1].split("</article>")[0];
 for (const [, src, alt] of feature.matchAll(/<img src="([^"]+)"[^>]*?alt="([^"]+)"/gs)) {
   assert.ok(statSync(resolve(root, src)).size > 0, `Missing image: ${src}`);
   assert.ok(alt.length > 20, `Missing descriptive alt text: ${src}`);
 }
-assert.ok(feature.includes("My part") && feature.includes("我負責"), "A team project must say which part is mine.");
-assert.ok(feature.includes('href="wisdom-vision.html"') && feature.includes("今天重做"), "Link the technical choices and say what would change today.");
+assert.ok(feature.includes("I was responsible for") && feature.includes("我負責"), "A team project must say which part is mine.");
+assert.ok(feature.includes('href="wisdom-vision.html"') && feature.includes("模型改進"), "Link the technical choices and say what the retest changed.");
+for (const file of ["index.html", "resume.html"]) {
+  for (const fact of ["615", "0.947", "50,000 IMDb", "0.90", "0.89", "21,613", "12.7%", "25 of 32", "522-hour"]) {
+    assert.ok(read(file).includes(fact), `${file} is missing ${fact}`);
+  }
+}
 
 /* Retired work and claims must not come back on any public page. */
-for (const file of ["index.html", "resume.html", "links.html", "llms.txt", "script.js"]) {
+for (const file of ["index.html", "resume.html", "links.html", "llms.txt", "script.js", "system.js"]) {
   assert.doesNotMatch(read(file), /House[- ]Prices|Kaggle|Titanic|VeloGuard|OrdoStack|Agent Kernel|前 ?1%|top 1%|LLM 應用工程師/i, file);
 }
 for (const [file, canonical] of [["index.html", ""], ["resume.html", "resume.html"], ["links.html", "links.html"]]) {
   assert.ok(readFileSync(resolve(root, file), "utf8").includes(`rel="canonical" href="https://cdexswzaq0110.github.io/${canonical}"`));
 }
-/* The lab intro states a count in prose; it drifted once when cards were
-   added, so hold it to the number of cards actually on the page. */
-const WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"];
-const ZH_WORDS = ["零", "一", "二", "三", "四", "五", "六", "七", "八"];
-const labCards = [...html.matchAll(/class="lab-card/g)].length;
-const labIntro = html.match(/<p data-split="words" data-zh="([^"]+)">([^<]+)<\/p>\s*<p class="section-count"><span data-zh="AI 協作">AI-assisted</);
-assert.ok(labIntro, "Lab intro paragraph not found");
-assert.ok(labIntro[2].startsWith(`${WORDS[labCards]} ideas`),
-  `Lab intro says "${labIntro[2].split(" ")[0]}" but there are ${labCards} cards`);
-assert.ok(labIntro[1].startsWith(`${ZH_WORDS[labCards]}個`),
-  `Chinese lab intro disagrees with ${labCards} cards`);
+/* The machine learning system: six stages, real data, and an honest label. */
+const system = html.split('id="lab"')[1].split("</section>")[0];
+assert.deepEqual([...system.matchAll(/data-stage="([^"]+)"/g)].map(([, stage]) => stage),
+  ["data", "features", "train", "evaluate", "serve", "monitor"]);
+assert.ok(statSync(resolve(root, system.match(/data-system="([^"]+)"/)[1])).size > 0);
+assert.ok(system.includes("made with AI") && system.includes("與 AI 協作完成"), "Say that the interface was made with AI.");
+assert.ok(system.includes("Large Movie Review Dataset"), "Credit the dataset.");
+assert.ok(html.includes('src="system.js?'), "The system needs its script.");
 
 assert.ok(statSync(resolve(root, "google02af818ae84c33ec.html")).size > 0);
 assert.ok(readFileSync(resolve(root, "robots.txt"), "utf8").includes("Sitemap: https://cdexswzaq0110.github.io/sitemap.xml"));
 
-/* Course scores stay off the site. The résumé keeps one line with GPA and rank. */
-for (const file of ["index.html", "links.html", "llms.txt", "script.js", "wisdom-vision.html"]) {
+/* Course scores stay off the site. The résumé page repeats the PDF's one line. */
+for (const file of ["index.html", "links.html", "llms.txt", "script.js", "system.js", "wisdom-vision.html"]) {
   assert.doesNotMatch(read(file), /GPA|系排|3 ?\/ ?206|3rd of 206|99 分/, `${file} must not lead with grades`);
 }
-assert.equal(read("resume.html").match(/3\/206/g).length, 1);
+assert.equal(read("resume.html").match(/GPA 3\.95\/4\.00/g).length, 2, "GPA appears once in each language.");
 
-/* These are the tools a machine learning role asks for; keep the two lists complete. */
+/* The résumé's skill list, on both pages. */
 for (const file of ["index.html", "resume.html"]) {
-  const skills = read(file).split(file === "index.html" ? 'class="skill-grid"' : 'id="skills-title"')[1].split("</section>")[0];
-  for (const skill of ["scikit-learn", "XGBoost", "PyTorch", "TensorFlow/Keras", "YOLOv8", "OpenCV", "pandas", "NumPy", "MLflow", "Python", "C++", "SQL", "MySQL", "FastAPI", "Flask", "Docker", "Linux", "Git"]) {
+  const skills = read(file).split('class="skill-table"')[1].split("</dl>")[0];
+  for (const skill of ["Python", "C/C++", "SQL", "C#", "Java", "scikit-learn", "XGBoost", "PyTorch", "TensorFlow/Keras", "OpenCV", "YOLO", "RAG", "LangChain",
+    "Hugging Face", "Tool Calling", "Claude Code", "Codex", "Docker", "Kubernetes", "MLflow", "CI/CD", "Git/GitHub", "Linux", "pandas", "NumPy",
+    "FastAPI", "Flask", "REST API", "MySQL", "PostgreSQL", "Oracle", "AWS"]) {
     assert.ok(skills.includes(skill), `${file} is missing ${skill}`);
   }
 }
@@ -71,14 +83,35 @@ for (const file of ["index.html", "resume.html"]) {
 /* The page behind the capstone: its figures, its sources and its translation. */
 const choices = read("wisdom-vision.html");
 assert.equal(choices.match(/data-zh/g).length > 200, true, "Every sentence needs a Chinese version.");
+// 825 is the whole public dataset; the 2024 model was trained on 615 of those images.
+assert.doesNotMatch(choices + readFileSync(resolve(root, "resume.html"), "utf8"), /825 張影像|(?:trained|fine-tuned) on 825/);
+// Visitors start in English whatever their browser language, and 中 switches.
+assert.doesNotMatch(read("script.js"), /navigator\.languages?/);
+// The contest is Chihlee University of Technology's 全國程式力競賽, and older drafts had the name wrong.
+assert.doesNotMatch(read("resume.html"), /全國程式設計競賽|National Programming Contest/);
 for (const [, src] of choices.matchAll(/<img src="(assets\/[^"]+)"/g)) assert.ok(statSync(resolve(root, src)).size > 0, src);
 for (const id of ["system", "obstacle", "positioning", "results", "today", "limits", "sources"]) {
   assert.ok(choices.includes(`id="${id}"`), `Missing section: ${id}`);
 }
 for (const [, id] of choices.matchAll(/href="#([^"]+)"/g)) assert.ok(choices.includes(`id="${id}"`), `Broken anchor: ${id}`);
 for (const credit of ["graph_detection", "CC BY 4.0", "youtube.com/watch?v=Ky7if3Iho5M"]) assert.ok(choices.includes(credit), `Missing credit: ${credit}`);
-assert.match(html, /href="assets\/Huang_Hua_Yu_Resume\.pdf"\s+download\b/);
-assert.doesNotMatch(html, /href="notes/, "Notes are linked from links.html, not from the home page.");
+/* Nobody is asked to download anything: the home page links to the résumé
+   page, which shows the PDF itself and links to it for phones. */
+for (const file of ["index.html", "links.html", "resume.html"]) assert.doesNotMatch(read(file), /\sdownload\b/, `${file} must not offer a download`);
+assert.doesNotMatch(html + read("script.js").split("function initResumePdf")[0], /\.pdf/);
+assert.match(html, /href="resume\.html"/);
+assert.match(read("resume.html"), /data-pdf-frame="assets\/Huang_Hua_Yu_Resume\.pdf/);
+assert.match(read("resume.html"), /<a class="text-link" href="assets\/Huang_Hua_Yu_Resume\.pdf"/);
+/* Articles stay one click from the home page: both menus, the side dots and a
+   section that shows each reader the articles written in their language. */
+for (const menu of ["site-nav", "nav-sheet-links"]) {
+  assert.ok(html.split(`class="${menu}"`)[1].split("</nav>")[0].includes('href="notes.html"'), `${menu} must link to the articles.`);
+}
+assert.ok(html.split('class="section-rail"')[1].split("</nav>")[0].includes('href="#notes"'));
+const excerpt = html.split("<!-- notes:begin -->")[1].split("<!-- notes:end -->")[0];
+const written = (lang) => excerpt.split(`data-only="${lang}"`)[1].split("</div>")[0];
+for (const lang of ["en", "zh"]) assert.match(written(lang), /<h3><a href="notes\/[^"]+\.html">/, `The home page must list ${lang} articles.`);
+assert.doesNotMatch(excerpt.replace(/data-zh="[^"]*"/g, "").replace(written("zh"), ""), /[\u4e00-\u9fff]/, "The English home page must read in English.");
 assert.match(read("links.html"), /href="notes\.html"/);
 const notes = readFileSync(resolve(root, "notes.html"), "utf8");
 for (const target of ["articles", "daily"]) assert.ok(notes.includes('id="' + target + '"'));
@@ -105,7 +138,7 @@ assert.equal(person.jobTitle, "Machine Learning Engineer");
 const hero = html.split('id="top"')[1].split("</section>")[0];
 assert.match(hero, /data-zh="黃樺裕">TerryH Huang</);
 assert.match(hero, /data-zh="機器學習工程師">Machine Learning Engineer</);
-assert.ok(hero.includes("computer vision") && hero.includes("電腦視覺") && hero.includes("韌體"),
+assert.ok(hero.includes("machine learning and deep learning") && hero.includes("機器學習與深度學習") && hero.includes("資料結構與演算法"),
   "The first screen must state the role and what the work is.");
 for (const file of ["index.html", "resume.html", "links.html", "wisdom-vision.html", "llms.txt", "script.js"]) {
   assert.doesNotMatch(read(file), /求職|找工作|想找|正在找|open to work|looking for a (job|role|position)/i, `${file}: state the role, not the job hunt`);
@@ -171,4 +204,4 @@ for (const file of ["index.html", "resume.html", "links.html", "script.js"]) {
 for (const file of ["index.html", "resume.html", "links.html", "wisdom-vision.html", "llms.txt", "script.js", "README.md"]) {
   assert.doesNotMatch(read(file), /linkedin\.com\/in\/huayu-huang/, file);
 }
-console.log("PASS: first screen, capstone and four labelled projects, technical choices page, full skill lists, no grades or job hunting, no retired work, lab count, portrait metadata, SEO, résumé access, and one LinkedIn address.");
+console.log("PASS: first screen, three projects and six repositories, technical choices page, machine learning system, full skill lists, no grades or job hunting, no retired work, no download buttons, portrait metadata, SEO, and one LinkedIn address.");

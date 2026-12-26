@@ -18,8 +18,8 @@
     <meta property="og:image" content="https://cdexswzaq0110.github.io/assets/huang-hua-yu-terryh.jpg" />
     <meta name="twitter:card" content="summary" />
 
-    <link rel="stylesheet" href="styles.css?v=40" />
-    <script src="script.js?v=39" defer></script>
+    <link rel="stylesheet" href="styles.css?v=42" />
+    <script src="script.js?v=41" defer></script>
     <script>
       /* Apply the remembered motion choice before first paint. */
       (function () {
@@ -71,7 +71,10 @@
       <div class="container header-inner">
         <a class="brand" href="index.html" data-scramble aria-label="TerryH Huang, home">Terry H.</a>
         <nav class="site-nav" aria-label="Primary navigation">
-          <a href="index.html#work" data-scramble data-zh="作品">Work</a>
+          <a href="index.html#work" data-scramble data-zh="專案">Projects</a>
+          <a href="index.html#lab" data-scramble data-zh="ML 系統">ML System</a>
+          <a href="notes.html" data-scramble data-zh="AI 筆記">AI Notes</a>
+          <a href="index.html#about" data-scramble data-zh="關於我">About</a>
           <a href="resume.html" data-scramble data-zh="履歷">Resume</a>
           <a href="links.html" aria-current="page" data-scramble data-zh="連結">Links</a>
         </nav>
@@ -123,11 +126,15 @@
           <section aria-labelledby="project-links-title">
             <h2 id="project-links-title" data-zh="程式碼與筆記">Code and notes</h2>
             <div class="link-list">
-              <a href="wisdom-vision.html" data-preview="assets/capstone-prototype.webp"><span data-zh="智慧視界：技術選型">Wisdom Vision: technical choices</span><small data-zh="畢業專題 · 避障與室內定位">Capstone · Obstacles and positioning</small><b>→</b></a>
+              <a href="wisdom-vision.html" data-preview="assets/capstone-prototype.webp"><span data-zh="智慧視界：技術選型">Wisdom Vision: technical choices</span><small data-zh="畢業專題 · 室內定位與避障">Capstone · Positioning and obstacles</small><b>→</b></a>
               <a href="https://github.com/cdexswzaq0110/Arduino_obstacle_avoidance" target="_blank" rel="noreferrer" data-preview="assets/capstone-prototype.webp"><span data-zh="避障裝置韌體">Obstacle sensor firmware</span><small data-zh="畢業專題 · C++">Capstone · C++</small><b>↗</b></a>
+              <a href="https://github.com/cdexswzaq0110/machine-learning-labs/blob/main/Machine%20Learning%20with%20PyTorch%20and%20Scikit-Learn/ML_6.py" target="_blank" rel="noreferrer"><span data-zh="影評情感分析">Movie review sentiment</span><small data-zh="六種分類模型 · scikit-learn">Six classifiers · scikit-learn</small><b>↗</b></a>
+              <a href="https://github.com/cdexswzaq0110/deep-learning-labs/blob/main/House%20price%20prediction%20model.ipynb" target="_blank" rel="noreferrer" data-preview="assets/covers/deep-learning-labs.webp"><span data-zh="房價預測">House price prediction</span><small data-zh="神經網路 · Keras">Neural network · Keras</small><b>↗</b></a>
+              <a href="https://github.com/cdexswzaq0110/build-moat-system-design-portfolio" target="_blank" rel="noreferrer"><span data-zh="系統設計原型">System design portfolio</span><small data-zh="FastAPI · RAG · AI 協作">FastAPI · RAG · AI-assisted</small><b>↗</b></a>
+              <a href="https://github.com/cdexswzaq0110/machine-learning-labs" target="_blank" rel="noreferrer" data-preview="assets/covers/machine-learning-labs.webp"><span>Machine Learning Labs</span><small data-zh="機器學習 · scikit-learn">Machine learning · scikit-learn</small><b>↗</b></a>
+              <a href="https://github.com/cdexswzaq0110/deep-learning-labs" target="_blank" rel="noreferrer" data-preview="assets/covers/deep-learning-labs.webp"><span>Deep Learning Labs</span><small data-zh="深度學習 · Keras">Deep learning · Keras</small><b>↗</b></a>
+              <a href="https://github.com/cdexswzaq0110/data-structures-algorithms" target="_blank" rel="noreferrer"><span data-zh="資料結構與演算法">Data Structures &amp; Algorithms</span><small data-zh="C++ · 視覺化">C++ · Visualisations</small><b>↗</b></a>
               <a href="https://github.com/cdexswzaq0110/Indoor-Positioning-System" target="_blank" rel="noreferrer"><span data-zh="室內定位重做版">Indoor positioning rebuild</span><small data-zh="FastAPI · YOLO11n · AI 協作">FastAPI · YOLO11n · AI-assisted</small><b>↗</b></a>
-              <a href="https://github.com/cdexswzaq0110/machine-learning-labs" target="_blank" rel="noreferrer"><span>Machine Learning Labs</span><small data-zh="課程練習 · scikit-learn">Coursework · scikit-learn</small><b>↗</b></a>
-              <a href="https://github.com/cdexswzaq0110/deep-learning-labs" target="_blank" rel="noreferrer"><span>Deep Learning Labs</span><small data-zh="課程練習 · Keras">Coursework · Keras</small><b>↗</b></a>
               <a href="https://github.com/cdexswzaq0110/Agora" target="_blank" rel="noreferrer" data-preview="assets/covers/agora.webp"><span>Agora</span><small data-zh="程式碼審查流程 · AI 協作">Code review workflow · AI-assisted</small><b>↗</b></a>
               <a href="notes.html"><span data-zh="AI 工程筆記">AI engineering notes</span><small data-zh="技術文章 · 每日情報">Articles · Daily intelligence</small><b>→</b></a>
               <a href="https://github.com/cdexswzaq0110?tab=repositories" target="_blank" rel="noreferrer"><span data-zh="全部 repo">All repositories</span><small>GitHub</small><b>↗</b></a>
@@ -141,7 +148,7 @@
       <div class="container footer-inner">
         <p>TerryH Huang</p>
         <p data-zh="機器學習工程師">Machine Learning Engineer</p>
-        <a href="index.html" data-magnetic>Home</a>
+        <a href="index.html" data-magnetic data-zh="回首頁">Home</a>
         <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false">
           <i aria-hidden="true"></i>Motion <span data-motion-state>Off</span>
         </button>
@@ -159,9 +166,12 @@
       >
         <div class="nav-sheet-handle" aria-hidden="true"></div>
         <nav class="nav-sheet-links" aria-label="Site navigation">
-          <a href="index.html#work">Work<b aria-hidden="true">01</b></a>
-          <a href="resume.html">Resume<b aria-hidden="true">02</b></a>
-          <a href="links.html" aria-current="page">Links<b aria-hidden="true">03</b></a>
+          <a href="index.html#work"><span data-zh="專案">Projects</span><b aria-hidden="true">01</b></a>
+          <a href="index.html#lab"><span data-zh="ML 系統">ML System</span><b aria-hidden="true">02</b></a>
+          <a href="notes.html"><span data-zh="AI 筆記">AI Notes</span><b aria-hidden="true">03</b></a>
+          <a href="index.html#about"><span data-zh="關於我">About</span><b aria-hidden="true">04</b></a>
+          <a href="resume.html"><span data-zh="履歷">Resume</span><b aria-hidden="true">05</b></a>
+          <a href="links.html" aria-current="page"><span data-zh="連結">Links</span><b aria-hidden="true">06</b></a>
           <a href="https://github.com/cdexswzaq0110" target="_blank" rel="noreferrer">GitHub<b aria-hidden="true">↗</b></a>
           <a href="mailto:cdexswzaq0110@gmail.com">Email<b aria-hidden="true">→</b></a>
         </nav>

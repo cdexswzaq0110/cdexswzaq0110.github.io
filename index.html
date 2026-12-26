@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="TerryH Huang (黃樺裕) is a machine learning engineer in Taipei. Trains computer vision models, writes sensor firmware, and built an indoor guidance capstone for visually impaired people."
+      content="TerryH Huang (黃樺裕) is a machine learning engineer in Taipei with hands-on experience in machine learning and deep learning, from model development and data processing to system integration."
     />
     <meta name="author" content="黃樺裕 Huang Hua Yu (TerryH)" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -24,7 +24,7 @@
     />
     <meta
       property="og:description"
-      content="TerryH Huang (黃樺裕) is a machine learning engineer in Taipei. Trains computer vision models, writes sensor firmware, and built an indoor guidance capstone for visually impaired people."
+      content="TerryH Huang (黃樺裕) is a machine learning engineer in Taipei with hands-on experience in machine learning and deep learning, from model development and data processing to system integration."
     />
     <meta property="og:image" content="https://cdexswzaq0110.github.io/assets/huang-hua-yu-terryh.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
@@ -38,14 +38,16 @@
     />
     <meta
       name="twitter:description"
-      content="TerryH Huang (黃樺裕) is a machine learning engineer in Taipei. Trains computer vision models, writes sensor firmware, and built an indoor guidance capstone for visually impaired people."
+      content="TerryH Huang (黃樺裕) is a machine learning engineer in Taipei with hands-on experience in machine learning and deep learning, from model development and data processing to system integration."
     />
     <meta name="twitter:image" content="https://cdexswzaq0110.github.io/assets/huang-hua-yu-terryh.jpg" />
     <meta name="twitter:image:alt" content="Portrait of TerryH Huang (黃樺裕)" />
 
     <link rel="preload" as="image" href="assets/cappuccino.webp" fetchpriority="high" />
-    <link rel="stylesheet" href="styles.css?v=40" />
-    <script src="script.js?v=39" defer></script>
+    <link rel="stylesheet" href="styles.css?v=42" />
+    <link rel="stylesheet" href="notes/style.css?v=6" />
+    <script src="script.js?v=41" defer></script>
+    <script src="system.js?v=1" defer></script>
     <script>
       /* Set intro + capability flags before first paint to avoid a flash. */
       (function () {
@@ -75,18 +77,22 @@
             "email": "mailto:cdexswzaq0110@gmail.com",
             "jobTitle": "Machine Learning Engineer",
             "image": "https://cdexswzaq0110.github.io/assets/huang-hua-yu-terryh.jpg",
-            "description": "Machine learning engineer in Taipei who trains computer vision models and writes sensor firmware.",
+            "description": "Machine learning engineer in Taipei with hands-on experience in machine learning, deep learning, data processing and system integration.",
             "knowsAbout": [
               "Machine Learning",
               "Deep Learning",
               "Computer Vision",
               "Object Detection",
+              "Natural Language Processing",
+              "Large Language Models",
+              "Data Structures and Algorithms",
               "Linear Algebra",
               "Statistics",
-              "Embedded Systems",
               "Python",
               "C++",
+              "scikit-learn",
               "PyTorch",
+              "TensorFlow",
               "Docker"
             ],
             "sameAs": [
@@ -152,7 +158,9 @@
       <div class="container header-inner">
         <a class="brand" href="#top" data-scramble aria-label="TerryH Huang, home">Terry H.</a>
         <nav class="site-nav" aria-label="Primary navigation">
-          <a href="#work" data-scramble data-zh="作品">Work</a>
+          <a href="#work" data-scramble data-zh="專案">Projects</a>
+          <a href="#lab" data-scramble data-zh="ML 系統">ML System</a>
+          <a href="notes.html" data-scramble data-zh="AI 筆記">AI Notes</a>
           <a href="#about" data-scramble data-zh="關於我">About</a>
           <a href="resume.html" data-scramble data-zh="履歷">Resume</a>
           <a href="links.html" data-scramble data-zh="連結">Links</a>
@@ -187,9 +195,11 @@
 
     <nav class="section-rail" data-rail aria-label="Section shortcuts">
       <a href="#top"><span class="rail-label" data-zh="開頭">Intro</span><span class="rail-dot"></span></a>
-      <a href="#work"><span class="rail-label" data-zh="作品">Work</span><span class="rail-dot"></span></a>
+      <a href="#skills"><span class="rail-label" data-zh="技術能力">Skills</span><span class="rail-dot"></span></a>
+      <a href="#work"><span class="rail-label" data-zh="專案">Projects</span><span class="rail-dot"></span></a>
+      <a href="#lab"><span class="rail-label" data-zh="ML 系統">ML System</span><span class="rail-dot"></span></a>
+      <a href="#notes"><span class="rail-label" data-zh="AI 筆記">AI Notes</span><span class="rail-dot"></span></a>
       <a href="#about"><span class="rail-label" data-zh="關於我">About</span><span class="rail-dot"></span></a>
-      <a href="#lab"><span class="rail-label" data-zh="模型">Model</span><span class="rail-dot"></span></a>
       <a href="#contact"><span class="rail-label" data-zh="聯絡">Contact</span><span class="rail-dot"></span></a>
     </nav>
 
@@ -202,19 +212,11 @@
               <span class="hero-line" data-zh="黃樺裕">TerryH Huang</span>
               <span class="hero-line hero-role" data-zh="機器學習工程師">Machine Learning Engineer</span>
             </h1>
-            <p class="hero-lead" data-zh="我訓練電腦視覺模型，也寫感測器的韌體。畢業專題做的是幫視障者在室內走動的系統。">
-              I train computer vision models and write sensor firmware. My capstone helps visually impaired people move around indoors.
+            <p class="hero-lead" data-zh="具備資料結構與演算法基礎，也有機器學習與深度學習的實作經驗，能完成模型開發、資料處理與系統整合。">
+              I have a foundation in data structures and algorithms, and hands-on experience in machine learning and deep learning. My work covers model development, data processing and system integration.
             </p>
             <div class="hero-actions">
-              <a
-                class="button"
-                href="assets/Huang_Hua_Yu_Resume.pdf"
-                download
-                data-magnetic
-                data-zh="履歷 PDF ↓"
-              >
-                Résumé PDF ↓
-              </a>
+              <a class="button" href="#work" data-magnetic data-zh="看專案 ↓">See projects ↓</a>
               <a class="button button-secondary" href="https://github.com/cdexswzaq0110" target="_blank" rel="noreferrer" data-magnetic>GitHub ↗</a>
             </div>
             <p class="status-pill" data-zh="&lt;i aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;台灣・台北">
@@ -237,7 +239,7 @@
           </div>
         </div>
 
-        <a class="hero-scroll" href="#work" aria-label="Scroll to selected work">
+        <a class="hero-scroll" href="#skills" aria-label="Scroll to what I can work on">
           <span data-zh="往下捲">Scroll</span>
           <span class="hero-scroll-line" aria-hidden="true"></span>
         </a>
@@ -247,11 +249,45 @@
         <div class="marquee" data-marquee>
           <div class="marquee-track" data-marquee-track>
             <span>Machine Learning</span><b aria-hidden="true">✳</b>
-            <span>Computer Vision</span><b aria-hidden="true">✳</b>
-            <span>Linear Algebra</span><b aria-hidden="true">✳</b>
             <span>Deep Learning</span><b aria-hidden="true">✳</b>
-            <span>Python</span><b aria-hidden="true">✳</b>
-            <span>C++</span><b aria-hidden="true">✳</b>
+            <span>Computer Vision</span><b aria-hidden="true">✳</b>
+            <span>NLP</span><b aria-hidden="true">✳</b>
+            <span>LLM</span><b aria-hidden="true">✳</b>
+            <span>Algorithms</span><b aria-hidden="true">✳</b>
+          </div>
+        </div>
+      </section>
+
+      <section class="section skills-section" id="skills" aria-label="What I can work on, and technical skills">
+        <div class="container skills-grid">
+          <div class="skills-work">
+            <div class="section-heading">
+              <h2 id="offer-title" data-zh="可參與的工作">What I can work on</h2>
+              <span aria-hidden="true"></span>
+            </div>
+            <ul>
+              <li data-zh="使用 Python（scikit-learn、TensorFlow / PyTorch）建構、訓練與評估機器學習模型">Build, train and evaluate machine learning models in Python (<span class="nobr">scikit-learn</span>, TensorFlow&nbsp;/ PyTorch)</li>
+              <li data-zh="資料前處理、特徵工程、資料清理與轉換">Data preprocessing, feature engineering, data cleaning and transformation</li>
+              <li data-zh="模型調參、交叉驗證與效能優化，提升預測準確率">Hyperparameter tuning, cross-validation and performance optimisation</li>
+              <li data-zh="比較與分析多種機器學習演算法，如分類與回歸模型">Compare and analyse machine learning algorithms, such as classification and regression models</li>
+              <li data-zh="開發 AI 應用，如影像辨識、自然語言處理（NLP）、大型語言模型（LLM）與資料分析系統">Develop AI applications: image recognition, natural language processing (NLP), large language models (LLM) and data analysis systems</li>
+              <li data-zh="閱讀技術文件並實作相關模型或演算法，具備線性代數、微積分與統計學基礎">Read technical documents and implement the models or algorithms in them, with a foundation in linear algebra, calculus and statistics</li>
+              <li data-zh="配合團隊進行系統開發、版本控制（Git）與軟體工程流程，學過敏捷開發（Agile&nbsp;/ Scrum）">Work with a team on system development, version control (Git) and software engineering, with training in Agile&nbsp;/ Scrum</li>
+            </ul>
+          </div>
+          <div class="skills-tools">
+            <div class="section-heading">
+              <h2 id="skills-title" data-zh="技術能力">Technical skills</h2>
+              <span aria-hidden="true"></span>
+            </div>
+            <dl class="skill-table">
+              <div><dt>Programming</dt><dd>Python, C/C++, SQL, C#, Java</dd></div>
+              <div><dt>ML &amp; Modeling</dt><dd>scikit-learn, XGBoost, PyTorch, TensorFlow/Keras, OpenCV, YOLO</dd></div>
+              <div><dt>LLM &amp; Agents</dt><dd>RAG, LangChain, Hugging Face, Tool Calling, Claude Code, Codex</dd></div>
+              <div><dt>MLOps &amp; Production</dt><dd>Docker, Kubernetes, MLflow, CI/CD, Git/GitHub, Linux</dd></div>
+              <div><dt>Backend &amp; Data</dt><dd>pandas, NumPy, FastAPI, Flask, REST API, MySQL, PostgreSQL, Oracle, AWS</dd></div>
+              <div><dt>Languages</dt><dd data-zh="中文（母語）、English">Chinese (native), English</dd></div>
+            </dl>
           </div>
         </div>
       </section>
@@ -259,7 +295,7 @@
       <section class="section work-section" id="work" aria-labelledby="work-title">
         <div class="container">
           <div class="section-heading">
-            <h2 id="work-title" data-zh="作品">Work</h2>
+            <h2 id="work-title" data-zh="專案">Projects</h2>
             <span aria-hidden="true"></span>
           </div>
 
@@ -268,40 +304,35 @@
             data-href="wisdom-vision.html">
             <div class="feature-media">
               <figure>
-                <img src="assets/capstone-prototype.webp" width="768" height="768" loading="lazy" decoding="async"
-                  alt="Breadboard prototype with an HC-SR04 ultrasonic sensor and an Arduino Uno. A phone beside it shows 3 cm and a ruler lies in the gap." />
-                <figcaption data-zh="第一版原型，2024 年 6 月。手機顯示 3 公分，旁邊放尺核對。">First prototype, June 2024. The phone reads 3 cm and the ruler checks it.</figcaption>
+                <img src="assets/capstone-prototype.webp" width="820" height="561" loading="lazy" decoding="async"
+                  alt="An HC-SR04 ultrasonic sensor and a buzzer on a breadboard, mounted on top of a control board in a clear case. An inset shows the device strapped to a lower leg." />
+                <figcaption data-zh="避障裝置：超音波感測器和蜂鳴器裝在控制板上。右上角是綁在小腿上的樣子。">The obstacle sensor: ultrasound and a buzzer on top of the control board. The inset shows it worn on the lower leg.</figcaption>
               </figure>
-              <figure class="beep">
+              <figure class="turned">
                 <ol>
-                  <li><span data-zh="80 公分內">Under 80 cm</span><i class="beep-on" aria-hidden="true"></i><b data-zh="一直響">Constant</b></li>
-                  <li><span data-zh="80–150 公分">80–150 cm</span><i class="beep-fast" aria-hidden="true"></i><b data-zh="急促">Fast</b></li>
-                  <li><span data-zh="150–180 公分">150–180 cm</span><i class="beep-slow" aria-hidden="true"></i><b data-zh="較慢">Slow</b></li>
-                  <li><span data-zh="更遠">Farther</span><i class="beep-off" aria-hidden="true"></i><b data-zh="不響">Silent</b></li>
+                  <li><span data-zh="貼正">Upright</span><svg viewBox="0 0 290 10" aria-hidden="true"><pattern id="read-0" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M1.6 1.6h6.8v6.8h-6.8z" transform="rotate(0 5 5)" /></pattern><path fill="url(#read-0)" d="M0 0h290v10H0z" /></svg><b>29<small> / 29</small></b></li>
+                  <li><span data-zh="轉 15°">Turned 15°</span><svg viewBox="0 0 290 10" aria-hidden="true"><pattern id="read-1" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M1.6 1.6h6.8v6.8h-6.8z" transform="rotate(15 5 5)" /></pattern><path fill="url(#read-1)" d="M0 0h90v10H0z" /><pattern id="lost-1" width="10" height="10" patternUnits="userSpaceOnUse"><path class="is-lost" d="M1.6 1.6h6.8v6.8h-6.8z" transform="rotate(15 5 5)" /></pattern><path fill="url(#lost-1)" d="M90 0h200v10h-200z" /></svg><b>9<small> / 29</small></b></li>
+                  <li><span data-zh="轉 30°">Turned 30°</span><svg viewBox="0 0 290 10" aria-hidden="true"><pattern id="read-2" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M1.6 1.6h6.8v6.8h-6.8z" transform="rotate(30 5 5)" /></pattern><path fill="url(#read-2)" d="M0 0h50v10H0z" /><pattern id="lost-2" width="10" height="10" patternUnits="userSpaceOnUse"><path class="is-lost" d="M1.6 1.6h6.8v6.8h-6.8z" transform="rotate(30 5 5)" /></pattern><path fill="url(#lost-2)" d="M50 0h240v10h-240z" /></svg><b>5<small> / 29</small></b></li>
                 </ol>
-                <figcaption data-zh="蜂鳴器的節奏。距離先做低通濾波，越近響得越密。">Buzzer rhythm. Readings pass a low-pass filter, and closer means denser.</figcaption>
+                <figcaption data-zh="一格是一種標記，實心的代表模型認得。標記一轉，認得的就變少（2026 年重測）。">Each square is one marker, and the filled ones were read correctly. Turn the markers and the model loses them (2026 retest).</figcaption>
               </figure>
             </div>
             <div class="feature-body">
-              <p class="feature-kicker" data-zh="六人畢業專題，淡江資管系 2024 專題製作競賽第二名">Six-person capstone, 2nd place in the department’s 2024 project competition</p>
+              <p class="feature-kicker">C/C++, Arduino, Python, YOLO</p>
               <h3 data-zh="智慧視界：視障者的室內導引">Wisdom Vision: indoor guidance for visually impaired people</h3>
-              <p class="feature-lead" data-zh="相機認出前面是什麼，超音波量出還有多遠，再用聲音告訴使用者。">A camera recognises what is ahead, ultrasound measures how far away it is, and sound tells the user.</p>
+              <p class="feature-lead" data-zh="六人畢業專題，獲系上專題競賽第二名。以電腦視覺辨識前方物體，超音波量測距離，再用聲音提示使用者。我負責室內定位與避障裝置。">Six-person capstone, second place in the department’s project competition. Computer vision recognises what is ahead, ultrasound measures the distance, and sound tells the user. I was responsible for the indoor positioning and the obstacle sensor.</p>
               <dl>
                 <div>
-                  <dt data-zh="我負責">My part</dt>
-                  <dd data-zh="穿戴式避障裝置的電路和韌體，以及室內定位的標記、模型和座標換算。">The circuit and firmware of the wearable obstacle sensor, and the markers, model and coordinates behind indoor positioning.</dd>
+                  <dt data-zh="室內定位">Indoor positioning</dt>
+                  <dd data-zh="在教室張貼 29 種標記，用 615 張影像微調 YOLOv8n 物件偵測模型，認出標記即可查出位置，測試集 mAP50-95 為 0.947。">I put up 29 markers around a classroom and fine-tuned a YOLOv8n object detection model on 615 images. Reading a marker gives the position. mAP50-95 on the test set is 0.947.</dd>
                 </div>
                 <div>
-                  <dt data-zh="避障">Obstacles</dt>
-                  <dd data-zh="超音波直接量出距離，不用訓練模型。藍牙接不上隊友的 App，我換成內建 &lt;span class=&quot;nobr&quot;&gt;Wi-Fi&lt;/span&gt; 的 ESP8266，兩週後接通。">Ultrasound measures distance directly, with no model to train. Bluetooth would not work with my teammate’s app, so I moved to an ESP8266 with built-in <span class="nobr">Wi-Fi</span>. It worked two weeks later.</dd>
+                  <dt data-zh="模型改進">Model improvement</dt>
+                  <dd data-zh="2026 年與 AI 協作重測，發現標記轉 30 度後，29 種只認得 5 種，原因是訓練時沒有做旋轉的資料增強。下一版改用 AprilTag，模擬測試全部讀得到。">A 2026 retest, done with AI, showed that once markers turn by 30 degrees the model reads only 5 of 29, because training had no rotation augmentation. The next version uses AprilTag, which read every marker in simulation.</dd>
                 </div>
                 <div>
-                  <dt data-zh="定位">Position</dt>
-                  <dd data-zh="教室裡貼了 29 種標記。手機拍到後，YOLOv8n 認出是哪一種，再查表換成座標。標記形狀簡單，所以用最小的模型，權重只有 6 MB。">We placed 29 markers around a classroom. YOLOv8n reads the one in the photo and a table gives its coordinates. The shapes are simple, so I used the smallest model, at 6 MB.</dd>
-                </div>
-                <div>
-                  <dt data-zh="今天重做">Today</dt>
-                  <dd data-zh="重測後發現，標記轉 30 度，模型就只認得 29 種裡的 5 種。下一版換成 AprilTag，不用訓練，在模擬裡從任何方向都讀得到。">A retest showed that once markers turn by 30 degrees, the model reads only 5 of 29. The next version uses AprilTag, which needs no training and read from every direction in simulation.</dd>
+                  <dt data-zh="避障裝置">Obstacle sensor</dt>
+                  <dd data-zh="以 C++ 撰寫超音波感測器韌體。藍牙接不上隊友的 App，改用 ESP8266 以 &lt;span class=&quot;nobr&quot;&gt;Wi-Fi&lt;/span&gt; 傳送後接通。">I wrote the ultrasonic sensor firmware in C++. Bluetooth would not connect to a teammate’s app, so I moved to an ESP8266 over <span class="nobr">Wi-Fi</span>, which did.</dd>
                 </div>
               </dl>
               <div class="feature-links">
@@ -311,29 +342,308 @@
             </div>
           </article>
 
+          <article class="feature" id="project-movie-reviews" tabindex="-1" data-project
+            data-title="Movie review sentiment" data-title-zh="影評情感分析" data-kind="Machine learning" data-kind-zh="機器學習"
+            data-href="https://github.com/cdexswzaq0110/machine-learning-labs/blob/main/Machine%20Learning%20with%20PyTorch%20and%20Scikit-Learn/ML_6.py">
+            <div class="feature-media">
+              <figure class="bars">
+                <ol>
+                  <li class="is-best" style="--value: .90"><span>SVM</span><i></i><b>0.90</b></li>
+                  <li style="--value: .89"><span>Logistic regression</span><i></i><b>0.89</b></li>
+                  <li style="--value: .86"><span>Perceptron</span><i></i><b>0.86</b></li>
+                  <li style="--value: .85"><span>Random forest</span><i></i><b>0.85</b></li>
+                  <li style="--value: .77"><span>k-nearest neighbours</span><i></i><b>0.77</b></li>
+                  <li style="--value: .73"><span>Decision tree</span><i></i><b>0.73</b></li>
+                </ol>
+                <figcaption data-zh="六種分類模型在 2.5 萬則沒看過的影評上的準確率。亂猜是 0.50。">Accuracy of the six classifiers on 25,000 reviews that they had not seen. Guessing scores 0.50.</figcaption>
+              </figure>
+            </div>
+            <div class="feature-body">
+              <p class="feature-kicker">Python, scikit-learn</p>
+              <h3 data-zh="影評情感分析：六種分類模型比較">Movie review sentiment analysis: <span class="nobr">six classifiers compared</span></h3>
+              <dl>
+                <div>
+                  <dt data-zh="資料與模型">Data and models</dt>
+                  <dd data-zh="清理 5 萬則 IMDb 影評，轉成 TF-IDF 特徵後，訓練 SVM、Random Forest 等六種分類模型。">I cleaned 50,000 IMDb reviews, turned them into TF-IDF features and trained six classifiers, including SVM and random forest.</dd>
+                </div>
+                <div>
+                  <dt data-zh="調參與結果">Tuning and result</dt>
+                  <dd data-zh="以 5 折交叉驗證調整參數，測試準確率以 SVM 的 0.90 最高，Logistic Regression 的 0.89 次之。">I tuned them with 5-fold cross-validation. SVM had the highest test accuracy at 0.90, followed by logistic regression at 0.89.</dd>
+                </div>
+              </dl>
+              <div class="feature-links">
+                <a class="text-link" href="https://github.com/cdexswzaq0110/machine-learning-labs/blob/main/Machine%20Learning%20with%20PyTorch%20and%20Scikit-Learn/ML_6.py" target="_blank" rel="noreferrer" data-zh="程式碼 ↗">Code ↗</a>
+                <a class="text-link" href="#lab" data-zh="在這頁玩小型版 ↓">Try a small version below ↓</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature" id="project-house-price" tabindex="-1" data-project
+            data-title="House price prediction" data-title-zh="房價預測" data-kind="Deep learning" data-kind-zh="深度學習"
+            data-href="https://github.com/cdexswzaq0110/deep-learning-labs/blob/main/House%20price%20prediction%20model.ipynb">
+            <div class="feature-media">
+              <figure class="dots">
+                <ol>
+                  <li class="is-best" style="--at: .264"><span>L2</span><i></i><b>12.7%</b></li>
+                  <li style="--at: .693"><span data-zh="原本的網路">Original network</span><i></i><b>13.2%</b></li>
+                  <li style="--at: .714"><span data-zh="縮小網路">Smaller network</span><i></i><b>13.2%</b></li>
+                  <li style="--at: .914"><span>Dropout</span><i></i><b>13.5%</b></li>
+                </ol>
+                <p class="dots-axis" aria-hidden="true"><span>12.4%</span><span>13.6%</span></p>
+                <figcaption data-zh="測試集的平均誤差占平均房價的比例，越左邊越準。橫軸從 12.4% 開始，差距其實不大。">Average test error as a share of the mean price, so further left is better. The axis starts at 12.4%, and the gaps are small.</figcaption>
+              </figure>
+            </div>
+            <div class="feature-body">
+              <p class="feature-kicker">Python, TensorFlow/Keras</p>
+              <h3 data-zh="房價預測：神經網路回歸模型">House price prediction: neural network regression</h3>
+              <dl>
+                <div>
+                  <dt data-zh="資料與模型">Data and model</dt>
+                  <dd data-zh="整理 2.1 萬筆房屋資料，完成日期拆解、標準化與資料切分，訓練神經網路回歸模型。">I prepared 21,613 house records by splitting dates, standardising features and splitting the data, then trained a neural network regression model.</dd>
+                </div>
+                <div>
+                  <dt data-zh="防過擬合">Overfitting</dt>
+                  <dd data-zh="比較縮小網路、L2 與 Dropout 三種防過擬合做法，L2 誤差最低，約為平均房價的 12.7%。">I compared a smaller network, L2 and dropout. L2 had the lowest error, about 12.7% of the mean price.</dd>
+                </div>
+              </dl>
+              <div class="feature-links">
+                <a class="text-link" href="https://github.com/cdexswzaq0110/deep-learning-labs/blob/main/House%20price%20prediction%20model.ipynb" target="_blank" rel="noreferrer">Notebook ↗</a>
+              </div>
+            </div>
+          </article>
+
           <div class="work-more">
+            <h3 data-zh="其他 repo">Additional repositories</h3>
             <ul>
+              <li id="project-build-moat" tabindex="-1" data-project data-title="System design portfolio" data-title-zh="系統設計原型" data-kind="AI-assisted" data-kind-zh="AI 協作" data-href="https://github.com/cdexswzaq0110/build-moat-system-design-portfolio">
+                <a href="https://github.com/cdexswzaq0110/build-moat-system-design-portfolio" target="_blank" rel="noreferrer" data-zh="系統設計原型">System design portfolio</a>
+                <span data-zh="QR Code Generator、Knowledge Base Q&amp;A Bot、Task Scheduler 三個 FastAPI 原型。Q&amp;A Bot 以 RAG 從文件找出相關段落再回答，32 題測試中有 25 題第一筆就找對（AI 協作）">Three FastAPI prototypes: QR Code Generator, Knowledge Base Q&amp;A Bot and Task Scheduler. The bot uses RAG to find passages before it answers, and ranked the right one first in 25 of 32 test questions (<span class="nobr">AI-assisted</span>)</span>
+              </li>
+              <li id="project-machine-learning-labs" tabindex="-1" data-project data-title="Machine Learning Labs" data-title-zh="Machine Learning Labs" data-kind="Machine learning" data-kind-zh="機器學習" data-href="https://github.com/cdexswzaq0110/machine-learning-labs">
+                <a href="https://github.com/cdexswzaq0110/machine-learning-labs" target="_blank" rel="noreferrer">Machine Learning Labs</a>
+                <span data-zh="特徵選擇、PCA／LDA 降維、AdaBoost 與學習曲線的實作">Feature selection, PCA / LDA, AdaBoost and learning curves</span>
+              </li>
+              <li id="project-deep-learning-labs" tabindex="-1" data-project data-title="Deep Learning Labs" data-title-zh="Deep Learning Labs" data-kind="Deep learning" data-kind-zh="深度學習" data-href="https://github.com/cdexswzaq0110/deep-learning-labs">
+                <a href="https://github.com/cdexswzaq0110/deep-learning-labs" target="_blank" rel="noreferrer">Deep Learning Labs</a>
+                <span data-zh="用 Keras 做神經網路，比較模型大小、L2 和 dropout">Neural networks in Keras, comparing network size, L2 and dropout</span>
+              </li>
+              <li id="project-data-structures" tabindex="-1" data-project data-title="Data Structures &amp; Algorithms" data-title-zh="資料結構與演算法" data-kind="C++" data-kind-zh="C++" data-href="https://github.com/cdexswzaq0110/data-structures-algorithms">
+                <a href="https://github.com/cdexswzaq0110/data-structures-algorithms" target="_blank" rel="noreferrer" data-zh="資料結構與演算法">Data Structures &amp; Algorithms</a>
+                <span data-zh="C++ 資料結構與演算法的實作及視覺化">Implementations in C++, with visualisations</span>
+              </li>
               <li id="project-indoor-positioning" tabindex="-1" data-project data-title="Indoor positioning rebuild" data-title-zh="室內定位重做版" data-kind="AI-assisted" data-kind-zh="AI 協作" data-href="https://github.com/cdexswzaq0110/Indoor-Positioning-System">
                 <a href="https://github.com/cdexswzaq0110/Indoor-Positioning-System" target="_blank" rel="noreferrer" data-zh="室內定位重做版">Indoor positioning rebuild</a>
-                <span data-zh="用 FastAPI、YOLO11n 和 WebSocket 把位置即時送到地圖（2026，AI 協作）">FastAPI, YOLO11n and WebSocket send each position to a live map (2026, AI-assisted)</span>
-              </li>
-              <li id="project-machine-learning-labs" tabindex="-1" data-project data-title="Machine Learning Labs" data-title-zh="Machine Learning Labs" data-kind="Coursework" data-kind-zh="課程練習" data-href="https://github.com/cdexswzaq0110/machine-learning-labs">
-                <a href="https://github.com/cdexswzaq0110/machine-learning-labs" target="_blank" rel="noreferrer">Machine Learning Labs</a>
-                <span data-zh="課程練習：分類器比較、特徵選擇、PCA、LDA、AdaBoost、影評情感分析，用 scikit-learn">Coursework in scikit-learn: classifiers, feature selection, PCA, LDA, AdaBoost and movie-review sentiment</span>
-              </li>
-              <li id="project-deep-learning-labs" tabindex="-1" data-project data-title="Deep Learning Labs" data-title-zh="Deep Learning Labs" data-kind="Coursework" data-kind-zh="課程練習" data-href="https://github.com/cdexswzaq0110/deep-learning-labs">
-                <a href="https://github.com/cdexswzaq0110/deep-learning-labs" target="_blank" rel="noreferrer">Deep Learning Labs</a>
-                <span data-zh="課程練習：預測房價，比較模型大小、L2 和 dropout，用 Keras">Coursework in Keras: house price models comparing network size, L2 and dropout</span>
+                <span data-zh="用 FastAPI、YOLO11n 和 WebSocket 把位置即時送到地圖（2026，AI 協作）">FastAPI, YOLO11n and WebSocket send each position to a live map (2026, <span class="nobr">AI-assisted</span>)</span>
               </li>
               <li id="project-agora" tabindex="-1" data-project data-title="Agora" data-title-zh="Agora" data-kind="AI-assisted" data-kind-zh="AI 協作" data-href="https://github.com/cdexswzaq0110/Agora">
                 <a href="https://github.com/cdexswzaq0110/Agora" target="_blank" rel="noreferrer">Agora</a>
-                <span data-zh="給 AI 寫程式工具用的程式碼審查流程（AI 協作）">A code review workflow for AI coding tools (AI-assisted)</span>
+                <span data-zh="給 AI 寫程式工具用的程式碼審查流程（AI 協作）">A code review workflow for AI coding tools (<span class="nobr">AI-assisted</span>)</span>
               </li>
             </ul>
             <a class="text-link" href="https://github.com/cdexswzaq0110?tab=repositories" target="_blank" rel="noreferrer" data-zh="全部 GitHub repo ↗">All repositories ↗</a>
           </div>
         </div>
       </section>
+
+      <section class="section system-section" id="lab" aria-labelledby="lab-title">
+        <div class="container">
+          <div class="section-heading section-heading-light">
+            <h2 id="lab-title" data-zh="機器學習系統">Machine learning system</h2>
+            <span aria-hidden="true"></span>
+          </div>
+          <div class="section-intro">
+            <p data-split="words" data-zh="一套小型系統，直接在你的瀏覽器裡訓練。改動一個地方，看其他部分怎麼跟著變。">One small system that trains in your browser. Change one part and watch the rest react.</p>
+          </div>
+
+          <noscript><p class="sys-story">This section trains a model in the browser, so it needs JavaScript.</p></noscript>
+
+          <div class="system" data-system="assets/movie-reviews.json">
+            <div class="sys-bar">
+              <div class="sys-cases" role="group" aria-label="Situations to try / 可以試的狀況">
+                <button type="button" data-case="healthy" aria-pressed="true" data-zh="正常">Healthy</button>
+                <button type="button" data-case="few" aria-pressed="false" data-zh="資料太少">Too little data</button>
+                <button type="button" data-case="noisy" aria-pressed="false" data-zh="答案標錯">Wrong labels</button>
+                <button type="button" data-case="narrow" aria-pressed="false" data-zh="字彙太少">Too few words</button>
+                <button type="button" data-case="loose" aria-pressed="false" data-zh="過擬合">Overfitting</button>
+                <button type="button" data-case="strict" aria-pressed="false" data-zh="門檻太高">Strict threshold</button>
+                <button type="button" data-case="drift" aria-pressed="false" data-zh="使用者習慣改變">Users change</button>
+              </div>
+              <p class="sys-story" data-sys="story"></p>
+              <p class="visually-hidden" role="status" data-sys="announce"></p>
+            </div>
+
+            <div class="sys-loop">
+              <article class="sys-card" data-stage="data" aria-labelledby="sys-data">
+                <header>
+                  <h3 id="sys-data" data-zh="資料">Data</h3>
+                  <p><b data-sys="reviews">2,000</b> <span data-zh="則影評">reviews</span></p>
+                </header>
+                <p class="sys-note" data-zh="一個點是一則影評，附上正面或負面的答案。">Each dot is a movie review, labelled positive or negative.</p>
+                <div class="sys-figure"><canvas data-sys="wall" role="img" aria-label="Training reviews"></canvas></div>
+                <ul class="sys-legend">
+                  <li data-key="good" data-zh="正面">positive</li>
+                  <li data-key="poor" data-zh="負面">negative</li>
+                  <li data-key="wrong" data-zh="標錯">wrong label</li>
+                  <li data-key="typed" data-sys="new-typing" data-zh="新打法" hidden>new typing</li>
+                </ul>
+                <div class="sys-controls">
+                  <label class="sys-range"><span data-zh="影評數量">Reviews</span><b></b><input type="range" data-sys-set="reviews" min="0" max="5" step="1" value="5" /></label>
+                  <label class="sys-range"><span data-zh="答案標錯的比例">Wrong labels</span><b></b><input type="range" data-sys-set="noise" min="0" max="40" step="5" value="0" /></label>
+                </div>
+                <span class="sys-flow" aria-hidden="true"></span>
+              </article>
+
+              <article class="sys-card" data-stage="features" aria-labelledby="sys-features">
+                <header>
+                  <h3 id="sys-features" data-zh="特徵">Features</h3>
+                  <p><b data-sys="known">2,000</b> <span data-zh="個認得的字">words known</span></p>
+                </header>
+                <p class="sys-note" data-zh="第 05 站的句子變成數字（TF-IDF）。越少見的字，柱子越高。">The sentence from step 05 as <span class="nobr">TF-IDF</span> numbers. Rarer words get taller bars.</p>
+                <div class="sys-figure sys-figure-words"><ul class="sys-words" data-sys="words"></ul></div>
+                <p class="sys-key" data-zh="灰字太常見，直接略過；劃掉的字不在字彙裡。">Grey words are too common to help. Crossed-out words are not in the vocabulary.</p>
+                <div class="sys-controls">
+                  <label class="sys-range"><span data-zh="字彙大小">Vocabulary</span><b></b><input type="range" data-sys-set="vocab" min="0" max="5" step="1" value="5" /></label>
+                </div>
+                <span class="sys-flow" aria-hidden="true"></span>
+              </article>
+
+              <article class="sys-card" data-stage="train" aria-labelledby="sys-train">
+                <header>
+                  <h3 id="sys-train" data-zh="訓練">Train</h3>
+                  <p><b data-sys="train-score">—</b> <span data-zh="訓練過的影評">on training reviews</span></p>
+                </header>
+                <p class="sys-note" data-zh="邏輯斯回歸讀 30 輪資料，損失越低越好。">Logistic regression reads the data 30 times. Lower loss is better.</p>
+                <div class="sys-figure"><svg data-sys="curves" role="img" aria-label="Loss per epoch"></svg></div>
+                <dl class="sys-learned">
+                  <div data-side="good"><dt data-zh="學到的正面字">Positive words</dt><dd data-sys="good" lang="en"></dd></div>
+                  <div data-side="poor"><dt data-zh="學到的負面字">Negative words</dt><dd data-sys="poor" lang="en"></dd></div>
+                </dl>
+                <div class="sys-controls">
+                  <label class="sys-range"><span data-zh="正則化（L2）">Regularisation (L2)</span><b></b><input type="range" data-sys-set="l2" min="0" max="6" step="1" value="3" /></label>
+                </div>
+                <span class="sys-flow" aria-hidden="true"></span>
+              </article>
+
+              <article class="sys-card" data-stage="evaluate" aria-labelledby="sys-evaluate">
+                <header>
+                  <h3 id="sys-evaluate" data-zh="評估">Evaluate</h3>
+                  <p><b data-sys="test-score">—</b> <span data-zh="沒看過的影評">on new reviews</span></p>
+                </header>
+                <p class="sys-note" data-zh="1,000 則沒看過的影評，依模型給的分數排開。空心的是判錯的。">1,000 unseen reviews, sorted by the model’s score. Hollow bars are mistakes.</p>
+                <div class="sys-figure"><svg data-sys="bars" role="img" aria-label="Scores of 1,000 reviews"></svg></div>
+                <dl class="sys-facts">
+                  <div><dt data-zh="精確率">Precision</dt><dd data-sys="precision">—</dd></div>
+                  <div><dt data-zh="召回率">Recall</dt><dd data-sys="recall">—</dd></div>
+                  <div><dt data-zh="判錯">Mistakes</dt><dd data-sys="mistakes">—</dd></div>
+                </dl>
+                <div class="sys-controls">
+                  <label class="sys-range"><span data-zh="判為正面的門檻">Threshold for “positive”</span><b></b><input type="range" data-sys-set="cut" min="5" max="95" step="5" value="50" /></label>
+                </div>
+                <span class="sys-flow" aria-hidden="true"></span>
+              </article>
+
+              <article class="sys-card" data-stage="serve" aria-labelledby="sys-serve">
+                <header>
+                  <h3 id="sys-serve" data-zh="上線">Serve</h3>
+                  <p><b data-sys="reply-score">—</b> <span data-sys="reply-word"></span></p>
+                </header>
+                <label class="sys-write">
+                  <span data-zh="寫一句英文影評，模型會馬上回答。">Write a review and the model answers as you type.</span>
+                  <textarea data-sys="text" rows="3" maxlength="240" spellcheck="false" autocomplete="off" lang="en"></textarea>
+                </label>
+                <div class="sys-samples" role="group" aria-label="Sample sentences / 範例句">
+                  <button type="button" data-sample="good" data-zh="好評">Good</button>
+                  <button type="button" data-sample="bad" data-zh="負評">Bad</button>
+                  <button type="button" data-sample="plain" lang="en">Not bad</button>
+                  <button type="button" data-sample="short" data-zh="省略母音">No vowels</button>
+                </div>
+                <div class="sys-gauge" data-sys="gauge" aria-hidden="true"><span data-zh="負面">negative</span><i></i><span data-zh="正面">positive</span></div>
+                <div class="sys-reasons">
+                  <ul class="sys-pushes" data-sys="pushes" lang="en"></ul>
+                  <p data-sys="aside" hidden></p>
+                </div>
+                <span class="sys-flow" aria-hidden="true"></span>
+              </article>
+
+              <article class="sys-card" data-stage="monitor" aria-labelledby="sys-monitor">
+                <header>
+                  <h3 id="sys-monitor" data-zh="監控">Monitor</h3>
+                  <p class="sys-status" data-sys="status"></p>
+                </header>
+                <p class="sys-note" data-zh="一個點是 100 則新影評的準確率，灰色帶是正常範圍。">Each dot is the accuracy on 100 new reviews. The grey band is the normal range.</p>
+                <div class="sys-figure"><svg data-sys="live" role="img" aria-label="Live accuracy"></svg></div>
+                <div class="sys-controls">
+                  <label class="sys-range"><span data-zh="打字省略母音的比例">Words typed without vowels</span><b></b><input type="range" data-sys-set="drift" min="0" max="100" step="10" value="0" /></label>
+                  <button type="button" class="sys-retrain" data-sys="retrain" data-zh="用新影評重新訓練 ↺" disabled>Retrain with new reviews ↺</button>
+                </div>
+                <span class="sys-flow" aria-hidden="true"></span>
+              </article>
+            </div>
+
+            <div class="sys-foot">
+              <p data-zh="「使用者習慣改變」我的畢業專題也遇過：標記貼正都認得，轉 30 度後，29 種只剩 5 種。&lt;a href=&quot;wisdom-vision.html#results&quot;&gt;看重測結果 →&lt;/a&gt;">“Users change” happened to my capstone too: it read every upright marker, but only 5 of 29 once they turned by 30 degrees. <a href="wisdom-vision.html#results">See the retest →</a></p>
+              <p data-zh="這是&lt;a href=&quot;#project-movie-reviews&quot;&gt;影評專案&lt;/a&gt;的小型版：訓練 2,000 則、測試 1,000 則，所以分數比專案的 0.90 低。影評來自 Large Movie Review Dataset（Maas 等人，2011）。介面與 AI 協作完成。">This is a small version of the <a href="#project-movie-reviews">movie review project</a>. It trains on 2,000 reviews and tests on 1,000, so it scores below the project’s 0.90. Reviews: Large Movie Review Dataset (Maas et al., 2011). The interface was made with AI.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- notes:begin -->
+      <section class="section journal" id="notes" aria-labelledby="notes-title">
+        <div class="container">
+          <div class="section-heading">
+            <h2 id="notes-title" data-zh="AI 工程筆記">AI engineering notes</h2>
+            <span aria-hidden="true"></span>
+          </div>
+          <div class="journal-grid">
+          <section id="articles">
+          <h2><a href="notes.html#articles" data-zh="AI 技術文章 →">AI articles →</a></h2>
+          <div data-only="en">
+          <article class="story" lang="en" id="2026-12-16-multi-agent-vs-single-agent-coding">
+          <time datetime="2026-12-16">2026-12-16</time>
+          <h3><a href="notes/2026-12-16-multi-agent-vs-single-agent-coding.html">Is a multi-agent coding pipeline better than a single agent? One measured comparison <span aria-hidden="true">↗</span></a></h3>
+          <p>Not automatically. On the same small task, a single coding agent finished in 4 minutes 16 seconds with 23 passing tests, while an 11-stage multi-agent pipeline took about 27 minutes and 24 model calls for the same 23 passing tests. In a blind review the single agent's code drew no high-severity objection; the pipeline's code drew two, both caused by a requirement dropped at the planning stage.</p>
+          </article>
+          <article class="story story-brief" lang="en" id="2026-12-12-what-to-ask-after-an-api-timeout">
+          <time datetime="2026-12-12">2026-12-12</time>
+          <h3><a href="notes/2026-12-12-what-to-ask-after-an-api-timeout.html">What should an AI engineer ask first after an API timeout? <span aria-hidden="true">↗</span></a></h3>
+          </article>
+          </div>
+          <div data-only="zh">
+          <article class="story" lang="zh-Hant" id="2026-12-20-software-winter">
+          <time datetime="2026-12-20">2026-12-20</time>
+          <h3><a href="notes/2026-12-20-software-winter.html">硬體狂熱、軟體寒冬：AI 時代還會有下一波軟體爆發潮嗎？ <span aria-hidden="true">↗</span></a></h3>
+          <p>今年看著雲端大廠一座接一座蓋資料中心，我一直在想，等這些算力真的用起來，軟體業會不會也迎來下一波爆發？</p>
+          </article>
+          <article class="story story-brief" lang="zh-Hant" id="2026-12-20-software-hiring-taiwan">
+          <time datetime="2026-12-20">2026-12-20</time>
+          <h3><a href="notes/2026-12-20-software-hiring-taiwan.html">台灣每月徵十萬名 AI 人才，為什麼初階軟體工程師還是覺得難找？ <span aria-hidden="true">↗</span></a></h3>
+          </article>
+          <article class="story story-brief" lang="zh-Hant" id="2026-12-20-software-budgets">
+          <time datetime="2026-12-20">2026-12-20</time>
+          <h3><a href="notes/2026-12-20-software-budgets.html">2027 年全球軟體支出預估多 2,150 億美元，誰能拿到這筆錢？ <span aria-hidden="true">↗</span></a></h3>
+          </article>
+          <article class="story story-brief" lang="zh-Hant" id="2026-12-20-agent-work-units">
+          <time datetime="2026-12-20">2026-12-20</time>
+          <h3><a href="notes/2026-12-20-agent-work-units.html">AI Agent 跑了 72 億個工作單位，究竟替客戶做完多少事？ <span aria-hidden="true">↗</span></a></h3>
+          </article>
+          <article class="story story-brief" lang="zh-Hant" id="2026-12-12-order-timeout">
+          <time datetime="2026-12-12">2026-12-12</time>
+          <h3><a href="notes/2026-12-12-order-timeout.html">API 逾時後，AI 工程師該先問什麼？ <span aria-hidden="true">↗</span></a></h3>
+          </article>
+          </div>
+          <a class="text-link" href="notes.html#articles" data-zh="全部 7 篇，其中 2 篇是英文 →">All 7 articles, 5 in Chinese →</a>
+          </section>
+          <section id="daily">
+          <h2><a href="notes.html#daily" data-zh="每日情報 →">Daily intelligence →</a></h2>
+          <section class="digest"><time datetime="2026-12-12">2026-12-12</time>
+          <a class="source" href="https://github.com/NVIDIA/SkillSpector" rel="noreferrer"><span data-zh="NVIDIA SkillSpector · 檢查 AI Skill 的工具權限與風險">NVIDIA SkillSpector</span><span aria-hidden="true">↗</span></a>
+          <a class="source" href="https://github.com/tigerless-labs/agent-memory" rel="noreferrer"><span data-zh="Agent Memory · 用 Markdown 保存跨代理的專案記憶">Agent Memory</span><span aria-hidden="true">↗</span></a></section>
+          </section>
+          </div>
+        </div>
+      </section>
+      <!-- notes:end -->
 
       <section class="section about-section" id="about" aria-labelledby="about-title">
         <div class="container">
@@ -342,205 +652,51 @@
             <span aria-hidden="true"></span>
           </div>
           <div class="about-grid">
-            <div class="about-identity">
-              <img class="about-photo" src="assets/huang-hua-yu-terryh.jpg" width="720" height="900"
-                alt="Portrait of TerryH Huang (黃樺裕)" decoding="async" fetchpriority="low" />
-              <p class="about-statement">
-                <span class="about-line">TerryH Huang</span>
-                <span class="about-line" lang="zh-Hant">黃樺裕</span>
-                <span class="about-line" data-zh="台灣・台北">Taipei, Taiwan</span>
+            <div>
+              <div class="about-identity">
+                <img class="about-photo" src="assets/huang-hua-yu-terryh.jpg" width="720" height="900"
+                  alt="Portrait of TerryH Huang (黃樺裕)" decoding="async" fetchpriority="low" />
+                <p class="about-statement">
+                  <span class="about-line">TerryH Huang</span>
+                  <span class="about-line" lang="zh-Hant">黃樺裕</span>
+                  <span class="about-line" data-zh="台灣・台北">Taipei, Taiwan</span>
+                </p>
+              </div>
+              <p class="about-intro" data-zh="我是黃樺裕（Terry），住在台北的機器學習工程師，淡江大學資訊管理學系畢業。">
+                I’m Terry Huang, a machine learning engineer based in Taipei, with a bachelor’s degree in Information Management from Tamkang University.
               </p>
             </div>
             <div class="about-copy">
-              <p data-zh="我是黃樺裕（Terry），住在台北的機器學習工程師。">
-                I’m Terry Huang, a machine learning engineer based in Taipei.
+              <p data-zh="大學修過機器學習、機器學習數學、深度學習、統計學、資料庫設計、雲端服務架構實務與軟體工程流程管理。畢業專題做了&lt;a href=&quot;wisdom-vision.html&quot;&gt;室內定位與避障裝置&lt;/a&gt;，幫視障者在室內走動。">
+                At university I studied machine learning, mathematics for machine learning, deep learning, statistics, database design, cloud architecture and software engineering process management. For my capstone I built the <a href="wisdom-vision.html">indoor positioning and the obstacle sensor</a> that help visually impaired people move around indoors.
               </p>
-              <p data-zh="大學在淡江念資訊管理，2025 年畢業。畢業專題做了&lt;a href=&quot;wisdom-vision.html&quot;&gt;避障裝置和室內定位&lt;/a&gt;，幫視障者在室內走動。">
-                I studied Information Management at Tamkang University and graduated in 2025. For my capstone I built an <a href="wisdom-vision.html">obstacle sensor and indoor positioning</a> for visually impaired people.
-              </p>
-              <p data-zh="2026 年 3 月到 8 月，我上完資策會的 Python AI 應用工程師就業養成班，共 522 小時，學了機器學習、深度學習、OpenCV、MySQL、Flask、Docker 和 MLOps。">
-                From March to August 2026 I completed a 522-hour Python AI application engineer programme at the Institute for Information Industry (III), covering machine learning, deep learning, OpenCV, MySQL, Flask, Docker and MLOps.
+              <p data-zh="畢業後完成資策會 522 小時的 Python AI 應用工程師訓練，學了機器學習、深度學習、NLP、OpenCV、MySQL、Flask、Docker 和 MLOps。">
+                After graduating I completed a 522-hour Python AI application engineer programme at the Institute for Information Industry (III), covering machine learning, deep learning, NLP, OpenCV, MySQL, Flask, Docker and MLOps.
               </p>
             </div>
           </div>
 
-          <div class="skill-grid" role="group" aria-label="Skills">
-            <div class="skill-column">
-              <h3 data-zh="機器學習">Machine learning</h3>
+          <div class="record">
+            <div class="record-column">
+              <h3 data-zh="學歷與訓練">Education and training</h3>
               <ul>
-                <li>scikit-learn, XGBoost</li>
-                <li>PyTorch, TensorFlow/Keras</li>
-                <li>YOLOv8, OpenCV</li>
-                <li>pandas, NumPy, MLflow</li>
+                <li><b data-zh="淡江大學 資訊管理學系學士">Tamkang University, bachelor’s degree in Information Management</b><span data-zh="2021 年 9 月 – 2025 年 6 月">Sep 2021 – Jun 2025</span></li>
+                <li><b data-zh="Python AI 應用工程師養成班">Python AI application engineer programme</b><span data-zh="資策會（III），522 小時">Institute for Information Industry (III), 522&nbsp;hours</span></li>
+                <li><b>Getting Started with AI on Jetson Nano</b><span>NVIDIA</span></li>
+                <li><b>Introduction to Cybersecurity</b><span>Cisco</span></li>
+                <li><b>Modern System Design Bootcamp</b></li>
               </ul>
             </div>
-            <div class="skill-column">
-              <h3 data-zh="數學與統計">Mathematics</h3>
+            <div class="record-column">
+              <h3 data-zh="競賽與活動">Competitions and activities</h3>
               <ul>
-                <li data-zh="線性代數">Linear algebra</li>
-                <li data-zh="統計學">Statistics</li>
-                <li data-zh="微積分">Calculus</li>
+                <li><b data-zh="系上專題競賽第二名">Second place, department capstone competition</b><span data-zh="智慧視界，2024">Wisdom Vision, 2024</span></li>
+                <li><b data-zh="全國程式力競賽">National Programming Competition</b><span>2025</span></li>
+                <li><b data-zh="資訊應用服務創新競賽">InnoServe Awards</b><span>2024</span></li>
+                <li><b data-zh="金盾資訊安全競賽">Golden Shield Cybersecurity Contest</b><span>2023</span></li>
+                <li><b data-zh="臺灣資安大會">CYBERSEC</b><span>2023</span></li>
+                <li><b data-zh="電腦硬體社、IOS 資訊顧問社">Computer Hardware Club, IOS IT consulting club</b></li>
               </ul>
-            </div>
-            <div class="skill-column">
-              <h3 data-zh="程式與部署">Code and deployment</h3>
-              <ul>
-                <li>Python, C++, SQL</li>
-                <li>FastAPI, Flask, MySQL</li>
-                <li>Docker, Linux, Git</li>
-                <li>Arduino, ESP8266</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section lab-section" id="lab" aria-labelledby="lab-title">
-        <div class="container">
-          <div class="section-heading">
-            <h2 id="lab-title" data-zh="模型內部">In the Model</h2>
-            <span aria-hidden="true"></span>
-          </div>
-          <div class="section-intro">
-            <p data-split="words" data-zh="五個互動實驗。試著加一個資料點，或改變學習率。">Five ideas to explore by adding a data point or changing the learning rate.</p>
-            <p class="section-count"><span data-zh="AI 協作">AI-assisted</span> · <span data-lab-fps>60</span> fps</p>
-          </div>
-
-          <div class="lab-grid">
-            <div class="lab-column">
-            <article class="lab-card lab-card-boundary" aria-labelledby="lab-knn-title">
-              <div class="lab-head">
-                <p class="lab-index" data-zh="01 / 分類">01 / Classification</p>
-                <h3 id="lab-knn-title" data-zh="決策邊界">Decision boundary</h3>
-              </div>
-              <p class="lab-copy" data-zh="選 A 或 B，再點圖加點。每格由最近的 5 個點投票決定類別。只加一點，多數票可能不變。試著在白點附近連加 3 個黑點。">
-                Pick A or B and click the plot. Each cell takes a majority vote among its five nearest neighbours. One point might leave the vote unchanged. Try adding three black points close together among the white ones.
-              </p>
-              <div class="lab-stage">
-                <canvas data-knn-canvas width="640" height="480" role="img"
-                  aria-label="Interactive scatter plot of two classes with a k-nearest-neighbours decision boundary"></canvas>
-                <p class="lab-hint" data-knn-hint data-zh="點圖新增資料點">Click to add a point</p>
-              </div>
-              <div class="lab-controls" role="group" aria-label="Classifier controls">
-                <button type="button" class="lab-chip is-active" data-knn-class="0" aria-pressed="true">
-                  <i aria-hidden="true"></i><span data-zh="A 類">Class A</span>
-                </button>
-                <button type="button" class="lab-chip" data-knn-class="1" aria-pressed="false">
-                  <i aria-hidden="true"></i><span data-zh="B 類">Class B</span>
-                </button>
-                <button type="button" class="lab-chip lab-chip-ghost" data-knn-reset data-zh="重設">Reset</button>
-              </div>
-              <p class="lab-readout">
-                <span><b data-knn-k>5</b> <span data-zh="個鄰居">neighbours</span></span>
-                <span><b data-knn-count>0</b> <span data-zh="個點">points</span></span>
-                <span><b data-knn-acc>—</b> <span data-zh="留一驗證準確率">leave-one-out accuracy</span></span>
-              </p>
-              <p class="knn-feedback" data-knn-feedback role="status" aria-atomic="true"></p>
-            </article>
-
-            <article class="lab-card" aria-labelledby="lab-attn-title">
-              <div class="lab-head">
-                <p class="lab-index" data-zh="04 / 注意力">04 / Attention</p>
-                <h3 id="lab-attn-title" data-zh="每個 token 在看什麼">What each token looks at</h3>
-              </div>
-              <p class="lab-copy" data-zh="真正的 scaled dot-product attention：softmax(QK<sup>T</sup>/√d)。運算和 transformer 跑的完全一樣，只有向量是手工挑的。">
-                Real scaled dot-product attention — softmax(QK<sup>T</sup>/√d) — over toy
-                four-dimensional vectors. The arithmetic is the same one a
-                transformer runs; only the vectors are hand-picked.
-              </p>
-              <div class="lab-stage lab-stage-attn">
-                <div class="attn-tokens" data-attn-tokens role="group" aria-label="Hover a token to see its attention weights"></div>
-                <div class="attn-bars" data-attn-bars aria-hidden="true"></div>
-              </div>
-              <p class="lab-readout">
-                <span>query <b data-attn-query>—</b></span>
-                <span>strongest <b data-attn-top>—</b></span>
-                <span>d = 4 · softmax</span>
-              </p>
-            </article>
-            </div>
-
-            <div class="lab-column">
-              <article class="lab-card" aria-labelledby="lab-curve-title">
-                <div class="lab-head">
-                  <p class="lab-index" data-zh="02 / 訓練動態">02 / Training dynamics</p>
-                  <h3 id="lab-curve-title" data-zh="驗證損失從哪裡開始背離訓練">Where validation leaves training</h3>
-                </div>
-                <p class="lab-copy" data-zh="這是示意曲線，不是實測數據。訓練損失一路往下，驗證損失卻回頭往上。轉折之後的那段落差，就是模型在背答案，而不是學會舉一反三。">
-                  An illustrative run, not a measured one. Training loss keeps
-                  falling; validation turns back up. The gap after that turn is
-                  the model memorising rather than generalising.
-                </p>
-                <div class="lab-stage lab-stage-curve">
-                  <svg data-curve viewBox="0 0 320 170" role="img"
-                    aria-label="Line chart: training loss falls steadily while validation loss falls then rises, showing overfitting">
-                    <g class="curve-grid" aria-hidden="true">
-                      <line x1="34" y1="10" x2="34" y2="140" />
-                      <line x1="34" y1="140" x2="310" y2="140" />
-                      <line x1="34" y1="45" x2="310" y2="45" class="curve-grid-faint" />
-                      <line x1="34" y1="92" x2="310" y2="92" class="curve-grid-faint" />
-                    </g>
-                    <path class="curve-line curve-train" data-curve-path
-                      d="M34 26 C 80 60, 110 88, 140 102 S 210 122, 250 129 S 292 134, 310 136" />
-                    <path class="curve-line curve-val" data-curve-path
-                      d="M34 30 C 80 66, 108 92, 136 100 S 176 104, 200 100 S 260 78, 310 52" />
-                    <circle class="curve-marker" data-curve-marker r="3.5" cx="34" cy="30" aria-hidden="true" />
-                    <text class="curve-label" x="38" y="22">loss</text>
-                    <text class="curve-label" x="286" y="152">epoch</text>
-                  </svg>
-                </div>
-                <p class="lab-readout">
-                  <span>epoch <b data-curve-epoch>00</b></span>
-                  <span><i class="key key-train" aria-hidden="true"></i>train <b data-curve-train>—</b></span>
-                  <span><i class="key key-val" aria-hidden="true"></i>val <b data-curve-val>—</b></span>
-                </p>
-              </article>
-
-              <article class="lab-card" aria-labelledby="lab-net-title">
-                <div class="lab-head">
-                  <p class="lab-index" data-zh="03 / 推論">03 / Inference</p>
-                  <h3 id="lab-net-title" data-zh="一次前向傳播">One forward pass</h3>
-                </div>
-                <p class="lab-copy" data-zh="激活值由左往右穿過一個小型全連接網路。把游標移到任一個單元，就能看出是哪些連線餵給它。">
-                  Activations moving left to right through a small dense network.
-                  Hover a unit to isolate what feeds it.
-                </p>
-                <div class="lab-stage lab-stage-net">
-                  <svg data-net viewBox="0 0 320 150" role="img"
-                    aria-label="Diagram of a four-layer dense neural network with activations flowing from input to output"></svg>
-                </div>
-                <p class="lab-readout">
-                  <span>4 → 6 → 6 → 3</span>
-                  <span><b>78</b> weights · <b>15</b> biases</span>
-                  <span>ReLU · softmax</span>
-                </p>
-              </article>
-            <article class="lab-card" aria-labelledby="lab-gd-title">
-              <div class="lab-head">
-                <p class="lab-index" data-zh="05 / 最佳化">05 / Optimisation</p>
-                <h3 id="lab-gd-title" data-zh="看得見的學習率">Learning rate, seen</h3>
-              </div>
-              <p class="lab-copy" data-zh="在一個條件數很差的二次曲面上做梯度下降。步伐太小會爬得很慢，太大會在山谷之間來回震盪；一旦超過 <em>2/λ<sub>max</sub></em>，整個過程直接發散。">
-                Gradient descent on an ill-conditioned quadratic bowl. Small
-                steps crawl; large ones zig-zag across the valley; past
-                <em>2/λ<sub>max</sub></em> the run diverges outright.
-              </p>
-              <div class="lab-stage lab-stage-gd">
-                <canvas data-gd-canvas width="640" height="420" role="img"
-                  aria-label="Contour plot of a quadratic bowl with the path taken by gradient descent"></canvas>
-              </div>
-              <div class="lab-controls">
-                <label class="lab-slider">
-                  <span>learning rate</span>
-                  <input type="range" data-gd-lr min="2" max="215" value="60" aria-label="Learning rate" />
-                </label>
-              </div>
-              <p class="lab-readout">
-                <span>lr <b data-gd-lr-out>0.60</b></span>
-                <span>steps <b data-gd-steps>—</b></span>
-                <span data-gd-state>converged</span>
-              </p>
-            </article>
             </div>
           </div>
         </div>
@@ -611,10 +767,12 @@
       >
         <div class="nav-sheet-handle" aria-hidden="true"></div>
         <nav class="nav-sheet-links" aria-label="Site navigation">
-          <a href="#work"><span data-zh="作品">Work</span><b aria-hidden="true">01</b></a>
-          <a href="#about"><span data-zh="關於我">About</span><b aria-hidden="true">02</b></a>
-          <a href="resume.html"><span data-zh="履歷">Resume</span><b aria-hidden="true">03</b></a>
-          <a href="links.html"><span data-zh="連結">Links</span><b aria-hidden="true">04</b></a>
+          <a href="#work"><span data-zh="專案">Projects</span><b aria-hidden="true">01</b></a>
+          <a href="#lab"><span data-zh="ML 系統">ML System</span><b aria-hidden="true">02</b></a>
+          <a href="notes.html"><span data-zh="AI 筆記">AI Notes</span><b aria-hidden="true">03</b></a>
+          <a href="#about"><span data-zh="關於我">About</span><b aria-hidden="true">04</b></a>
+          <a href="resume.html"><span data-zh="履歷">Resume</span><b aria-hidden="true">05</b></a>
+          <a href="links.html"><span data-zh="連結">Links</span><b aria-hidden="true">06</b></a>
           <a href="https://github.com/cdexswzaq0110" target="_blank" rel="noreferrer">GitHub<b aria-hidden="true">↗</b></a>
           <a href="mailto:cdexswzaq0110@gmail.com">Email<b aria-hidden="true">→</b></a>
         </nav>

@@ -57,7 +57,7 @@
 
 .story h3 {
   margin: .6rem 0 .85rem;
-  font-size: clamp(1.45rem, 2.35vw, 2rem);
+  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
   line-height: 1.45;
   letter-spacing: -.025em;
   text-wrap: balance;
@@ -73,6 +73,14 @@
   color: #46413c;
 }
 
+/* Homepage only: one list per language, with the newest article in full. */
+[data-only="zh"], .lang-zh [data-only="en"] { display: none; }
+.lang-zh [data-only="zh"] { display: block; }
+
+.story-brief { padding-block: 1.1rem; }
+.story-brief h3 { margin: .3rem 0 0; font-size: 1.1rem; letter-spacing: -.01em; }
+.journal-grid .text-link { display: inline-block; margin-block: .75rem 1.75rem; text-decoration: underline; }
+
 .source {
   padding: 1rem 0;
   line-height: 1.75;
@@ -83,7 +91,7 @@
   margin: auto;
   background: #f7f6f3;
   color: #171716;
-  font: 16px/1.75 "Segoe UI", "Microsoft JhengHei", sans-serif;
+  font: 16px/1.75 Consolas, Menlo, Monaco, "DejaVu Sans Mono", "Liberation Mono", "sans-serif-monospace", "Microsoft JhengHei", sans-serif;
 }
 
 .notes-page :is(header, footer, nav) {
@@ -105,8 +113,8 @@
 .notes-page footer { border-top: 1px solid #cfc8be; margin-top: 4rem; }
 
 .notes-page h1 {
-  font-size: clamp(2.6rem, 7vw, 5.5rem);
-  line-height: 1.12;
+  font-size: clamp(2.2rem, 5.5vw, 4.2rem);
+  line-height: 1.15;
   letter-spacing: -.055em;
   margin: .95em 0;
 }
@@ -119,7 +127,7 @@
 
 .reader .back { color: #794829; }
 .reader h1 {
-  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
   letter-spacing: -.035em;
   line-height: 1.33;
   margin: .6em 0 .35em;
@@ -135,7 +143,7 @@
   font-size: .95rem;
 }
 .notes-page a[rel="author"] { color: #794829; text-decoration: underline; text-underline-offset: .22em; }
-.reader p { font-size: 1.1rem; margin-block: .85em; }
+.reader p { font-size: 1.05rem; margin-block: .85em; }
 .reader h2 { margin: 1.9em 0 .45em; font-size: 1.4rem; }
 .reader:lang(zh-Hant) h1 { letter-spacing: 0; line-height: 1.45; }
 .reader h3 { margin: 1.65em 0 .5em; font-size: 1.16rem; color: #633f2c; }

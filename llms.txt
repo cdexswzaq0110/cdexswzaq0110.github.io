@@ -1,16 +1,20 @@
 # TerryH Huang (黃樺裕) — Machine Learning Engineer
 
-> TerryH Huang (黃樺裕, Huang Hua Yu) is a machine learning engineer in Taipei, Taiwan, who trains computer vision models and writes sensor firmware. Information Management graduate of Tamkang University (2025).
+> TerryH Huang (黃樺裕, Huang Hua Yu) is a machine learning engineer in Taipei, Taiwan, with a foundation in data structures and algorithms and hands-on experience in machine learning and deep learning. The work covers model development, data processing and system integration. Information Management graduate of Tamkang University (2025), followed by a 522-hour Python AI application engineer programme at the Institute for Information Industry (2026).
 
 - [Portfolio](https://cdexswzaq0110.github.io/)
 - [LinkedIn](https://www.linkedin.com/in/%E6%A8%BA%E8%A3%95-%E9%BB%83-terryh/)
 
 ## Projects
 
-- [Wisdom Vision: technical choices](https://cdexswzaq0110.github.io/wisdom-vision.html): six-person capstone (2024) on indoor guidance for visually impaired people. TerryH Huang made the wearable obstacle sensor (HC-SR04, ESP8266, C++, HTTP over Wi-Fi) and the indoor positioning (29 markers read by YOLOv8n, matched to coordinates in a table). The page explains each choice, the 2026 retest and how it would be rebuilt with AprilTag
+- [Wisdom Vision: technical choices](https://cdexswzaq0110.github.io/wisdom-vision.html): six-person capstone (2024) on indoor guidance for visually impaired people, second place in the department's project competition. TerryH Huang was responsible for the wearable obstacle sensor (HC-SR04, ESP8266, C++, HTTP over Wi-Fi) and the indoor positioning (29 markers read by YOLOv8n, matched to coordinates in a table). The page explains each choice, the 2026 retest and how it would be rebuilt with AprilTag
 - [Obstacle sensor firmware](https://github.com/cdexswzaq0110/Arduino_obstacle_avoidance): the capstone's C++ code
+- [Movie review sentiment analysis](https://github.com/cdexswzaq0110/machine-learning-labs/blob/main/Machine%20Learning%20with%20PyTorch%20and%20Scikit-Learn/ML_6.py): six scikit-learn classifiers on 50,000 IMDb reviews with TF-IDF features and 5-fold cross-validation. SVM reached 0.90 test accuracy, logistic regression 0.89
+- [House price prediction](https://github.com/cdexswzaq0110/deep-learning-labs/blob/main/House%20price%20prediction%20model.ipynb): a Keras neural network on 21,613 house records, comparing a smaller network, L2 and dropout against overfitting. L2 had the lowest error, about 12.7% of the mean price
+- [Machine learning system](https://cdexswzaq0110.github.io/#lab): an interactive small version of the movie review project that trains in the browser and shows data, features, training, evaluation, serving and monitoring in one loop. Interface made with AI
+- [System design portfolio](https://github.com/cdexswzaq0110/build-moat-system-design-portfolio): three FastAPI prototypes, QR Code Generator, Knowledge Base Q&A Bot (RAG) and Task Scheduler, AI-assisted
+- [Machine Learning Labs](https://github.com/cdexswzaq0110/machine-learning-labs), [Deep Learning Labs](https://github.com/cdexswzaq0110/deep-learning-labs) and [Data Structures & Algorithms](https://github.com/cdexswzaq0110/data-structures-algorithms): feature selection, PCA and LDA, AdaBoost and learning curves, and C++ implementations with visualisations
 - [Indoor positioning rebuild](https://github.com/cdexswzaq0110/Indoor-Positioning-System): FastAPI, YOLO11n and WebSocket, September 2026, AI-assisted
-- [Machine Learning Labs](https://github.com/cdexswzaq0110/machine-learning-labs) and [Deep Learning Labs](https://github.com/cdexswzaq0110/deep-learning-labs): coursework in scikit-learn and Keras
 - [Agora](https://github.com/cdexswzaq0110/Agora): code review workflow for AI coding tools, AI-assisted
 
 ## Articles

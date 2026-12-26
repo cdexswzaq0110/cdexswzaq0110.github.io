@@ -16,11 +16,11 @@
     <meta property="og:title" content="Wisdom Vision 智慧視界: technical choices | 黃樺裕 (TerryH Huang)" />
     <meta property="og:description" content="How the obstacle sensor and indoor positioning of Wisdom Vision were chosen, tested and would be rebuilt today. A capstone for visually impaired people by 黃樺裕 (TerryH Huang) and five teammates." />
     <meta property="og:image" content="https://cdexswzaq0110.github.io/assets/capstone-prototype.webp" />
-    <meta property="og:image:alt" content="Breadboard prototype of the obstacle sensor beside a phone showing 3 cm" />
+    <meta property="og:image:alt" content="The obstacle sensor: an ultrasonic sensor and a buzzer on top of the control board" />
     <meta name="twitter:card" content="summary" />
 
-    <link rel="stylesheet" href="styles.css?v=40" />
-    <script src="script.js?v=39" defer></script>
+    <link rel="stylesheet" href="styles.css?v=42" />
+    <script src="script.js?v=41" defer></script>
     <script>
       /* Apply the remembered motion choice before first paint. */
       (function () {
@@ -70,7 +70,10 @@
       <div class="container header-inner">
         <a class="brand" href="index.html" data-scramble aria-label="TerryH Huang, home">Terry H.</a>
         <nav class="site-nav" aria-label="Primary navigation">
-          <a href="index.html#work" data-scramble data-zh="作品">Work</a>
+          <a href="index.html#work" data-scramble data-zh="專案">Projects</a>
+          <a href="index.html#lab" data-scramble data-zh="ML 系統">ML System</a>
+          <a href="notes.html" data-scramble data-zh="AI 筆記">AI Notes</a>
+          <a href="index.html#about" data-scramble data-zh="關於我">About</a>
           <a href="resume.html" data-scramble data-zh="履歷">Resume</a>
           <a href="links.html" data-scramble data-zh="連結">Links</a>
         </nav>
@@ -171,9 +174,9 @@
             <p data-zh="穿戴在身上的感測器量出前方距離，蜂鳴器用節奏告訴使用者還有多遠。隊友的 App 也用 Wi-Fi 讀到同一個距離。">A sensor worn on the body measures the distance ahead, and a buzzer turns it into a rhythm. My teammate’s app reads the same distance over Wi-Fi.</p>
             <div class="case-figures">
               <figure>
-                <img src="assets/capstone-prototype.webp" width="768" height="768" loading="lazy" decoding="async"
-                  alt="Breadboard prototype with an HC-SR04 ultrasonic sensor and an Arduino Uno. A phone beside it shows 3 cm and a ruler lies in the gap." />
-                <figcaption data-zh="第一版原型，2024 年 6 月。手機顯示 3 公分，旁邊放尺核對。">First prototype, June 2024. The phone reads 3 cm and the ruler checks it.</figcaption>
+                <img src="assets/capstone-prototype.webp" width="820" height="561" loading="lazy" decoding="async"
+                  alt="An HC-SR04 ultrasonic sensor and a buzzer on a breadboard, mounted on top of a control board in a clear case. An inset shows the device strapped to a lower leg." />
+                <figcaption data-zh="避障裝置：超音波感測器和蜂鳴器裝在控制板上。右上角是綁在小腿上的樣子。">The obstacle sensor: ultrasound and a buzzer on top of the control board. The inset shows it worn on the lower leg.</figcaption>
               </figure>
               <figure class="beep">
                 <ol>
@@ -303,7 +306,7 @@
                 </tr>
                 <tr>
                   <th scope="row" data-zh="訓練資料">Training data</th>
-                  <td><b class="cell-label" data-zh="選了">Chosen</b><span data-zh="公開資料集 graph_detection：825 張、45 類">Public dataset graph_detection: 825 images, 45 classes</span></td>
+                  <td><b class="cell-label" data-zh="選了">Chosen</b><span data-zh="公開資料集 graph_detection：45 類、825 張，其中 615 張訓練、140 張驗證、70 張測試">Public dataset graph_detection: 45 classes and 825 images, split into 615 for training, 140 for validation and 70 for testing</span></td>
                   <td><b class="cell-label" data-zh="試過或考慮過">Tried or considered</b><span data-zh="自己合併的兩版資料">Two datasets I merged myself</span></td>
                   <td><b class="cell-label" data-zh="為什麼">Why</b><span data-zh="第一版把數字 0 和字母 A 放進同一類，模型不可能分得開。第二版只剩字母。最後改用類別名稱不重複的公開資料集。">The first version put the digit 0 and the letter A in one class, so no model could separate them. The second kept only letters. The public dataset has a distinct name for every class.</span></td>
                 </tr>
@@ -434,7 +437,7 @@
               <tbody>
                 <tr>
                   <th scope="row" data-zh="認標記">Read the marker</th>
-                  <td><b class="cell-label" data-zh="2024 年">2024</b><span data-zh="用 825 張影像訓練 YOLOv8n">YOLOv8n trained on 825 images</span></td>
+                  <td><b class="cell-label" data-zh="2024 年">2024</b><span data-zh="用 615 張影像訓練 YOLOv8n">YOLOv8n trained on 615 images</span></td>
                   <td><b class="cell-label" data-zh="今天">Today</b><span data-zh="印 AprilTag，用 OpenCV 讀">Print AprilTags and read them with OpenCV</span></td>
                   <td><b class="cell-label" data-zh="進度">Status</b><span data-zh="模擬測過">Tested in simulation</span></td>
                 </tr>
@@ -551,7 +554,7 @@
       <div class="container footer-inner">
         <p>TerryH Huang</p>
         <p data-zh="機器學習工程師">Machine Learning Engineer</p>
-        <a href="index.html" data-magnetic>Home</a>
+        <a href="index.html" data-magnetic data-zh="回首頁">Home</a>
         <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false">
           <i aria-hidden="true"></i>Motion <span data-motion-state>Off</span>
         </button>
@@ -569,9 +572,12 @@
       >
         <div class="nav-sheet-handle" aria-hidden="true"></div>
         <nav class="nav-sheet-links" aria-label="Site navigation">
-          <a href="index.html#work">Work<b aria-hidden="true">01</b></a>
-          <a href="resume.html">Resume<b aria-hidden="true">02</b></a>
-          <a href="links.html">Links<b aria-hidden="true">03</b></a>
+          <a href="index.html#work"><span data-zh="專案">Projects</span><b aria-hidden="true">01</b></a>
+          <a href="index.html#lab"><span data-zh="ML 系統">ML System</span><b aria-hidden="true">02</b></a>
+          <a href="notes.html"><span data-zh="AI 筆記">AI Notes</span><b aria-hidden="true">03</b></a>
+          <a href="index.html#about"><span data-zh="關於我">About</span><b aria-hidden="true">04</b></a>
+          <a href="resume.html"><span data-zh="履歷">Resume</span><b aria-hidden="true">05</b></a>
+          <a href="links.html"><span data-zh="連結">Links</span><b aria-hidden="true">06</b></a>
           <a href="https://github.com/cdexswzaq0110" target="_blank" rel="noreferrer">GitHub<b aria-hidden="true">↗</b></a>
           <a href="mailto:cdexswzaq0110@gmail.com">Email<b aria-hidden="true">→</b></a>
         </nav>

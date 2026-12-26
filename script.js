@@ -455,9 +455,9 @@ function initReveals() {
   });
 
   const revealItems = document.querySelectorAll(
-    ".section-heading, .section-intro, .feature-media, .feature-body, .work-more, .about-copy, " +
-      ".skill-column, .principles-grid article, .resume-block, " +
-      ".publication-list > a, .link-groups > section, .lab-card, .lab-controls, .page-hero .eyebrow, " +
+    ".section-heading, .section-intro, .skills-work ul, .skill-table, .feature-media, .feature-body > *, " +
+      ".work-more, .sys-bar, .sys-card, .sys-foot, .about-intro, .about-copy, .record-column, .principles-grid article, " +
+      ".resume-block, .publication-list > a, .link-groups > section, .page-hero .eyebrow, " +
       ".page-hero h1, .page-lead, .contact-grid > *, .footer-inner",
   );
   const aboutStatement = document.querySelector(".about-statement");
@@ -465,10 +465,6 @@ function initReveals() {
 
   revealItems.forEach((item) => item.classList.add("reveal"));
   aboutStatement?.classList.add("about-reveal");
-
-  document.querySelectorAll(".skill-column").forEach((column, index) => {
-    column.style.setProperty("--reveal-delay", `${index * 110}ms`);
-  });
 
   const observed = [...revealItems, ...charTargets, ...(aboutStatement ? [aboutStatement] : [])];
 
@@ -795,7 +791,7 @@ function initHeroParallax() {
   });
 }
 
-const scrambleGlyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*+/";
+const scrambleGlyphs = "abcdefghijklmnopqrstuvwxyz#%&*+/";
 
 function initScramble() {
   document.querySelectorAll("[data-scramble]").forEach((element) => {
@@ -863,7 +859,7 @@ function initRail() {
   if (!targets.length) return;
 
   /* Every ink-backed band the rail can float over, so it flips to light. */
-  const darkBands = [...document.querySelectorAll(".about-section, .marquee-band, .site-footer")];
+  const darkBands = [...document.querySelectorAll(".system-section, .about-section, .marquee-band, .site-footer")];
 
   addFrameTask(() => {
     const line = window.innerHeight * 0.42;
@@ -1237,622 +1233,11 @@ function initNavSheet() {
 }
 
 /* ---------------------------------------------------------------
-   14. In the Model — k-NN boundary, training curve, forward pass
+   Language — English is the default, Chinese is one click away
    --------------------------------------------------------------- */
 
-/* A k-nearest-neighbours classifier drawn straight onto a canvas. The field is
-   evaluated on a coarse grid and only when the data changes, so adding a point
-   costs one pass, not one per frame. */
-function initBoundaryLab() {
-  const canvas = document.querySelector("[data-knn-canvas]");
-  const context = canvas?.getContext?.("2d");
-
-  if (!canvas || !context) return;
-
-  const hint = document.querySelector("[data-knn-hint]");
-  const countOut = document.querySelector("[data-knn-count]");
-  const accuracyOut = document.querySelector("[data-knn-acc]");
-  const classButtons = [...document.querySelectorAll("[data-knn-class]")];
-  const reset = document.querySelector("[data-knn-reset]");
-
-  const K = 5;
-  const CELL = 16;
-  const width = canvas.width;
-  const height = canvas.height;
-  const feedback = document.querySelector("[data-knn-feedback]");
-  const field = new Uint8Array(Math.ceil(width / CELL) * Math.ceil(height / CELL));
-  let lastChange = null;
-  const palette = [
-    { fill: "#111111", ring: "#111111", field: "17, 17, 17" },
-    { fill: "#f5f5f5", ring: "#111111", field: "163, 130, 96" },
-  ];
-
-  let points = [];
-  let active = 0;
-
-  /* Two interleaving arcs — separable, but not by a straight line. */
-  function seed() {
-    points = [];
-
-    for (let i = 0; i < 11; i += 1) {
-      const angle = Math.PI * (i / 10);
-
-      points.push({
-        x: 0.28 + Math.cos(angle) * 0.2 + (Math.random() - 0.5) * 0.05,
-        y: 0.34 + Math.sin(angle) * 0.22 + (Math.random() - 0.5) * 0.05,
-        label: 0,
-      });
-      points.push({
-        x: 0.72 - Math.cos(angle) * 0.2 + (Math.random() - 0.5) * 0.05,
-        y: 0.68 - Math.sin(angle) * 0.22 + (Math.random() - 0.5) * 0.05,
-        label: 1,
-      });
-    }
-  }
-
-  function classify(x, y, skip) {
-    const near = [];
-
-    for (let i = 0; i < points.length; i += 1) {
-      if (i === skip) continue;
-
-      const point = points[i];
-      const dx = point.x - x;
-      const dy = point.y - y;
-
-      near.push({ d: dx * dx + dy * dy, label: point.label });
-    }
-
-    near.sort((a, b) => a.d - b.d);
-
-    const used = Math.min(K, near.length);
-    let votes = 0;
-
-    for (let i = 0; i < used; i += 1) votes += near[i].label;
-
-    return { label: votes * 2 > used ? 1 : 0, confidence: Math.abs(votes / used - 0.5) * 2 };
-  }
-
-  function draw() {
-    let changed = 0;
-    let cell = 0;
-    context.clearRect(0, 0, width, height);
-
-    for (let x = 0; x < width; x += CELL) {
-      for (let y = 0; y < height; y += CELL) {
-        const { label, confidence } = classify((x + CELL / 2) / width, (y + CELL / 2) / height);
-        if (field[cell] !== label) changed += 1;
-        field[cell++] = label;
-        const alpha = (0.06 + confidence * 0.13).toFixed(3);
-
-        context.fillStyle = `rgba(${palette[label].field}, ${alpha})`;
-        context.fillRect(x, y, CELL, CELL);
-      }
-    }
-
-    context.lineWidth = 2;
-
-    points.forEach((point) => {
-      const style = palette[point.label];
-
-      context.beginPath();
-      context.fillStyle = style.fill;
-      context.strokeStyle = style.ring;
-      context.arc(point.x * width, point.y * height, 6, 0, Math.PI * 2);
-      context.fill();
-      context.stroke();
-    });
-    return changed;
-  }
-
-  /* Leave-one-out: scoring a point against itself would be free marks. */
-  function report() {
-    if (countOut) countOut.textContent = String(points.length);
-
-    if (!accuracyOut) return;
-
-    if (points.length <= K) {
-      accuracyOut.textContent = "—";
-      return;
-    }
-
-    let correct = 0;
-
-    points.forEach((point, index) => {
-      if (classify(point.x, point.y, index).label === point.label) correct += 1;
-    });
-
-    accuracyOut.textContent = `${Math.round((correct / points.length) * 100)}%`;
-  }
-
-  function showFeedback() {
-    if (!feedback) return;
-    const zh = root.lang === "zh-Hant";
-    if (lastChange === null) {
-      feedback.textContent = zh ? "驗證時，每個點都不投給自己。" : "Each point is scored without its own vote.";
-      return;
-    }
-
-    const label = points.at(-1).label === 0 ? "A" : "B";
-    const result = zh
-      ? (lastChange ? "邊界移動，" + lastChange + " 格改變分類" : "邊界未移動，各格多數票不變")
-      : (lastChange ? "Boundary moved · cells changed: " + lastChange : "Boundary unchanged · same majority in every cell");
-    feedback.textContent = zh
-      ? "第 " + points.length + " 點 · " + label + " 類 · " + result
-      : "Point " + points.length + " · Class " + label + " · " + result;
-  }
-
-  function refresh(added = false) {
-    const changed = draw();
-    lastChange = added ? changed : null;
-    report();
-    showFeedback();
-  }
-
-  document.addEventListener("langchange", showFeedback);
-
-  function addPoint(event) {
-    const bounds = canvas.getBoundingClientRect();
-    const x = clamp((event.clientX - bounds.left) / bounds.width, 0, 1);
-    const y = clamp((event.clientY - bounds.top) / bounds.height, 0, 1);
-
-    points.push({ x, y, label: active });
-    hint?.setAttribute("data-spent", "");
-    refresh(true);
-  }
-
-  canvas.addEventListener("pointerdown", (event) => {
-    event.preventDefault();
-    addPoint(event);
-  });
-
-  /* Painting a stroke of points beats clicking twenty times. */
-  canvas.addEventListener("pointermove", (event) => {
-    if (event.buttons !== 1) return;
-
-    const bounds = canvas.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width;
-    const y = (event.clientY - bounds.top) / bounds.height;
-    const last = points[points.length - 1];
-
-    if (last && Math.hypot(last.x - x, last.y - y) < 0.045) return;
-
-    addPoint(event);
-  });
-
-  classButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      active = Number(button.dataset.knnClass);
-      classButtons.forEach((other) => {
-        const on = other === button;
-
-        other.classList.toggle("is-active", on);
-        other.setAttribute("aria-pressed", String(on));
-      });
-    });
-  });
-
-  reset?.addEventListener("click", () => {
-    seed();
-    hint?.removeAttribute("data-spent");
-    refresh();
-  });
-
-  seed();
-  refresh();
-}
-
-/* Scroll-scrubbed loss curves, drawn with stroke-dashoffset so the drawing
-   itself stays on the compositor. */
-function initCurveLab() {
-  const svg = document.querySelector("[data-curve]");
-
-  if (!svg) return;
-
-  const paths = [...svg.querySelectorAll("[data-curve-path]")];
-  const marker = svg.querySelector("[data-curve-marker]");
-  const epochOut = document.querySelector("[data-curve-epoch]");
-  const trainOut = document.querySelector("[data-curve-train]");
-  const valOut = document.querySelector("[data-curve-val]");
-  const train = paths[0];
-  const val = paths[1];
-
-  paths.forEach((path) => {
-    path.style.setProperty("--curve-length", path.getTotalLength().toFixed(1));
-  });
-
-  /* y grows downward in SVG: y=140 sits on the axis (loss 0), y=20 is the top. */
-  const lossAt = (path, progress) =>
-    (((140 - path.getPointAtLength(path.getTotalLength() * progress).y) / 120) * 1.6).toFixed(2);
-
-  if (!motion) {
-    svg.style.setProperty("--curve-progress", "1");
-    if (epochOut) epochOut.textContent = "60";
-    if (trainOut && train) trainOut.textContent = lossAt(train, 1);
-    if (valOut && val) valOut.textContent = lossAt(val, 1);
-    return;
-  }
-
-  const card = svg.closest(".lab-card") || svg;
-
-  addFrameTask(() => {
-    const bounds = card.getBoundingClientRect();
-
-    if (bounds.bottom < 0 || bounds.top > window.innerHeight) return;
-
-    /* 0 as the card enters, 1 once it has cleared the middle of the screen. */
-    const span = window.innerHeight * 0.75;
-    const progress = clamp((window.innerHeight - bounds.top - span * 0.25) / span, 0, 1);
-
-    svg.style.setProperty("--curve-progress", progress.toFixed(3));
-
-    if (marker && val) {
-      const point = val.getPointAtLength(val.getTotalLength() * progress);
-
-      marker.setAttribute("cx", point.x.toFixed(1));
-      marker.setAttribute("cy", point.y.toFixed(1));
-    }
-
-    if (epochOut) epochOut.textContent = String(Math.round(progress * 60)).padStart(2, "0");
-    if (trainOut && train) trainOut.textContent = lossAt(train, progress);
-    if (valOut && val) valOut.textContent = lossAt(val, progress);
-  });
-}
-
-/* A small dense net built in SVG, so the activation pulses can run as CSS
-   animations rather than another rAF loop. */
-function initNetworkLab() {
-  const svg = document.querySelector("[data-net]");
-
-  if (!svg) return;
-
-  const layers = [4, 6, 6, 3];
-  const names = ["input", "dense", "dense", "output"];
-  const height = 150;
-  const left = 34;
-  const right = 286;
-  const ns = "http://www.w3.org/2000/svg";
-  const nodes = [];
-
-  layers.forEach((count, layer) => {
-    const x = left + ((right - left) / (layers.length - 1)) * layer;
-    const column = [];
-
-    for (let i = 0; i < count; i += 1) {
-      column.push({
-        x,
-        y: height / 2 - 22 + ((i - (count - 1) / 2) * 86) / Math.max(count - 1, 1),
-      });
-    }
-
-    nodes.push(column);
-  });
-
-  const edgeGroup = document.createElementNS(ns, "g");
-  const nodeGroup = document.createElementNS(ns, "g");
-  const edges = [];
-
-  nodes.slice(0, -1).forEach((column, layer) => {
-    column.forEach((from, i) => {
-      nodes[layer + 1].forEach((to, j) => {
-        const edge = document.createElementNS(ns, "line");
-
-        edge.setAttribute("class", "net-edge");
-        edge.setAttribute("x1", from.x);
-        edge.setAttribute("y1", from.y);
-        edge.setAttribute("x2", to.x);
-        edge.setAttribute("y2", to.y);
-        edge.dataset.from = `${layer}-${i}`;
-        edge.dataset.to = `${layer + 1}-${j}`;
-        edgeGroup.append(edge);
-        edges.push(edge);
-
-        const pulse = edge.cloneNode(false);
-
-        pulse.setAttribute("class", "net-pulse");
-        pulse.style.setProperty("--edge-delay", `${(layer * 0.55 + (i + j) * 0.03).toFixed(2)}s`);
-        edgeGroup.append(pulse);
-      });
-    });
-  });
-
-  nodes.forEach((column, layer) => {
-    column.forEach((node, i) => {
-      const circle = document.createElementNS(ns, "circle");
-
-      circle.setAttribute("class", "net-node");
-      circle.setAttribute("cx", node.x);
-      circle.setAttribute("cy", node.y);
-      circle.setAttribute("r", 5);
-      circle.dataset.node = `${layer}-${i}`;
-      nodeGroup.append(circle);
-
-      /* A 5px circle is a poor hover target, so give it an invisible one. */
-      const hit = document.createElementNS(ns, "circle");
-
-      hit.setAttribute("class", "net-node-hit");
-      hit.setAttribute("cx", node.x);
-      hit.setAttribute("cy", node.y);
-      hit.setAttribute("r", 13);
-      hit.dataset.hit = `${layer}-${i}`;
-      nodeGroup.append(hit);
-    });
-
-    const label = document.createElementNS(ns, "text");
-
-    label.setAttribute("class", "net-layer-label");
-    label.setAttribute("x", column[0].x);
-    label.setAttribute("y", height - 8);
-    label.textContent = names[layer];
-    nodeGroup.append(label);
-  });
-
-  svg.append(edgeGroup, nodeGroup);
-
-  if (!finePointer.matches) return;
-
-  svg.addEventListener("pointerover", (event) => {
-    const id = event.target instanceof Element ? event.target.dataset.hit : null;
-
-    if (!id) return;
-
-    svg.classList.add("is-focused");
-    edges.forEach((edge) => edge.classList.toggle("is-lit", edge.dataset.to === id));
-    nodeGroup.querySelectorAll(".net-node").forEach((node) => {
-      const lit =
-        node.dataset.node === id ||
-        edges.some((edge) => edge.dataset.to === id && edge.dataset.from === node.dataset.node);
-
-      node.classList.toggle("is-lit", lit);
-    });
-  });
-
-  svg.addEventListener("pointerleave", () => {
-    svg.classList.remove("is-focused");
-    edges.forEach((edge) => edge.classList.remove("is-lit"));
-    nodeGroup.querySelectorAll(".net-node").forEach((node) => node.classList.remove("is-lit"));
-  });
-}
-
-/* Real scaled dot-product attention, softmax(QK^T / sqrt(d)), over toy
-   four-dimensional vectors. The arithmetic is a transformer's; only the
-   vectors are hand-picked so the pattern reads clearly. */
-function initAttentionLab() {
-  const host = document.querySelector("[data-attn-tokens]");
-  const bars = document.querySelector("[data-attn-bars]");
-
-  if (!host || !bars) return;
-
-  const queryOut = document.querySelector("[data-attn-query]");
-  const topOut = document.querySelector("[data-attn-top]");
-
-  /* Four crude dimensions — subject, verb, object, function word — with enough
-     magnitude that the softmax actually separates. Values this small produce a
-     near-uniform distribution, which shows nothing. */
-  const tokens = [
-    { text: "the", v: [0.2, 0.1, 0.1, 3.0] },
-    { text: "model", v: [3.0, 0.3, 0.6, 0.2] },
-    { text: "learns", v: [0.6, 3.0, 0.4, 0.2] },
-    { text: "which", v: [0.3, 0.4, 1.6, 1.8] },
-    { text: "words", v: [1.0, 0.3, 3.0, 0.2] },
-    { text: "to", v: [0.2, 0.2, 0.2, 2.6] },
-    { text: "attend", v: [0.4, 2.6, 1.8, 0.4] },
-    { text: "to", v: [0.2, 0.2, 0.2, 2.6] },
-  ];
-
-  const d = 4;
-  const scale = Math.sqrt(d);
-
-  function attention(from) {
-    const logits = tokens.map((token) => {
-      let dot = 0;
-
-      for (let i = 0; i < d; i += 1) dot += tokens[from].v[i] * token.v[i];
-
-      return dot / scale;
-    });
-
-    const max = Math.max(...logits);
-    const exps = logits.map((value) => Math.exp(value - max));
-    const sum = exps.reduce((total, value) => total + value, 0);
-
-    return exps.map((value) => value / sum);
-  }
-
-  const chips = tokens.map((token, index) => {
-    const chip = document.createElement("button");
-
-    chip.type = "button";
-    chip.className = "attn-token";
-    chip.textContent = token.text;
-    chip.dataset.index = String(index);
-    host.append(chip);
-
-    return chip;
-  });
-
-  const rows = tokens.map(() => {
-    const bar = document.createElement("i");
-
-    bars.append(bar);
-
-    return bar;
-  });
-
-  function show(from) {
-    const weights = attention(from);
-    let best = 0;
-
-    weights.forEach((weight, index) => {
-      if (weight > weights[best]) best = index;
-    });
-
-    chips.forEach((chip, index) => {
-      chip.style.setProperty("--attn", weights[index].toFixed(3));
-      chip.classList.toggle("is-query", index === from);
-      chip.classList.toggle("is-strong", weights[index] > 0.3);
-    });
-
-    rows.forEach((bar, index) => {
-      bar.style.setProperty("--attn", weights[index].toFixed(3));
-    });
-
-    if (queryOut) queryOut.textContent = tokens[from].text;
-    if (topOut) topOut.textContent = `${tokens[best].text} ${(weights[best] * 100).toFixed(0)}%`;
-  }
-
-  function clear() {
-    chips.forEach((chip) => {
-      chip.style.removeProperty("--attn");
-      chip.classList.remove("is-query", "is-strong");
-    });
-    rows.forEach((bar) => bar.style.removeProperty("--attn"));
-    if (queryOut) queryOut.textContent = "—";
-    if (topOut) topOut.textContent = "—";
-  }
-
-  chips.forEach((chip, index) => {
-    chip.addEventListener("pointerenter", () => show(index));
-    chip.addEventListener("focus", () => show(index));
-    chip.addEventListener("click", () => show(index));
-  });
-
-  host.addEventListener("pointerleave", clear);
-
-  /* Show something meaningful before anyone touches it. */
-  show(6);
-}
-
-/* Gradient descent on an ill-conditioned quadratic. The point of the piece is
-   that one number decides between crawling, zig-zagging and diverging. */
-function initDescentLab() {
-  const canvas = document.querySelector("[data-gd-canvas]");
-  const context = canvas?.getContext?.("2d");
-
-  if (!canvas || !context) return;
-
-  const slider = document.querySelector("[data-gd-lr]");
-  const lrOut = document.querySelector("[data-gd-lr-out]");
-  const stepsOut = document.querySelector("[data-gd-steps]");
-  const stateOut = document.querySelector("[data-gd-state]");
-
-  const width = canvas.width;
-  const height = canvas.height;
-  /* f = (a x^2 + b y^2) / 2 — a is the stiff direction, so 2/a is the limit. */
-  const a = 1;
-  const b = 0.08;
-  const start = { x: -2.4, y: 2.5 };
-  const spanX = 3.2;
-  const spanY = 3.4;
-
-  const toCanvas = (x, y) => [
-    ((x + spanX) / (spanX * 2)) * width,
-    ((spanY - y) / (spanY * 2)) * height,
-  ];
-
-  function run(lr) {
-    const path = [{ ...start }];
-    let point = { ...start };
-    let diverged = false;
-
-    for (let step = 0; step < 60; step += 1) {
-      point = { x: point.x - lr * a * point.x, y: point.y - lr * b * point.y };
-
-      if (!Number.isFinite(point.x) || Math.abs(point.x) > 40 || Math.abs(point.y) > 40) {
-        diverged = true;
-        break;
-      }
-
-      path.push({ ...point });
-
-      if (Math.hypot(point.x, point.y) < 0.02) break;
-    }
-
-    return { path, diverged };
-  }
-
-  function draw(lr) {
-    context.clearRect(0, 0, width, height);
-
-    /* Contours of the bowl: ellipses of constant loss. */
-    context.lineWidth = 1;
-
-    for (let i = 1; i <= 7; i += 1) {
-      const level = (i / 7) * 3.4;
-
-      context.beginPath();
-      context.strokeStyle = `rgba(17, 17, 17, ${(0.05 + (7 - i) * 0.016).toFixed(3)})`;
-      context.ellipse(
-        ...toCanvas(0, 0),
-        (level / Math.sqrt(a) / (spanX * 2)) * width,
-        (level / Math.sqrt(b) / (spanY * 2)) * height,
-        0,
-        0,
-        Math.PI * 2,
-      );
-      context.stroke();
-    }
-
-    /* The valley floor, so the zig-zag has something to cross. */
-    context.beginPath();
-    context.strokeStyle = "rgba(17, 17, 17, 0.16)";
-    context.setLineDash([3, 5]);
-    context.moveTo(...toCanvas(0, -spanY));
-    context.lineTo(...toCanvas(0, spanY));
-    context.stroke();
-    context.setLineDash([]);
-
-    const { path, diverged } = run(lr);
-
-    context.beginPath();
-    context.strokeStyle = diverged ? "#a39e9a" : "#111111";
-    context.lineWidth = 1.6;
-    path.forEach((point, index) => {
-      const [x, y] = toCanvas(point.x, point.y);
-
-      if (index === 0) context.moveTo(x, y);
-      else context.lineTo(x, y);
-    });
-    context.stroke();
-
-    path.forEach((point, index) => {
-      const [x, y] = toCanvas(point.x, point.y);
-
-      context.beginPath();
-      context.fillStyle = index === 0 ? "#111111" : "rgba(17, 17, 17, 0.45)";
-      context.arc(x, y, index === 0 ? 5 : 2.6, 0, Math.PI * 2);
-      context.fill();
-    });
-
-    if (stepsOut) stepsOut.textContent = diverged ? "—" : String(path.length - 1);
-
-    if (stateOut) {
-      const key = diverged ? "diverged" : lr > 1 ? "zig-zagging" : lr < 0.15 ? "crawling" : "converged";
-
-      stateOut.textContent = key;
-      stateOut.dataset.gdState = key;
-    }
-  }
-
-  function update() {
-    const lr = Number(slider?.value ?? 60) / 100;
-
-    if (lrOut) lrOut.textContent = lr.toFixed(2);
-
-    draw(lr);
-  }
-
-  slider?.addEventListener("input", update);
-  update();
-}
-
-/* ---------------------------------------------------------------
-   Language — English is the document, Chinese is an overlay
-   --------------------------------------------------------------- */
-
-/* English stays in the markup so a crawler sees exactly what it saw before;
-   the Chinese lives in data-zh and is swapped in for Chinese browsers or on
-   request. */
+/* English stays in the markup, so crawlers and first-time visitors see the
+   same page. The Chinese lives in data-zh and is swapped in on request. */
 function initLanguage() {
   const toggle = document.querySelector("[data-lang-toggle]");
   /* Never rewrite executable or structured content — a stray data-zh on a
@@ -1898,15 +1283,13 @@ function initLanguage() {
   try {
     stored = window.localStorage.getItem("th-lang");
   } catch (error) {
-    /* storage blocked — fall through to the browser's language */
+    /* storage blocked — stay in English */
   }
 
-  /* A visitor's own choice wins. Without one, follow the browser: Chinese
-     readers get Chinese, everyone else (crawlers included) gets the English
-     markup. Applying either way also covers nodes that carry data-en. */
-  const preferred = window.navigator.languages?.[0] || window.navigator.language || "en";
-
-  apply(stored || (/^zh\b/i.test(preferred) ? "zh" : "en"));
+  /* Everyone starts in English, whatever language the browser prefers. Only a
+     visitor's own choice brings back Chinese. Applying English on load also
+     covers nodes that carry data-en. */
+  apply(stored === "zh" ? "zh" : "en");
 
   toggle.addEventListener("click", () => {
     const next = root.classList.contains("lang-zh") ? "en" : "zh";
@@ -2116,7 +1499,7 @@ function initCommandMenu() {
 
   /* Read headings now, while the markup is still in its original English;
      the language switch rewrites them later. */
-  const labs = [...document.querySelectorAll(".lab-card h3[id]")].map((heading) => ({
+  const stages = [...document.querySelectorAll(".sys-card h3[id]")].map((heading) => ({
     id: heading.id,
     en: heading.textContent.trim(),
     zh: heading.dataset.zh || heading.textContent.trim(),
@@ -2156,10 +1539,12 @@ function initCommandMenu() {
 
     [
       ["", "Top", "頁首", "top start home"],
-      ["#work", "Work", "作品", "projects portfolio"],
-      ["#about", "About", "關於我", "bio profile skills education 技能 學歷"],
-      ["#lab", "In the Model", "模型內部", "lab interactive demos"],
-      ["#contact", "Contact", "聯絡", "email hire"],
+      ["#skills", "Skills", "技術能力", "tools stack what i can work on 可參與的工作"],
+      ["#work", "Projects", "專案", "work portfolio 作品"],
+      ["#lab", "Machine learning system", "機器學習系統", "interactive demo train model lab 互動"],
+      ["#notes", "AI Notes", "AI 筆記", "articles daily digest 技術文章 每日情報"],
+      ["#about", "About", "關於我", "bio profile education certificates contests 學歷 證書 競賽"],
+      ["#contact", "Contact", "聯絡", "email"],
     ].forEach(([hash, en, zhText, keys]) => {
       add("navigate", en, zhText, () => go(hash), { keys, icon: "#" });
     });
@@ -2171,7 +1556,8 @@ function initCommandMenu() {
       ["wisdom-vision.html", "Wisdom Vision: technical choices", "智慧視界：技術選型"],
       ["resume.html", "Resume", "履歷"],
       ["links.html", "Links", "連結"],
-      ["notes.html", "Notes", "筆記"],
+      ["notes.html#articles", "AI articles", "AI 技術文章"],
+      ["notes.html#daily", "Daily intelligence", "每日情報"],
     ].forEach(([href, en, zhText]) => {
       add("pages", en, zhText, () => { window.location.href = href; }, {
         icon: "→",
@@ -2186,12 +1572,8 @@ function initCommandMenu() {
       }, { icon: "◆", hint: [kind, kindZh] });
     });
 
-    labs.forEach((lab) => {
-      add("lab", lab.en, lab.zh, () => go(`#${lab.id}`), {
-        keys: "lab demo interactive machine learning",
-        icon: "∿",
-        hint: ["Interactive", "互動"],
-      });
+    stages.forEach((stage) => {
+      add("system", stage.en, stage.zh, () => go(`#${stage.id}`), { keys: "interactive demo stage", icon: "∿" });
     });
 
     add("actions", "Copy email address", "複製 Email", async () => {
@@ -2211,10 +1593,6 @@ function initCommandMenu() {
       document.querySelector("[data-motion-toggle]")?.click();
     }, { keys: "animation reduce motion 動畫", icon: "◐" });
 
-    add("actions", "Open résumé PDF", "開啟履歷 PDF", () => openUrl("assets/Huang_Hua_Yu_Resume.pdf"), {
-      keys: "resume cv pdf download", icon: "↓",
-    });
-
     add("elsewhere", "GitHub", "GitHub", () => openUrl("https://github.com/cdexswzaq0110"), {
       keys: "code repositories", icon: "↗", hint: ["cdexswzaq0110", "cdexswzaq0110"],
     });
@@ -2230,7 +1608,7 @@ function initCommandMenu() {
     navigate: ["Jump to", "前往"],
     pages: ["Pages", "頁面"],
     projects: ["Projects", "專案"],
-    lab: ["In the Model", "模型內部"],
+    system: ["Machine learning system", "機器學習系統"],
     actions: ["Actions", "動作"],
     elsewhere: ["Elsewhere", "外部連結"],
   };
@@ -2512,21 +1890,17 @@ function initTerminal() {
 
   const projects = readProjects();
 
-  const sections = { top: "", work: "#work", about: "#about", lab: "#lab", contact: "#contact" };
+  const sections = { top: "", skills: "#skills", projects: "#work", system: "#lab", notes: "#notes", about: "#about", contact: "#contact" };
 
   const capstone = [
-    ["Obstacles", "避障", "HC-SR04 → ESP8266 → HTTP → Android"],
-    ["Position", "定位", "29 markers → YOLOv8n → coordinates"],
-    ["Today", "今天重做", "AprilTag + FastAPI + WebSocket"],
+    ["Positioning", "室內定位", "29 markers → YOLOv8n → coordinates"],
+    ["Obstacles", "避障裝置", "HC-SR04 → ESP8266 → Wi-Fi → Android"],
+    ["Next version", "下一版", "AprilTag + FastAPI + WebSocket"],
   ];
 
-  const skills = [
-    ["Languages", "程式語言", "Python · C++ · SQL"],
-    ["Models", "模型", "scikit-learn · XGBoost · PyTorch · TensorFlow/Keras · YOLOv8 · OpenCV"],
-    ["Data", "資料", "pandas · NumPy · MySQL"],
-    ["Services", "服務", "FastAPI · Flask · Docker · Linux · MLflow · Git"],
-    ["Hardware", "硬體", "Arduino · ESP8266 · HC-SR04"],
-  ];
+  /* The same six rows as the page, so the two lists cannot drift apart. */
+  const skills = [...document.querySelectorAll(".skill-table > div")].map((row) =>
+    [row.querySelector("dt").textContent, row.querySelector("dd").textContent.trim()]);
 
   const help = [
     ["help", "list commands", "列出所有指令"],
@@ -2536,7 +1910,8 @@ function initTerminal() {
     ["projects", "list projects", "列出作品"],
     ["open <name|number>", "open a project", "開啟作品"],
     ["skills", "what I work with", "技能與工具"],
-    ["train", "train a tiny model, live", "現場訓練一個小模型"],
+    ["train", "train the movie review model, live", "現場訓練影評模型"],
+    ["predict <review>", "ask that model about a sentence", "讓模型判斷一句英文影評"],
     ["contact", "ways to reach me", "聯絡方式"],
     ["copy email", "copy my email address", "複製我的 Email"],
     ["cd <section>", "jump to a section (ls to list)", "跳到某個區塊（ls 可列出）"],
@@ -2545,7 +1920,7 @@ function initTerminal() {
     ["clear", "clear the screen", "清除畫面"],
   ];
 
-  const names = ["help", "whoami", "about", "capstone", "projects", "open", "skills", "train", "contact", "copy",
+  const names = ["help", "whoami", "about", "capstone", "projects", "open", "skills", "train", "predict", "contact", "copy",
     "cd", "goto", "ls", "lang", "time", "date", "clear", "echo", "history", "sudo"];
 
   /* Build the shell. */
@@ -2609,8 +1984,8 @@ function initTerminal() {
   function greet() {
     print(["TerryH Huang — portfolio shell", "strong"]);
     print(t(
-      "Try help, capstone, projects or train.",
-      "試試 help、capstone、projects 或 train。",
+      "Try help, projects, train or predict a great film.",
+      "試試 help、projects、train 或 predict a great film。",
     ));
     blank();
   }
@@ -2632,95 +2007,69 @@ function initTerminal() {
 
   function listProjects() {
     projects.forEach((project) => {
-      print([`${String(project.n).padStart(2, "0")}  `, "dim"], [pad(t(project.title, project.titleZh), 18), "strong"],
+      print([`${String(project.n).padStart(2, "0")}  `, "dim"], [pad(t(project.title, project.titleZh), 30), "strong"],
         [t(project.kind, project.kindZh), "dim"]);
     });
     print([t("open <number> to view one", "輸入 open <編號> 開啟"), "accent"]);
   }
 
-  /* A real, if small, training run: logistic regression by full-batch
-     gradient descent on two seeded Gaussian blobs. */
-  function train() {
-    let seed = 7;
-    const random = () => {
-      seed = (seed + 0x6d2b79f5) | 0;
-      let value = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-      value = (value + Math.imul(value ^ (value >>> 7), 61 | value)) ^ value;
-      return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
-    };
-    const gauss = () => Math.sqrt(-2 * Math.log(random() || 1e-9)) * Math.cos(2 * Math.PI * random());
-    const data = [];
+  /* Both commands use the model from the machine learning system above. */
+  function askModel(work) {
+    if (!window.movieSystem) return;
 
-    for (let i = 0; i < 200; i += 1) {
-      const label = i % 2;
-      const centre = label ? 1 : -1;
+    busy = true;
+    work(window.movieSystem)
+      .catch(() => print([t("The reviews could not be loaded.", "影評資料載入失敗。"), "err"]))
+      .finally(() => { busy = false; });
+  }
 
-      data.push([centre + gauss() * 1.1, centre + gauss() * 1.1, label]);
-    }
+  async function train(system) {
+    const { model, reviews, took, accuracy } = await system.train();
+    const rows = model.history
+      .map(([seen, fresh], epoch) => [epoch, seen, fresh])
+      .filter(([epoch]) => epoch <= 3 || epoch % 5 === 0);
 
-    const w = [0, 0];
-    let b = 0;
-    const rate = 0.35;
-    const lines = [];
+    print([t(
+      `Logistic regression on ${reviews.toLocaleString("en-US")} movie reviews, trained in ${Math.max(Math.round(took), 1)} ms`,
+      `用 ${reviews.toLocaleString("en-US")} 則影評訓練邏輯斯回歸，花了 ${Math.max(Math.round(took), 1)} 毫秒`,
+    ), "accent"]);
 
-    for (let epoch = 1; epoch <= 12; epoch += 1) {
-      let loss = 0;
-      let correct = 0;
-      const grad = [0, 0, 0];
+    for (const [epoch, seen, fresh] of rows) {
+      if (motion) await new Promise((resolve) => { window.setTimeout(resolve, 90); });
 
-      data.forEach(([x, y, label]) => {
-        const p = 1 / (1 + Math.exp(-(w[0] * x + w[1] * y + b)));
-
-        loss -= label ? Math.log(p + 1e-12) : Math.log(1 - p + 1e-12);
-        if ((p >= 0.5 ? 1 : 0) === label) correct += 1;
-        grad[0] += (p - label) * x;
-        grad[1] += (p - label) * y;
-        grad[2] += p - label;
-      });
-
-      loss /= data.length;
-      w[0] -= (rate * grad[0]) / data.length;
-      w[1] -= (rate * grad[1]) / data.length;
-      b -= (rate * grad[2]) / data.length;
-      lines.push([epoch, loss, correct / data.length]);
+      /* Drawn with a background, not block glyphs, which many fixed-width fonts lack. */
+      print(
+        [`epoch ${String(epoch).padStart(2, "0")}  `, "dim"],
+        [`train ${seen.toFixed(3)}  `, "strong"],
+        [`new ${fresh.toFixed(3)}  `, ""],
+        [" ".repeat(Math.max(1, Math.round(fresh * 40))), "fill"],
+      );
     }
 
     print([t(
-      "Training logistic regression on 200 synthetic points…",
-      "用 200 個合成資料點訓練邏輯斯迴歸……",
-    ), "accent"]);
+      `${(accuracy * 100).toFixed(1)}% right on 1,000 new reviews`,
+      `1,000 則沒看過的影評答對 ${(accuracy * 100).toFixed(1)}%`,
+    ), "strong"]);
+    print([t("next: predict a great film with a slow start", "接著試試：predict a great film with a slow start"), "dim"]);
+  }
 
-    const finish = () => {
-      print([t(
-        `done · w = [${w[0].toFixed(2)}, ${w[1].toFixed(2)}], b = ${b.toFixed(2)}`,
-        `完成 · w = [${w[0].toFixed(2)}, ${w[1].toFixed(2)}]，b = ${b.toFixed(2)}`,
-      ), "strong"]);
-      busy = false;
-    };
+  async function predict(system, text) {
+    const { score, cut, known, words } = await system.predict(text);
+    const seen = new Set();
+    const reasons = words
+      .filter((word) => word.state === "known" && !seen.has(word.id) && seen.add(word.id))
+      .sort((a, b) => Math.abs(b.push) - Math.abs(a.push))
+      .slice(0, 4)
+      .map((word) => `${word.shown.toLowerCase()} ${word.push >= 0 ? "+" : "−"}${Math.abs(word.push).toFixed(2)}`);
 
-    const row = ([epoch, loss, accuracy]) => {
-      /* Drawn with a background, not block glyphs, which many monospace fonts lack. */
-      const bar = " ".repeat(Math.max(1, Math.round(loss * 28)));
-
-      print(
-        [`epoch ${String(epoch).padStart(2, "0")}  `, "dim"],
-        [`loss ${loss.toFixed(4)}  `, "strong"],
-        [`acc ${(accuracy * 100).toFixed(1).padStart(5)}%  `, ""],
-        [bar, "fill"],
-      );
-    };
-
-    if (!motion) {
-      lines.forEach(row);
-      finish();
+    if (!known) {
+      print([t("the model knows none of these words", "這些字模型一個都不認得"), "err"]);
       return;
     }
 
-    busy = true;
-    lines.forEach((line, index) => window.setTimeout(() => {
-      row(line);
-      if (index === lines.length - 1) finish();
-    }, 90 * (index + 1)));
+    print([score >= cut ? t("positive", "正面") : t("negative", "負面"), "strong"],
+      [t(`  score ${score.toFixed(2)}`, `  分數 ${score.toFixed(2)}`), "accent"]);
+    print([reasons.join("  "), "dim"]);
   }
 
   function run(raw) {
@@ -2750,18 +2099,18 @@ function initTerminal() {
 
       case "about":
         print(t(
-          "Trains computer vision models in Python and writes sensor firmware in C++.",
-          "用 Python 訓練電腦視覺模型，用 C++ 寫感測器韌體。",
+          "A foundation in data structures and algorithms, hands-on in machine learning and deep learning.",
+          "具備資料結構與演算法基礎，也有機器學習與深度學習的實作經驗。",
         ));
         print(t(
-          "Made the obstacle sensor and indoor positioning for a capstone on indoor guidance.",
-          "畢業專題做避障裝置和室內定位，幫視障者在室內走動。",
+          "Covers model development, data processing and system integration.",
+          "能完成模型開發、資料處理與系統整合。",
         ));
         print([t("Studied Information Management at Tamkang University.", "淡江大學資訊管理學系畢業。"), "dim"]);
         break;
 
       case "capstone":
-        capstone.forEach(([en, zhText, list]) => print([pad(t(en, zhText), 12), "strong"], [list, "dim"]));
+        capstone.forEach(([en, zhText, list]) => print([pad(t(en, zhText), 14), "strong"], [list, "dim"]));
         print([t("full story: open 1", "完整說明：open 1"), "accent"]);
         break;
 
@@ -2790,7 +2139,7 @@ function initTerminal() {
       }
 
       case "skills":
-        skills.forEach(([en, zhText, list]) => print([pad(t(en, zhText), 12), "strong"], [list, "dim"]));
+        skills.forEach(([name, list]) => print([pad(name, 21), "strong"], [list, "dim"]));
         break;
 
       case "contact":
@@ -2852,7 +2201,12 @@ function initTerminal() {
       }
 
       case "train":
-        train();
+        askModel(train);
+        break;
+
+      case "predict":
+        if (arg) askModel((system) => predict(system, arg));
+        else print([t("usage: predict <an English review>", "用法：predict <一句英文影評>"), "err"]);
         break;
 
       case "clear":
@@ -2945,6 +2299,17 @@ function initTerminal() {
   greet();
 }
 
+/* The résumé is shown on its page. Phones, and browsers set to save PDFs, would
+   download a framed one instead of showing it, so they keep the plain link. */
+function initResumePdf() {
+  const frame = document.querySelector("[data-pdf-frame]");
+
+  if (!frame || window.navigator.pdfViewerEnabled === false || window.innerWidth <= 700) return;
+
+  frame.src = frame.dataset.pdfFrame;
+  frame.parentElement.hidden = false;
+}
+
 /* The résumé timeline draws itself down to wherever the reader has got to. */
 function initTimeline() {
   const timeline = document.querySelector("[data-timeline]");
@@ -2996,28 +2361,6 @@ function initTimeline() {
       stop = null;
     }
   }, { rootMargin: "20% 0px" }).observe(timeline);
-}
-
-/* Measured, not claimed — the readout beside the lab shows the real rate. */
-function initFpsReadout() {
-  const out = document.querySelector("[data-lab-fps]");
-
-  if (!out || !motion) return;
-
-  let frames = 0;
-  let since = performance.now();
-
-  addFrameTask((_, now) => {
-    frames += 1;
-
-    if (now - since < 1000) return;
-
-    const rate = Math.round((frames * 1000) / (now - since));
-
-    if (rate > 0) out.textContent = String(Math.min(rate, 120));
-    frames = 0;
-    since = now;
-  });
 }
 
 /* ---------------------------------------------------------------
@@ -3098,12 +2441,7 @@ initTerminal();
 initCopyEmail();
 initLocalTime();
 initTimeline();
-initBoundaryLab();
-initCurveLab();
-initNetworkLab();
-initAttentionLab();
-initDescentLab();
-initFpsReadout();
+initResumePdf();
 
 if (!motion) {
   root.classList.remove("is-loading");

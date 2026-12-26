@@ -2,67 +2,81 @@
 
 Personal portfolio published with GitHub Pages.
 
-## 機器學習工程師個人網站
+## What is on the site
 
-首頁依序是職稱、畢業專題「智慧視界」、其他作品與課程練習、關於我與技能、五個互動圖。用 AI 協作的作品和互動圖都有標明。作品的名稱、類別和連結寫在 `index.html` 的 `data-project` 元素，指令選單和終端機都讀同一份。
+The homepage follows my résumé: job title, what I can work on and technical skills, three projects in full and six repositories, a machine learning system to play with, AI engineering notes, about me, and contact. Work and figures made with AI are labelled. Each project's name, category and link sit in a `data-project` element in `index.html`, and the command menu and the terminal read the same list.
 
-[智慧視界技術選型](wisdom-vision.html) 說明每個零件和模型為什麼這樣選、2026 年 12 月的重測結果，以及今天會怎麼重做。頁上的分數和角度結果要重跑測試才能改。標記影像來自公開資料集 graph_detection（CC BY 4.0），出處寫在頁尾。
+[Wisdom Vision, technical choices](wisdom-vision.html) explains why each part and model was chosen, the December 2026 retest, and how I would rebuild it today. Scores and angle results on that page change only after the tests are run again. The marker images come from the public dataset graph_detection (CC BY 4.0), credited at the end of the page.
 
-網站不列各科成績，只在履歷的學歷寫 GPA 和系排。技能以首頁和 `resume.html` 為準，改一處就兩處一起改。LinkedIn 只用一個網址，`node tests/portfolio.mjs` 會核對。
+The site doesn't list grades by course. GPA appears once, under Education on the résumé page, worded as in the PDF. The homepage and `resume.html` hold the same skill list and project text, so change both together. LinkedIn has one address, which `node tests/portfolio.mjs` checks.
 
-第一次來的人依瀏覽器語言顯示中文或英文，按過語言鈕之後記住選擇。HTML 內文是英文，中文放在 `data-zh`。
+Every first-time visitor sees English. The 「中」 button at the top right switches to Chinese, and the choice is remembered. The HTML holds the English text, with the Chinese in `data-zh`.
 
-## AI 技術文章與每日情報
+The résumé PDF is my own final version: English headings, Chinese text, a headshot, and a link on every project title. Its Word file isn't kept in this repository. The [résumé page](resume.html) shows the PDF on the page, followed by the same content as text. Phones can't show a PDF inside a page, so they get a link to it. Nothing on the site asks a visitor to download a file.
 
-[AI 工程筆記](notes.html) 依日期倒序收錄文章與情報，入口在 [連結頁](links.html)，首頁不顯示。每篇文章有獨立網址。網站使用靜態 HTML，無需登入或執行後端。
+English is set in Consolas, which comes with Windows. Macs and phones use a similar fixed-width font of their own, and no font files are downloaded. Chinese keeps its own typefaces.
 
-### 寫文章
+## The machine learning system
 
-在 `notes/` 新建 `YYYY-MM-DD-英文短名.md`，短名可用小寫英文字母、數字和連字號。第一行放 `# 標題`，第一段會作為列表摘要。空行分段，支援 `## 小標題` 和三個反引號包住的多行程式碼。另支援 `###`、獨立成行的 `[來源名稱](https://example.com/path)` 與含標題和分隔列的 Markdown 表格。來源沿用每日情報的網址檢查。其他語法按純文字顯示。範例見 [現有文章](notes/2026-12-12-order-timeout.md)。
+`#lab` on the homepage is a small version of the movie review project that really trains in the browser. Six stages run in a loop: data, features, training, evaluation, serving and monitoring. Visitors can start from seven situations, such as too little data or users who change how they type, or move the sliders. Everything after the stage that changed is worked out again, and every number on screen comes from that run. The interface was made with AI.
 
-### 從 Agora 挑選每日情報
+- [system.js](system.js) holds the model and the interface. The model is logistic regression on TF-IDF features, trained by stochastic gradient descent. One run takes about 50 milliseconds. The terminal's `train` and `predict` commands use the same code.
+- [assets/movie-reviews.json](assets/movie-reviews.json) holds 2,000 training, 400 validation and 1,000 test reviews from the [Large Movie Review Dataset](https://ai.stanford.edu/~amaas/data/sentiment/) (Maas et al., 2011). It stores each review's label and which of 2,000 common words appear in it, not the text.
+- `node tests/system.mjs` runs the same code outside the browser and checks each claim that the page makes, such as 85% on new reviews and 54% after users change.
 
-Agora 產生的原始 JSON 留在本機。使用其 `scripts/export-digest.mjs` 先預覽，再指定網站目錄匯入。只公開已確認的日期、標題和 HTTPS 來源。第一期是手選連結，沒有設定自動推送或排程。以下範例假設兩個專案在相鄰目錄，請依當日檔案、項目編號和網站路徑調整。
+## Articles and daily links
+
+[AI engineering notes](notes.html) lists articles and daily links, newest first. The homepage shows the newest articles in the language that the visitor is reading, and the menu and the [links page](links.html) lead to the full list. Each article has its own address. The site is static HTML, with no login and no backend.
+
+### Writing an article
+
+Create `YYYY-MM-DD-short-name.md` in `notes/`, with lowercase letters, digits and hyphens in the short name. Put `# Title` on the first line. The first paragraph becomes the summary in the list. Separate paragraphs with blank lines. The generator supports `## Subheading`, `###`, blocks of code between triple backticks, `[Source name](https://example.com/path)` on a line of its own, and Markdown tables with a header and a separator row. Source links pass the same address check as the daily links. Any other syntax is shown as plain text. See [an existing article](notes/2026-12-12-what-to-ask-after-an-api-timeout.md) for an example.
+
+### Choosing daily links from Agora
+
+The raw JSON that Agora makes stays on the local machine. Preview it with Agora's `scripts/export-digest.mjs`, then name the site folder to import it. Publish only confirmed dates, titles and HTTPS sources. The links in the first issue were chosen by hand, and nothing is pushed or scheduled automatically. The example assumes that both projects sit in neighbouring folders. Adjust the file date, the item numbers and the site path.
 
 ```sh
-# Windows PowerShell / Linux / WSL，從 Agora 根目錄執行
+# Windows PowerShell / Linux / WSL, from the Agora folder
 node scripts/export-digest.mjs .agora-data/digests/2026-12-13.json 1,3
-# 看過預覽並核對發布權限後才能匯入
+# Import only after reading the preview and checking that the links may be published
 node scripts/export-digest.mjs .agora-data/digests/2026-12-13.json 1,3 ../github.io
 ```
 
-也可以直接編輯 [notes/daily.json](notes/daily.json)。同日條目放在同一個 `items` 陣列。含帳密、查詢參數、片段或內網位址的連結應先排除。產生器有基本格式檢查，公開權限仍需人工核對。
+You can also edit [notes/daily.json](notes/daily.json) directly. Entries for the same day share one `items` array. Write each title as `Name · description`, because the English homepage shows only the name. Leave out links with credentials, query strings, fragments or internal addresses. The generator checks the basic format, and a person still has to confirm that each link may be published.
 
-### 建置與驗證
+### Build and check
 
 ```sh
-# Windows PowerShell / Linux / WSL，從網站根目錄執行
+# Windows PowerShell / Linux / WSL, from the site folder
 node notes/build.mjs
 node notes/build.mjs --check
 node --check script.js
+node --check system.js
 node tests/portfolio.mjs
+node tests/system.mjs
 python -m http.server 8765 --bind 127.0.0.1
 ```
 
-使用 Node.js 24 驗證。建置會產生 `notes.html`、`notes/*.html`，並更新 `sitemap.xml` 的 `notes:begin` 至 `notes:end` 區段。只編輯來源檔，發布時一併納入生成頁。若 `--check` 報告內容過期，重新建置後檢查差異。文章改名或停用時需另行檢查舊網址與頁面，產生器不刪檔。
+These were checked with Node.js 24. The build writes `notes.html` and `notes/*.html`, and updates `index.html` and `sitemap.xml` between `notes:begin` and `notes:end`. Edit only the source files, and publish the generated pages with them. If `--check` reports outdated pages, build again and look at the difference. When an article is renamed or retired, check its old address and page by hand, because the generator never deletes files.
 
-開啟 [本機首頁](http://127.0.0.1:8765/) 核對內容。在另一個終端機執行 `node tests/motion.cjs`，需讓 Node 能載入 Playwright 且本機已安裝 Chrome。測試檢查第一屏、瀏覽器語言、作品區、技術選型頁、指令選單、終端機、動效、手機導覽與文章往返。成功時輸出 `PASS`。連線錯誤時先檢查本機伺服器和 `PORTFOLIO_URL`。測試不會發布網站，也不會驗證外站內容。
+Open the [local homepage](http://127.0.0.1:8765/) to check the content. In another terminal, run `node tests/motion.cjs`. Node must be able to load Playwright, and Chrome must be installed. The test covers the first screen, English by default and the language switch, the projects, the machine learning system, the résumé and technical choices pages, the command menu, the terminal, motion, mobile navigation and moving between articles. It prints `PASS` when everything works. To run some parts only, name them, for example `node tests/motion.cjs system mobile`. On a connection error, check the local server and `PORTFOLIO_URL` first. The test doesn't publish the site or check other sites.
 
-## 搜尋曝光與 AI 引用
+## Search and AI citations
 
-首屏沿用並預載咖啡照片 `assets/cappuccino.webp`。「關於我」的小幅個人照片使用 LinkedIn 無框原圖 `assets/huang-hua-yu-terryh.jpg`（720 × 900）。更新時保留原始比例，確認照片可公開且不含位置資訊。同步更新「關於我」圖片、分享預覽、ProfilePage.primaryImageOfPage 及首頁、履歷和連結頁的 Person.image。只使用網站上的固定網址。
+The first screen uses and preloads the coffee photo `assets/cappuccino.webp`. The small portrait in About is the unframed original from LinkedIn, `assets/huang-hua-yu-terryh.jpg` (720 × 900). When you replace it, keep the original proportions and make sure that the photo may be public and carries no location data. Update the About image, the share preview, ProfilePage.primaryImageOfPage, and Person.image on the homepage, résumé and links page together. Use only fixed addresses on this site.
 
-主要職稱為 Machine Learning Engineer（機器學習工程師）。修改定位時同步檢查 `llms.txt`、中英文簡介、終端機自介與結構化資料。執行 `node tests/portfolio.mjs`，再查看桌機和手機的照片裁切。
+The main job title is Machine Learning Engineer. When it changes, also check `llms.txt`, the introductions in both languages, the terminal's introduction and the structured data. Run `node tests/portfolio.mjs`, then check how the photo is cropped on desktop and mobile.
 
-- **SEO**　首頁、履歷、連結頁與文章共用 `https://cdexswzaq0110.github.io/#person`。首頁的 `ProfilePage.mainEntity` 指向作者。網站地圖只收錄各頁主要網址。用 [Google 個人資料頁指南](https://developers.google.com/search/docs/appearance/structured-data/profile-page) 核對人物標記。
-- **GEO**　案例保留可追查的專案連結、實驗條件與限制。更新數據時同步修改中英文和引用來源。搜尋爬蟲沿用公開讀取設定，參考 [Google 的 AI 搜尋指南](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) 與 [OpenAI 爬蟲說明](https://developers.openai.com/api/docs/bots)。
-- **AEO**　文章標題提出具體問題，第一段直接回答，再補例子和驗證方法。第一段同時是預覽與搜尋描述，檔名日期用作發布日期。產生器將作者、標題、日期與主要網址寫入 [BlogPosting](https://developers.google.com/search/docs/appearance/structured-data/article)。不要在公開資料夾放草稿或私人對話。
+- **SEO**: the homepage, résumé, links page and articles share `https://cdexswzaq0110.github.io/#person`. The homepage's `ProfilePage.mainEntity` points to the author. The sitemap lists only the main address of each page. Check the person markup against [Google's profile page guide](https://developers.google.com/search/docs/appearance/structured-data/profile-page).
+- **GEO**: each case keeps its project links, test conditions and limits, so that readers can trace them. When a figure changes, update both languages and the cited source. Search crawlers keep the public access settings. See [Google's AI search guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) and [OpenAI's crawler notes](https://developers.openai.com/api/docs/bots).
+- **AEO**: an article's title asks a concrete question, its first paragraph answers it, and examples and ways to check follow. The first paragraph is also the preview and the search description, and the date in the file name is the publication date. The generator writes the author, title, date and main address into [BlogPosting](https://developers.google.com/search/docs/appearance/structured-data/article). Don't keep drafts or private conversations in the public folder.
 
-發布後，用 [Google Search Console](https://search.google.com/search-console) 核對 `sitemap.xml` 和單篇網址索引狀態。若有歷史資料，按相同頁面比較更新前後各 28 天的曝光、點擊與點閱率，分開看姓名與技術問題查詢。另用 [Bing Webmaster Tools 的 AI Performance](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) 查看被引用網址和引用次數。缺少基準時先記錄第一個完整週期。頁面上線、收錄、曝光、引用是不同指標。
+After publishing, use [Google Search Console](https://search.google.com/search-console) to check whether `sitemap.xml` and single pages are indexed. If there is earlier data, compare impressions, clicks and click-through rate for the same pages over the 28 days before and after, and look at name searches and technical questions separately. [AI Performance in Bing Webmaster Tools](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) shows which addresses were cited and how often. Without a baseline, record the first full period. Being live, indexed, seen and cited are four separate measures.
 
-## k-NN 互動驗證
+## Checking the k-NN figure
 
-開啟首頁的 `#lab`。先選 B 在白點深處點一下，點數從 22 增為 23，邊界可能不動。再選 A，在同一區連加三個相近的點，觀察改變分類的格數。按重設回到 22 點。背景依最近五點的多數決更新，格子濃淡也受票差影響。留一驗證會先排除受測點，四捨五入的百分比不一定隨每次點擊改變。瀏覽器測試涵蓋滑鼠、觸控、語言切換與重設。
+Open `#lab` on the homepage. Choose B and click once deep among the white points. The count goes from 22 to 23, and the boundary may not move. Then choose A, add three points close together in the same area, and watch how many cells change class. Reset returns to 22 points. The background follows the majority vote of the five nearest points, and the shade of each cell also depends on the margin of that vote. Leave-one-out validation sets the tested point aside first, so the rounded percentage doesn't always change with a click. The browser test covers mouse, touch, switching language and reset.
 
 ## Historical notes for v3 (superseded by the instructions above)
 
@@ -131,7 +145,7 @@ The original SignalWeave cover remains at `assets/signalweave.webp`;
 the new homepage cover is `assets/signalweave-v2.webp`.
 
 The project gallery follows TasteSkill's
-[existing-project redesign guidance](https://github.com/Leonxlnx/taste-skill/tree/main/skills/redesign-skill):
+[existing-project redesign guidance](https://github.com/Leonxlnx/taste-skill):
 warm surfaces, clearer typography, a navigable index, and architectural project images.
 It reuses the existing vanilla HTML, CSS, and JavaScript interaction layer.
 Keep the project image transforms and the grid's velocity-driven skew when
