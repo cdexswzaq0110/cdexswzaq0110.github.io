@@ -8,7 +8,7 @@ The homepage follows my résumé: job title, what I can work on and technical sk
 
 [Wisdom Vision, technical choices](wisdom-vision.html) explains why each part and model was chosen, the December 2026 retest, and how I would rebuild it today. Scores and angle results on that page change only after the tests are run again. The marker images come from the public dataset graph_detection (CC BY 4.0), credited at the end of the page.
 
-The site doesn't list grades by course. GPA appears once, under Education on the résumé page, worded as in the PDF. The homepage and `resume.html` hold the same skill list and project text, so change both together. LinkedIn has one address, which `node tests/portfolio.mjs` checks.
+The site doesn't list grades by course. GPA appears once, under Education on the résumé page, worded as in the PDF. The homepage and `resume.html` hold the same skill list and the same project figures, so change both together. `resume.html` follows the PDF, so it has more detail per project and also lists NewsBrief. LinkedIn has one address, which `node tests/portfolio.mjs` checks.
 
 Every first-time visitor sees English. The 「中」 button at the top right switches to Chinese, and the choice is remembered. The HTML holds the English text, with the Chinese in `data-zh`.
 
