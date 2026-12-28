@@ -185,7 +185,7 @@ const wanted = process.argv.slice(2);
       await page.keyboard.press("Escape");
       const line = page.locator(".term input");
       const log = page.locator(".term-log");
-      for (const [command, expected] of [["capstone", /YOLOv8n[\s\S]*AprilTag/], ["projects", /Wisdom Vision[\s\S]*Machine learning[\s\S]*Agora[\s\S]*AI-assisted/], ["skills", /scikit-learn, XGBoost[\s\S]*PostgreSQL/], ["whoami", /Machine Learning Engineer/], ["open nothing", /no project matches/]]) {
+      for (const [command, expected] of [["capstone", /YOLOv8n[\s\S]*AprilTag/], ["projects", /Wisdom Vision[\s\S]*Machine learning[\s\S]*Agora[\s\S]*Developer tools/], ["skills", /scikit-learn, XGBoost[\s\S]*PostgreSQL/], ["whoami", /Machine Learning Engineer/], ["open nothing", /no project matches/]]) {
         await line.fill(command);
         await line.press("Enter");
         assert.match(await log.textContent(), expected, command);
@@ -312,7 +312,7 @@ const wanted = process.argv.slice(2);
       const noJS = await browser.newPage({ javaScriptEnabled: false });
       await noJS.goto(url);
       await checkPortrait(noJS);
-      assert.equal(await noJS.locator("[data-project]:visible").count(), 9);
+      assert.equal(await noJS.locator("[data-project]:visible").count(), 10);
       assert.ok(await noJS.locator(".hero-lead").isVisible());
       assert.match(await noJS.locator("#lab").innerText(), /needs JavaScript/);
 

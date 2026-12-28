@@ -7,8 +7,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const html = readFileSync(resolve(root, "index.html"), "utf8");
 const read = (file) => readFileSync(resolve(root, file), "utf8").replaceAll("\r\n", "\n");
 
-/* Three projects are shown in full and six as a list; anything built with AI
-   help has to say so next to its name. */
+/* Four projects are shown in full and six as a list. */
 const projects = [...html.matchAll(/id="(project-[^"]+)"[^>]*data-title="([^"]+)"[^>]*data-kind="([^"]+)"[^>]*data-href="([^"]+)"/g)]
   .map(([, id, title, kind, href]) => [id, title, kind, href]);
 const hub = "https://github.com/cdexswzaq0110/";
@@ -16,22 +15,22 @@ const movieCode = hub + "machine-learning-labs/blob/main/Machine%20Learning%20wi
 const houseCode = hub + "deep-learning-labs/blob/main/House%20price%20prediction%20model.ipynb";
 assert.deepEqual(projects, [
   ["project-wisdom-vision", "Wisdom Vision", "Capstone", "wisdom-vision.html"],
+  ["project-newsbrief", "NewsBrief", "NLP", hub + "newsbrief"],
   ["project-movie-reviews", "Movie review sentiment", "Machine learning", movieCode],
   ["project-house-price", "House price prediction", "Deep learning", houseCode],
-  ["project-build-moat", "System design portfolio", "AI-assisted", hub + "build-moat-system-design-portfolio"],
+  ["project-build-moat", "System design portfolio", "System design", hub + "build-moat-system-design-portfolio"],
   ["project-machine-learning-labs", "Machine Learning Labs", "Machine learning", hub + "machine-learning-labs"],
   ["project-deep-learning-labs", "Deep Learning Labs", "Deep learning", hub + "deep-learning-labs"],
   ["project-data-structures", "Data Structures &amp; Algorithms", "C++", hub + "data-structures-algorithms"],
-  ["project-indoor-positioning", "Indoor positioning rebuild", "AI-assisted", hub + "Indoor-Positioning-System"],
-  ["project-agora", "Agora", "AI-assisted", hub + "Agora"],
+  ["project-indoor-positioning", "Indoor positioning rebuild", "Computer vision", hub + "Indoor-Positioning-System"],
+  ["project-agora", "Agora", "Developer tools", hub + "Agora"],
 ]);
-for (const [id, , kind, href] of projects) {
+for (const [id, , , href] of projects) {
   const [before, after] = html.split(`id="${id}"`);
   const row = after.split(/<li [^<]*$/.test(before) ? "</li>" : "</article>")[0];
   assert.ok(row.includes(`href="${href}"`), `${id} must link to its work`);
-  if (kind === "AI-assisted") assert.match(row, /AI 協作）[\s\S]*AI-assisted/, `${id} must say what kind of work it is`);
 }
-/* The first three follow the résumé, in its order and with its numbers. */
+/* The first four follow the résumé, in its order and with its numbers. */
 const feature = html.split('id="project-wisdom-vision"')[1].split("</article>")[0];
 for (const [, src, alt] of feature.matchAll(/<img src="([^"]+)"[^>]*?alt="([^"]+)"/gs)) {
   assert.ok(statSync(resolve(root, src)).size > 0, `Missing image: ${src}`);
@@ -40,7 +39,7 @@ for (const [, src, alt] of feature.matchAll(/<img src="([^"]+)"[^>]*?alt="([^"]+
 assert.ok(feature.includes("I was responsible for") && feature.includes("我負責"), "A team project must say which part is mine.");
 assert.ok(feature.includes('href="wisdom-vision.html"') && feature.includes("模型改進"), "Link the technical choices and say what the retest changed.");
 for (const file of ["index.html", "resume.html"]) {
-  for (const fact of ["615", "0.947", "50,000 IMDb", "0.90", "0.89", "21,613", "12.7%", "25 of 32", "522-hour"]) {
+  for (const fact of ["615", "0.947", "50,000 IMDb", "0.90", "0.89", "21,613", "12.7%", "25 of 32", "522-hour", "1,508", "78.8%", "5.3 seconds"]) {
     assert.ok(read(file).includes(fact), `${file} is missing ${fact}`);
   }
 }
@@ -56,11 +55,10 @@ for (const [file, canonical] of [["index.html", ""], ["resume.html", "resume.htm
 const system = html.split('id="lab"')[1].split("</section>")[0];
 const design = html.split('id="system-design"')[1].split("</section>")[0];
 for (const topic of ["Load balancing", "sharding", "CAP theorem", "Message queues", "rate limiting", "observability", "RAG",
-  "in 25, hybrid in 24 and keyword in 17", "built with AI", "和 AI 協作完成"]) assert.ok(design.includes(topic), topic);
+  "in 25, hybrid in 24 and keyword in 17"]) assert.ok(design.includes(topic), topic);
 assert.deepEqual([...system.matchAll(/data-stage="([^"]+)"/g)].map(([, stage]) => stage),
   ["data", "features", "train", "evaluate", "serve", "monitor"]);
 assert.ok(statSync(resolve(root, system.match(/data-system="([^"]+)"/)[1])).size > 0);
-assert.ok(system.includes("made with AI") && system.includes("與 AI 協作完成"), "Say that the interface was made with AI.");
 assert.ok(system.includes("Large Movie Review Dataset"), "Credit the dataset.");
 assert.ok(html.includes('src="system.js?'), "The system needs its script.");
 
@@ -207,4 +205,4 @@ for (const file of ["index.html", "resume.html", "links.html", "script.js"]) {
 for (const file of ["index.html", "resume.html", "links.html", "wisdom-vision.html", "llms.txt", "script.js", "README.md"]) {
   assert.doesNotMatch(read(file), /linkedin\.com\/in\/huayu-huang/, file);
 }
-console.log("PASS: first screen, three projects and six repositories, technical choices page, machine learning system, full skill lists, no grades or job hunting, no retired work, no download buttons, portrait metadata, SEO, and one LinkedIn address.");
+console.log("PASS: first screen, four projects and six repositories, technical choices page, machine learning system, full skill lists, no grades or job hunting, no retired work, no download buttons, portrait metadata, SEO, and one LinkedIn address.");

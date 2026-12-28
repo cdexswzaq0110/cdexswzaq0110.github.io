@@ -4,11 +4,11 @@ Personal portfolio published with GitHub Pages.
 
 ## What is on the site
 
-The homepage follows my résumé: job title, what I can work on and technical skills, three projects in full and six repositories, a machine learning system to play with, AI engineering notes, about me, and contact. Work and figures made with AI are labelled. Each project's name, category and link sit in a `data-project` element in `index.html`, and the command menu and the terminal read the same list.
+The homepage follows my résumé: job title, what I can work on and technical skills, four projects in full and six repositories, a machine learning system to play with, AI engineering notes, about me, and contact. Each project's name, category and link sit in a `data-project` element in `index.html`, and the command menu and the terminal read the same list.
 
 [Wisdom Vision, technical choices](wisdom-vision.html) explains why each part and model was chosen, the December 2026 retest, and how I would rebuild it today. Scores and angle results on that page change only after the tests are run again. The marker images come from the public dataset graph_detection (CC BY 4.0), credited at the end of the page.
 
-The site doesn't list grades by course. GPA appears once, under Education on the résumé page, worded as in the PDF. The homepage and `resume.html` hold the same skill list and the same project figures, so change both together. `resume.html` follows the PDF, so it has more detail per project and also lists NewsBrief. LinkedIn has one address, which `node tests/portfolio.mjs` checks.
+The site doesn't list grades by course. GPA appears once, under Education on the résumé page, worded as in the PDF. The homepage and `resume.html` hold the same skill list and the same project figures, so change both together. `resume.html` follows the PDF, so it has more detail per project. LinkedIn has one address, which `node tests/portfolio.mjs` checks.
 
 Every first-time visitor sees English. The 「中」 button at the top right switches to Chinese, and the choice is remembered. The HTML holds the English text, with the Chinese in `data-zh`.
 
@@ -22,7 +22,7 @@ English is set in Consolas, which comes with Windows. Macs and phones use a simi
 
 ## The machine learning system
 
-`#lab` on the homepage is a small version of the movie review project that really trains in the browser. Six stages run in a loop: data, features, training, evaluation, serving and monitoring. Visitors can start from seven situations, such as too little data or users who change how they type, or move the sliders. Everything after the stage that changed is worked out again, and every number on screen comes from that run. The interface was made with AI.
+`#lab` on the homepage is a small version of the movie review project that really trains in the browser. Six stages run in a loop: data, features, training, evaluation, serving and monitoring. Visitors can start from seven situations, such as too little data or users who change how they type, or move the sliders. Everything after the stage that changed is worked out again, and every number on screen comes from that run.
 
 - [system.js](system.js) holds the model and the interface. The model is logistic regression on TF-IDF features, trained by stochastic gradient descent. One run takes about 50 milliseconds. The terminal's `train` and `predict` commands use the same code.
 - [assets/movie-reviews.json](assets/movie-reviews.json) holds 2,000 training, 400 validation and 1,000 test reviews from the [Large Movie Review Dataset](https://ai.stanford.edu/~amaas/data/sentiment/) (Maas et al., 2011). It stores each review's label and which of 2,000 common words appear in it, not the text.

@@ -329,7 +329,7 @@
                 </div>
                 <div>
                   <dt data-zh="模型改進">Model improvement</dt>
-                  <dd data-zh="2026 年與 AI 協作重測，發現標記轉 30 度後，29 種只認得 5 種，原因是訓練時沒有做旋轉的資料增強。下一版改用 AprilTag，模擬測試全部讀得到。">A 2026 retest, done with AI, showed that once markers turn by 30 degrees the model reads only 5 of 29, because training had no rotation augmentation. The next version uses AprilTag, which read every marker in simulation.</dd>
+                  <dd data-zh="2026 年重測，發現標記轉 30 度後，29 種只認得 5 種，原因是訓練時沒有做旋轉的資料增強。下一版改用 AprilTag，模擬測試全部讀得到。">A 2026 retest showed that once markers turn by 30 degrees the model reads only 5 of 29, because training had no rotation augmentation. The next version uses AprilTag, which read every marker in simulation.</dd>
                 </div>
                 <div>
                   <dt data-zh="避障裝置">Obstacle sensor</dt>
@@ -339,6 +339,45 @@
               <div class="feature-links">
                 <a class="text-link" href="wisdom-vision.html" data-zh="看完整的技術選型 →">Why each part was chosen →</a>
                 <a class="text-link" href="https://github.com/cdexswzaq0110/Arduino_obstacle_avoidance" target="_blank" rel="noreferrer" data-zh="避障韌體 ↗">Firmware ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature" id="project-newsbrief" tabindex="-1" data-project
+            data-title="NewsBrief" data-title-zh="NewsBrief" data-kind="NLP" data-kind-zh="自然語言處理"
+            data-href="https://github.com/cdexswzaq0110/newsbrief">
+            <div class="feature-media">
+              <figure>
+                <img src="assets/newsbrief.webp" width="1200" height="675" loading="lazy" decoding="async"
+                  alt="A magnifying glass over a letter. Under the glass, one torn piece of paper fits the letter’s edge and another does not." />
+                <figcaption data-zh="把稿子和原文對起來看：左邊吻合，右邊兜不攏（示意圖）。">Holding the draft against the source: the left piece fits, the right one does not (illustration).</figcaption>
+              </figure>
+              <figure class="bars">
+                <ol>
+                  <li class="is-best" style="--value: .788"><span>NewsBrief</span><i></i><b>0.79</b></li>
+                  <li style="--value: .508"><span data-zh="比字面重疊">Word overlap</span><i></i><b>0.51</b></li>
+                  <li style="--value: .434"><span data-zh="只看主張">Claim only</span><i></i><b>0.43</b></li>
+                  <li style="--value: .345"><span data-zh="全部猜支持">Always “supports”</span><i></i><b>0.34</b></li>
+                </ol>
+                <figcaption data-zh="同一份 CFEVER 考題 1,508 題的準確率，答案分成支持、矛盾、證據不足三種。">Accuracy on the same 1,508 CFEVER questions. Each answer is supports, contradicts or not enough evidence.</figcaption>
+              </figure>
+            </div>
+            <div class="feature-body">
+              <p class="feature-kicker">Python, PyTorch, FastAPI, Kubernetes</p>
+              <h3 data-zh="NewsBrief：AI 新聞查證系統">NewsBrief: AI news <span class="nobr">fact-checking</span> system</h3>
+              <p class="feature-lead" data-zh="把新聞稿拆成一句一句，從官方公告找出原文，判斷原文是支持、矛盾或證據不足，最後由記者決定（2026）。">It splits a news draft into single sentences, finds the source text in official announcements and judges whether that text supports the sentence, contradicts it or is not enough evidence. The reporter makes the final decision (2026).</p>
+              <dl>
+                <div>
+                  <dt data-zh="查證模型">Checking model</dt>
+                  <dd data-zh="合併關鍵字與多語向量搜尋的結果，微調 mDeBERTa 判斷兩段文字的關係，在人工標註的 CFEVER 資料集測試 1,508 題，準確率 78.8%。">Keyword and multilingual vector search results are merged, then a fine-tuned mDeBERTa judges how the two texts relate. Accuracy is 78.8% on 1,508 questions from CFEVER, a dataset labelled by people.</dd>
+                </div>
+                <div>
+                  <dt data-zh="部署與監控">Deployment and monitoring</dt>
+                  <dd data-zh="CPU 上 95% 的查證從 9.6 秒縮短到 5.3 秒，模型檔縮小一半。一條指令跑完訓練、測試與打包，新版較差就不上線。">On a CPU, the time within which 95% of checks finish fell from 9.6 to 5.3 seconds, and the model file is half the size. One command trains, tests and packages the model, and a worse version is not released.</dd>
+                </div>
+              </dl>
+              <div class="feature-links">
+                <a class="text-link" href="https://github.com/cdexswzaq0110/newsbrief" target="_blank" rel="noreferrer" data-zh="程式碼 ↗">Code ↗</a>
               </div>
             </div>
           </article>
@@ -416,9 +455,9 @@
           <div class="work-more">
             <h3 data-zh="其他 repo">Additional repositories</h3>
             <ul>
-              <li id="project-build-moat" tabindex="-1" data-project data-title="System design portfolio" data-title-zh="系統設計原型" data-kind="AI-assisted" data-kind-zh="AI 協作" data-href="https://github.com/cdexswzaq0110/build-moat-system-design-portfolio">
+              <li id="project-build-moat" tabindex="-1" data-project data-title="System design portfolio" data-title-zh="系統設計原型" data-kind="System design" data-kind-zh="系統設計" data-href="https://github.com/cdexswzaq0110/build-moat-system-design-portfolio">
                 <a href="https://github.com/cdexswzaq0110/build-moat-system-design-portfolio" target="_blank" rel="noreferrer" data-zh="系統設計原型">System design portfolio</a>
-                <span data-zh="QR Code Generator、Knowledge Base Q&amp;A Bot、Task Scheduler 三個 FastAPI 原型。Q&amp;A Bot 以 RAG 從文件找出相關段落再回答，32 題測試中有 25 題第一筆就找對（AI 協作）">Three FastAPI prototypes: QR Code Generator, Knowledge Base Q&amp;A Bot and Task Scheduler. The bot uses RAG to find passages before it answers, and ranked the right one first in 25 of 32 test questions (<span class="nobr">AI-assisted</span>)</span>
+                <span data-zh="QR Code Generator、Knowledge Base Q&amp;A Bot、Task Scheduler 三個 FastAPI 原型。Q&amp;A Bot 以 RAG 從文件找出相關段落再回答，32 題測試中有 25 題第一筆就找對">Three FastAPI prototypes: QR Code Generator, Knowledge Base Q&amp;A Bot and Task Scheduler. The bot uses RAG to find passages before it answers, and ranked the right one first in 25 of 32 test questions</span>
               </li>
               <li id="project-machine-learning-labs" tabindex="-1" data-project data-title="Machine Learning Labs" data-title-zh="Machine Learning Labs" data-kind="Machine learning" data-kind-zh="機器學習" data-href="https://github.com/cdexswzaq0110/machine-learning-labs">
                 <a href="https://github.com/cdexswzaq0110/machine-learning-labs" target="_blank" rel="noreferrer">Machine Learning Labs</a>
@@ -432,13 +471,13 @@
                 <a href="https://github.com/cdexswzaq0110/data-structures-algorithms" target="_blank" rel="noreferrer" data-zh="資料結構與演算法">Data Structures &amp; Algorithms</a>
                 <span data-zh="C++ 資料結構與演算法的實作及視覺化">Implementations in C++, with visualisations</span>
               </li>
-              <li id="project-indoor-positioning" tabindex="-1" data-project data-title="Indoor positioning rebuild" data-title-zh="室內定位重做版" data-kind="AI-assisted" data-kind-zh="AI 協作" data-href="https://github.com/cdexswzaq0110/Indoor-Positioning-System">
+              <li id="project-indoor-positioning" tabindex="-1" data-project data-title="Indoor positioning rebuild" data-title-zh="室內定位重做版" data-kind="Computer vision" data-kind-zh="電腦視覺" data-href="https://github.com/cdexswzaq0110/Indoor-Positioning-System">
                 <a href="https://github.com/cdexswzaq0110/Indoor-Positioning-System" target="_blank" rel="noreferrer" data-zh="室內定位重做版">Indoor positioning rebuild</a>
-                <span data-zh="用 FastAPI、YOLO11n 和 WebSocket 把位置即時送到地圖（2026，AI 協作）">FastAPI, YOLO11n and WebSocket send each position to a live map (2026, <span class="nobr">AI-assisted</span>)</span>
+                <span data-zh="用 FastAPI、YOLO11n 和 WebSocket 把位置即時送到地圖（2026）">FastAPI, YOLO11n and WebSocket send each position to a live map (2026)</span>
               </li>
-              <li id="project-agora" tabindex="-1" data-project data-title="Agora" data-title-zh="Agora" data-kind="AI-assisted" data-kind-zh="AI 協作" data-href="https://github.com/cdexswzaq0110/Agora">
+              <li id="project-agora" tabindex="-1" data-project data-title="Agora" data-title-zh="Agora" data-kind="Developer tools" data-kind-zh="開發工具" data-href="https://github.com/cdexswzaq0110/Agora">
                 <a href="https://github.com/cdexswzaq0110/Agora" target="_blank" rel="noreferrer">Agora</a>
-                <span data-zh="給 AI 寫程式工具用的程式碼審查流程（AI 協作）">A code review workflow for AI coding tools (<span class="nobr">AI-assisted</span>)</span>
+                <span data-zh="給 AI 寫程式工具用的程式碼審查流程">A code review workflow for AI coding tools</span>
               </li>
             </ul>
             <a class="text-link" href="https://github.com/cdexswzaq0110?tab=repositories" target="_blank" rel="noreferrer" data-zh="全部 GitHub repo ↗">All repositories ↗</a>
@@ -481,7 +520,7 @@
                   <p data-zh="每個任務多存一個到期的分鐘，資料庫就能用索引找，不必掃過全部任務。找任務和叫醒排程是兩個分開的部分。">Each task also stores the minute it is due, so the database can use an index instead of scanning every task. Finding due tasks is kept separate from waking the scheduler.</p>
                 </li>
               </ul>
-              <p class="design-note" data-zh="主題來自現代系統設計實戰營。三個原型和 AI 協作完成，都在本機跑。">The topics come from the Modern System Design Bootcamp. The prototypes were built with AI and run locally.</p>
+              <p class="design-note" data-zh="主題來自現代系統設計實戰營。三個原型都在本機跑。">The topics come from the Modern System Design Bootcamp. The prototypes run locally.</p>
               <a class="text-link" href="https://github.com/cdexswzaq0110/build-moat-system-design-portfolio" target="_blank" rel="noreferrer" data-zh="程式碼和設計文件 ↗">Code and design notes ↗</a>
             </div>
           </div>
@@ -625,7 +664,7 @@
 
             <div class="sys-foot">
               <p data-zh="「使用者習慣改變」我的畢業專題也遇過：標記貼正都認得，轉 30 度後，29 種只剩 5 種。&lt;a href=&quot;wisdom-vision.html#results&quot;&gt;看重測結果 →&lt;/a&gt;">“Users change” happened to my capstone too: it read every upright marker, but only 5 of 29 once they turned by 30 degrees. <a href="wisdom-vision.html#results">See the retest →</a></p>
-              <p data-zh="這是&lt;a href=&quot;#project-movie-reviews&quot;&gt;影評專案&lt;/a&gt;的小型版：訓練 2,000 則、測試 1,000 則，所以分數比專案的 0.90 低。影評來自 Large Movie Review Dataset（Maas 等人，2011）。介面與 AI 協作完成。">This is a small version of the <a href="#project-movie-reviews">movie review project</a>. It trains on 2,000 reviews and tests on 1,000, so it scores below the project’s 0.90. Reviews: Large Movie Review Dataset (Maas et al., 2011). The interface was made with AI.</p>
+              <p data-zh="這是&lt;a href=&quot;#project-movie-reviews&quot;&gt;影評專案&lt;/a&gt;的小型版：訓練 2,000 則、測試 1,000 則，所以分數比專案的 0.90 低。影評來自 Large Movie Review Dataset（Maas 等人，2011）。">This is a small version of the <a href="#project-movie-reviews">movie review project</a>. It trains on 2,000 reviews and tests on 1,000, so it scores below the project’s 0.90. Reviews: Large Movie Review Dataset (Maas et al., 2011).</p>
             </div>
           </div>
         </div>

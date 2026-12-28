@@ -328,7 +328,7 @@
 
           <section id="results" aria-labelledby="results-title">
             <h2 id="results-title" data-zh="測試結果">Test results</h2>
-            <p data-zh="2026 年 12 月，我和 AI 協作，把 2024 年的模型重測一次。">In December 2026 I tested the 2024 model again, working with AI.</p>
+            <p data-zh="2026 年 12 月，我把 2024 年的模型重測一次。">In December 2026 I tested the 2024 model again.</p>
             <table class="case-table score-table">
               <caption class="visually-hidden" data-zh="重測的三個結果">Three results from the retest</caption>
               <thead>
@@ -417,7 +417,7 @@
           </section>
 
           <section id="today" aria-labelledby="today-title">
-            <h2 id="today-title" data-zh="今天重做，有 AI 協作">Rebuilding it today with AI</h2>
+            <h2 id="today-title" data-zh="今天重做">Rebuilding it today</h2>
             <h3 data-zh="室內定位">Indoor positioning</h3>
             <p data-zh="先寫下驗收標準，再挑工具：從任何方向走近都要認得，位置誤差在一步以內。AprilTag 在模擬裡兩項都達到，而且不用訓練模型。">Write the acceptance test first, then pick the tool. A marker must be readable from any direction, and the position must be right to within one step. In simulation AprilTag meets both, with no training.</p>
             <figure class="tag-figure">
@@ -474,17 +474,6 @@
               </tbody>
             </table>
             <p data-zh="2026 年 9 月的版本先試了用 YOLO11n 認數字。在 400 張合成的地面影像上，數字 1 只找到一半，所以下一版換成 AprilTag。">The September 2026 version tried YOLO11n on digits. On 400 synthetic floor images it found only half of the 1s, so the next version moves to AprilTag.</p>
-            <h3 data-zh="我和 AI 怎麼分工">Who does what</h3>
-            <dl class="case-roles">
-              <div>
-                <dt data-zh="AI 做">AI</dt>
-                <dd data-zh="寫轉檔、訓練和測試程式，畫模擬照片，寫 API 和自動測試。">Writes the conversion, training and test scripts, renders the simulated photos, and writes the API and automated tests.</dd>
-              </div>
-              <div>
-                <dt data-zh="我做">Me</dt>
-                <dd data-zh="決定用哪種標記、要準到什麼程度、哪些數字可信，並到場地量座標和實測。">Decide which marker to use, how accurate it must be and which numbers to trust, then measure and test on site.</dd>
-              </div>
-            </dl>
             <h3 data-zh="其他部分">The other parts</h3>
             <p data-zh="做法參考&lt;a href=&quot;https://www.youtube.com/watch?v=Ky7if3Iho5M&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;帆哥的 AI 眼鏡影片&lt;/a&gt;和他&lt;a href=&quot;https://github.com/AI-FanGe/OpenAIglasses_for_Navigation&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;公開的程式&lt;/a&gt;。">These ideas draw on <a href="https://www.youtube.com/watch?v=Ky7if3Iho5M" target="_blank" rel="noreferrer">AI-Fan’s AI glasses video</a> and <a href="https://github.com/AI-FanGe/OpenAIglasses_for_Navigation" target="_blank" rel="noreferrer">open-source code</a>.</p>
             <table class="case-table">
@@ -541,7 +530,7 @@
             <h2 id="sources-title" data-zh="程式與來源">Code and sources</h2>
             <ul class="case-list">
               <li data-zh="&lt;a href=&quot;https://github.com/cdexswzaq0110/Arduino_obstacle_avoidance&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;避障韌體&lt;/a&gt;，C++、ESP8266"><a href="https://github.com/cdexswzaq0110/Arduino_obstacle_avoidance" target="_blank" rel="noreferrer">Obstacle sensor firmware</a>, C++ for the ESP8266</li>
-              <li data-zh="&lt;a href=&quot;https://github.com/cdexswzaq0110/Indoor-Positioning-System&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;室內定位重做版&lt;/a&gt;，2026 年 9 月，AI 協作"><a href="https://github.com/cdexswzaq0110/Indoor-Positioning-System" target="_blank" rel="noreferrer">Indoor positioning rebuild</a>, September 2026, AI-assisted</li>
+              <li data-zh="&lt;a href=&quot;https://github.com/cdexswzaq0110/Indoor-Positioning-System&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;室內定位重做版&lt;/a&gt;，2026 年 9 月"><a href="https://github.com/cdexswzaq0110/Indoor-Positioning-System" target="_blank" rel="noreferrer">Indoor positioning rebuild</a>, September 2026</li>
               <li data-zh="訓練資料和頁面上的 T 圖片：&lt;a href=&quot;https://universe.roboflow.com/tiknetwork/graph_detection-d77qa/dataset/8&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;graph_detection v8&lt;/a&gt;，作者 tiknetwork，CC BY 4.0，圖片經過裁切和旋轉">Training data and the T images on this page: <a href="https://universe.roboflow.com/tiknetwork/graph_detection-d77qa/dataset/8" target="_blank" rel="noreferrer">graph_detection v8</a> by tiknetwork, CC BY 4.0, cropped and rotated</li>
               <li data-zh="參考：AI-Fan 帆哥的&lt;a href=&quot;https://www.youtube.com/watch?v=Ky7if3Iho5M&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;影片&lt;/a&gt;和&lt;a href=&quot;https://github.com/AI-FanGe/OpenAIglasses_for_Navigation&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;OpenAIglasses_for_Navigation&lt;/a&gt;，MIT 授權">Reference: AI-Fan’s <a href="https://www.youtube.com/watch?v=Ky7if3Iho5M" target="_blank" rel="noreferrer">video</a> and <a href="https://github.com/AI-FanGe/OpenAIglasses_for_Navigation" target="_blank" rel="noreferrer">OpenAIglasses_for_Navigation</a>, MIT licence</li>
             </ul>
