@@ -64,6 +64,7 @@ assert.ok(html.includes('src="system.js?'), "The system needs its script.");
 
 assert.ok(statSync(resolve(root, "google02af818ae84c33ec.html")).size > 0);
 assert.ok(readFileSync(resolve(root, "robots.txt"), "utf8").includes("Sitemap: https://cdexswzaq0110.github.io/sitemap.xml"));
+assert.match(read("robots.txt"), /^User-agent: \*\nAllow: \/\n/);
 
 /* Course scores stay off the site. The résumé page repeats the PDF's one line. */
 for (const file of ["index.html", "links.html", "llms.txt", "script.js", "system.js", "wisdom-vision.html"]) {
@@ -119,6 +120,16 @@ for (const target of ["articles", "daily"]) assert.ok(notes.includes('id="' + ta
 assert.ok(!notes.includes("127.0.0.1"));
 const sitemap = readFileSync(resolve(root, "sitemap.xml"), "utf8");
 const base = "https://cdexswzaq0110.github.io/";
+assert.ok(sitemap.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'));
+const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+assert.equal(new Set(locations).size, locations.length, "Sitemap locations must be unique.");
+assert.equal(sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g)?.length, locations.length);
+for (const url of locations) {
+  assert.ok(url.startsWith(base));
+  assert.doesNotMatch(url, /\/(?:google[0-9a-f]+|404|index)\.html$|[?#]/);
+  const file = decodeURIComponent(url.slice(base.length)) + (url.endsWith("/") ? "index.html" : "");
+  assert.ok(read(file).includes(`rel="canonical" href="${url}"`), url);
+}
 function checkMetadata(source, path) {
   const url = base + path;
   assert.ok(sitemap.includes(`<loc>${url}</loc>`), url);
@@ -136,7 +147,24 @@ assert.equal(person["@id"], base + "#person");
 const profile = graph.find(item => item["@type"] === "ProfilePage");
 assert.equal(profile.mainEntity["@id"], person["@id"]);
 assert.equal(person.jobTitle, "Machine Learning Engineer");
+assert.equal(person.name, "黃樺裕");
+assert.equal(person.url, base);
+assert.equal(person.alumniOf.alternateName, "淡江大學");
+assert.ok(person.sameAs.includes("https://github.com/cdexswzaq0110"));
+for (const alias of ["TerryH Huang", "Terry Huang", "TerryH", "cdexswzaq0110"]) {
+  assert.ok(person.alternateName.includes(alias), alias);
+}
+const title = "黃樺裕 (TerryH Huang) | Machine Learning Engineer in Taipei";
+assert.ok(html.includes(`<title>${title}</title>`));
+assert.equal(html.match(/property="og:title"\s+content="([^"]+)"/)?.[1], title);
+const description = html.match(/name="description"\s+content="([^"]+)"/)[1];
+for (const term of ["黃樺裕 (TerryH Huang)", person.jobTitle, "淡江大學資訊管理學系", "機器學習", "深度學習", "LLM", "系統設計", "cdexswzaq0110"]) {
+  assert.ok(description.includes(term), term);
+}
+assert.equal(html.match(/property="og:description"\s+content="([^"]+)"/)[1], description);
 const hero = html.split('id="top"')[1].split("</section>")[0];
+const lead = hero.match(/<p class="hero-lead"[^>]*>([\s\S]*?)<\/p>/)[1];
+assert.match(lead, /黃樺裕.*cdexswzaq0110/);
 assert.match(hero, /data-zh="黃樺裕">TerryH Huang</);
 assert.match(hero, /data-zh="機器學習工程師">Machine Learning Engineer</);
 assert.ok(hero.includes("machine learning and deep learning") && hero.includes("機器學習與深度學習") && hero.includes("資料結構與演算法"),
