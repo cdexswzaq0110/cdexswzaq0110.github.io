@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { globSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { isIP } from "node:net";
 
 const base = "https://cdexswzaq0110.github.io/";
@@ -199,7 +199,7 @@ function insert(file, body) {
   const source = read(file);
   const region = /<!-- notes:begin -->[\s\S]*?<!-- notes:end -->/g;
   if (source.match(region)?.length !== 1) throw Error("Check notes markers in " + file);
-  return source.replace(region, () => "<!-- notes:begin -->\n" + body + "\n" + (file.endsWith(".xml") ? "  " : "      ") + "<!-- notes:end -->");
+  return source.replace(region, () => "<!-- notes:begin -->\n" + body + "\n      <!-- notes:end -->");
 }
 
 // The homepage shows the newest articles in the language the visitor is reading.
@@ -230,11 +230,35 @@ ${excerpt.replace(/^/gm, "          ")}
         </div>
       </section>`;
 
-const urls = [{ href: "notes.html", date: articles[0]?.date }, ...articles].map(({ href, date }) =>
-  `  <url><loc>${base}${href}</loc>${date ? `<lastmod>${date}</lastmod>` : ""}</url>`).join("\n");
+// Keep the release date stable across rebuilds. New articles also update both lists.
+const releaseDate = "2026-12-30";
+const listDate = [releaseDate, articles[0]?.date ?? "", days[0].date].sort().at(-1);
+const routes = new Map([["", listDate], ["notes.html", listDate]]);
+const pages = globSync("**/*.html", { cwd: path("../"), exclude: ["**/node_modules/**", "notes/????-??-??-*.html"] });
+for (const file of pages.sort()) {
+  const name = file.replaceAll("\\", "/");
+  if (routes.has(name) || /^(index|404|google[0-9a-f]+)\.html$/.test(name)) continue;
+  const encoded = name.split("/").map(encodeURIComponent).join("/");
+  const source = read("../" + encoded);
+  if (/<meta\b[^>]*\bnoindex\b/i.test(source)) continue;
+  const href = encoded.replace(/\/index\.html$/, "/");
+  routes.set(href, releaseDate);
+}
+// Source articles include new posts on the first build and exclude retired HTML files.
+for (const { href, date } of articles) routes.set(href, date > releaseDate ? date : releaseDate);
+const urls = [...routes].map(([href, date]) =>
+  `  <url>
+    <loc>${escape(base + href)}</loc>
+    <lastmod>${date}</lastmod>
+  </url>`).join("\n");
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls}
+</urlset>
+`;
 const outputs = new Map([
   ["../index.html", insert("../index.html", home)],
-  ["../sitemap.xml", insert("../sitemap.xml", urls)],
+  ["../sitemap.xml", sitemap],
   ["../notes.html", page()],
   ...articles.map(article => [article.id + ".html", page(article)]),
 ]);
